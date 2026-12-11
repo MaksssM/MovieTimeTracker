@@ -77,6 +77,61 @@ class MainViewModel @Inject constructor(
         }
     }
 
+    // Bulk delete used by multi-select (undo restores via restoreWatchedItems)
+    fun deleteWatchedItems(items: List<WatchedItem>) {
+        viewModelScope.launch {
+            try {
+                items.forEach { repository.deleteWatchedItem(it) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("MainViewModel", "Failed to delete watched items: ${e.message}")
+            }
+        }
+    }
+
+    fun restoreWatchedItems(items: List<WatchedItem>) {
+        viewModelScope.launch {
+            try {
+                items.forEach { repository.addWatchedItem(it, recordActivity = false) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("MainViewModel", "Failed to restore watched items: ${e.message}")
+            }
+        }
+    }
+
+    fun moveWatchedToPlanned(items: List<WatchedItem>) {
+        viewModelScope.launch {
+            try {
+                items.forEach {
+                    repository.addToPlanned(it)
+                    repository.deleteWatchedItem(it)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("MainViewModel", "Failed to move watched to planned: ${e.message}")
+            }
+        }
+    }
+
+    fun moveWatchedToWatching(items: List<WatchedItem>) {
+        viewModelScope.launch {
+            try {
+                items.forEach {
+                    repository.addToWatching(it)
+                    repository.deleteWatchedItem(it)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("MainViewModel", "Failed to move watched to watching: ${e.message}")
+            }
+        }
+    }
+
     // Increment watch count for rewatch
     fun incrementWatchCount(item: WatchedItem) {
         viewModelScope.launch {

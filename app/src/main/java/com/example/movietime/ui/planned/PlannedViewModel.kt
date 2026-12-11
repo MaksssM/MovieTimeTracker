@@ -115,6 +115,68 @@ class PlannedViewModel @Inject constructor(
         }
     }
 
+    fun deletePlannedItems(items: List<WatchedItem>) {
+        viewModelScope.launch {
+            try {
+                items.forEach { repository.removeFromPlanned(it.id, it.mediaType) }
+                loadPlannedContent()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("PlannedViewModel", "Error bulk deleting planned", e)
+                _errorMessage.value = context.getString(R.string.error_removing_format, e.localizedMessage ?: "")
+            }
+        }
+    }
+
+    fun restorePlannedItems(items: List<WatchedItem>) {
+        viewModelScope.launch {
+            try {
+                items.forEach { repository.addToPlanned(it) }
+                loadPlannedContent()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("PlannedViewModel", "Error restoring planned", e)
+            }
+        }
+    }
+
+    fun movePlannedToWatched(items: List<WatchedItem>) {
+        viewModelScope.launch {
+            try {
+                items.forEach {
+                    repository.removeFromPlanned(it.id, it.mediaType)
+                    repository.removeFromWatching(it.id, it.mediaType)
+                    repository.addWatchedItem(it, activityType = "WATCHED")
+                }
+                loadPlannedContent()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("PlannedViewModel", "Error bulk moving to watched", e)
+                _errorMessage.value = context.getString(R.string.error_moving_format, e.localizedMessage ?: "")
+            }
+        }
+    }
+
+    fun movePlannedToWatching(items: List<WatchedItem>) {
+        viewModelScope.launch {
+            try {
+                items.forEach {
+                    repository.removeFromPlanned(it.id, it.mediaType)
+                    repository.addToWatching(it)
+                }
+                loadPlannedContent()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("PlannedViewModel", "Error bulk moving to watching", e)
+                _errorMessage.value = context.getString(R.string.error_moving_format, e.localizedMessage ?: "")
+            }
+        }
+    }
+
     fun getPlannedMoviesCount(): Int {
         return _plannedContent.value?.count { it.mediaType == "movie" } ?: 0
     }

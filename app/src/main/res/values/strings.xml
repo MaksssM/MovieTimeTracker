@@ -324,6 +324,8 @@
     <string name="next_episode_tomorrow">New episode tomorrow</string>
     <string name="share_stats_title">My movie marathon</string>
     <string name="share_stats_saved">Saved to gallery</string>
+    <string name="bulk_selected_count">%1$d selected</string>
+    <string name="bulk_deleted_count">%1$d deleted</string>
     
     <string name="tmdb_content_language">TMDB Content Language</string>
     <string name="tmdb_content_language_desc">Language for movie and TV show descriptions</string>

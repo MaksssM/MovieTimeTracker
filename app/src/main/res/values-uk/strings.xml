@@ -319,6 +319,8 @@
     <string name="next_episode_tomorrow">Завтра нова серія</string>
     <string name="share_stats_title">Мій кіномарафон</string>
     <string name="share_stats_saved">Збережено в галерею</string>
+    <string name="bulk_selected_count">Обрано: %1$d</string>
+    <string name="bulk_deleted_count">Видалено: %1$d</string>
     
     <string name="tmdb_content_language">Мова контенту (TMDB)</string>
     <string name="tmdb_content_language_desc">Мова опису та назв для фільмів</string>

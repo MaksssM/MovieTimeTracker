@@ -273,6 +273,8 @@
     <string name="next_episode_tomorrow">Завтра новая серия</string>
     <string name="share_stats_title">Мой кино-марафон</string>
     <string name="share_stats_saved">Сохранено в галерею</string>
+    <string name="bulk_selected_count">Выбрано: %1$d</string>
+    <string name="bulk_deleted_count">Удалено: %1$d</string>
     <string name="settings_appearance">Внешний вид</string>
     <string name="settings_content">Контент</string>
     <string name="tmdb_content_language">Язык контента TMDB</string>

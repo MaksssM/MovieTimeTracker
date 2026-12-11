@@ -12,8 +12,11 @@ import androidx.core.app.ActivityOptionsCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import android.content.res.ColorStateList
+import androidx.core.content.ContextCompat
 import coil.load
 import com.example.movietime.R
+import com.google.android.material.card.MaterialCardView
 import com.example.movietime.data.db.WatchedItem
 import com.example.movietime.databinding.ItemWatchedBinding
 import com.example.movietime.ui.details.DetailsActivity
@@ -26,7 +29,11 @@ import com.example.movietime.ui.details.TvDetailsActivity
 class ContentAdapter(
     private val onItemClick: (WatchedItem) -> Unit = {},
     private val onDeleteClick: (WatchedItem) -> Unit = {},
-    private val onRewatchClick: (WatchedItem) -> Unit = {}
+    private val onRewatchClick: (WatchedItem) -> Unit = {},
+    private val isSelectionActive: () -> Boolean = { false },
+    private val isItemSelected: (WatchedItem) -> Boolean = { false },
+    private val onItemSelectionToggle: (WatchedItem) -> Unit = {},
+    private val onItemLongClick: (WatchedItem) -> Unit = {}
 ) : ListAdapter<WatchedItem, ContentAdapter.ContentViewHolder>(DiffCallback) {
 
     private var lastAnimatedPosition = -1
@@ -42,7 +49,10 @@ class ContentAdapter(
             parent,
             false
         )
-        return ContentViewHolder(binding, onItemClick, onDeleteClick, onRewatchClick)
+        return ContentViewHolder(
+            binding, onItemClick, onDeleteClick, onRewatchClick,
+            isSelectionActive, isItemSelected, onItemSelectionToggle, onItemLongClick
+        )
     }
 
     override fun onBindViewHolder(holder: ContentViewHolder, position: Int) {
@@ -85,11 +95,19 @@ class ContentAdapter(
         private val binding: ItemWatchedBinding,
         private val onItemClick: (WatchedItem) -> Unit,
         private val onDeleteClick: (WatchedItem) -> Unit,
-        private val onRewatchClick: (WatchedItem) -> Unit = {}
+        private val onRewatchClick: (WatchedItem) -> Unit = {},
+        private val isSelectionActive: () -> Boolean = { false },
+        private val isItemSelected: (WatchedItem) -> Boolean = { false },
+        private val onItemSelectionToggle: (WatchedItem) -> Unit = {},
+        private val onItemLongClick: (WatchedItem) -> Unit = {}
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(item: WatchedItem) {
             with(binding) {
+                val selectionActive = isSelectionActive()
+                btnDelete.visibility = if (selectionActive) android.view.View.GONE else android.view.View.VISIBLE
+                btnAddRewatch?.visibility = if (selectionActive) android.view.View.GONE else android.view.View.VISIBLE
+                applySelectionStroke(item)
                 tvTitle.text = item.title
                 tvReleaseDate.text = item.releaseDate?.take(4) ?: "N/A"
                 tvRuntime.text = formatRuntime(item.runtime)
@@ -144,6 +162,10 @@ class ContentAdapter(
 
                 // Click listeners з shared element transition
                 root.setOnClickListener {
+                    if (isSelectionActive()) {
+                        onItemSelectionToggle(item)
+                        return@setOnClickListener
+                    }
                     // Add press animation
                     it.animate()
                         .scaleX(0.97f)
@@ -181,6 +203,11 @@ class ContentAdapter(
                     }
                 }
 
+                root.setOnLongClickListener {
+                    if (isSelectionActive()) onItemSelectionToggle(item) else onItemLongClick(item)
+                    true
+                }
+
                 btnDelete.setOnClickListener { view ->
                     // Animate delete button
                     view.animate()
@@ -216,6 +243,19 @@ class ContentAdapter(
                         }
                         .start()
                 }
+            }
+        }
+
+        private fun applySelectionStroke(item: WatchedItem) {
+            val card = binding.root as? MaterialCardView ?: return
+            val density = card.resources.displayMetrics.density
+            val ctx = card.context
+            if (isItemSelected(item)) {
+                card.setStrokeWidth((2.5f * density).toInt())
+                card.setStrokeColor(ColorStateList.valueOf(ContextCompat.getColor(ctx, R.color.primary)))
+            } else {
+                card.setStrokeWidth((1f * density).toInt())
+                card.setStrokeColor(ColorStateList.valueOf(ContextCompat.getColor(ctx, R.color.outline_variant)))
             }
         }
 

@@ -10,7 +10,11 @@ import android.view.ViewGroup
 import android.view.animation.AnimationUtils
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.OvershootInterpolator
+import android.view.Menu
+import android.view.MenuItem
 import android.widget.Toast
+import android.view.ActionMode
+import com.google.android.material.snackbar.Snackbar
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -34,6 +38,10 @@ class PlannedFragment : Fragment() {
     private val viewModel: PlannedViewModel by viewModels()
 
     private lateinit var plannedAdapter: PlannedAdapter
+
+    // ── Multi-selection (long-press) ──────────────────────────────────────
+    private val selectedKeys = mutableSetOf<String>()
+    private var selectionActionMode: ActionMode? = null
     private var currentFilter = "all"
     private var currentSort = SortType.DATE_NEWEST
     private var searchQuery = ""
@@ -112,6 +120,86 @@ class PlannedFragment : Fragment() {
         }
     }
 
+    private fun selectionKey(item: WatchedItem) = "${item.id}|${item.mediaType}"
+
+    private fun toggleSelection(item: WatchedItem) {
+        val key = selectionKey(item)
+        if (!selectedKeys.add(key)) selectedKeys.remove(key)
+        plannedAdapter.notifyDataSetChanged()
+        if (selectedKeys.isEmpty()) {
+            selectionActionMode?.finish()
+        } else {
+            selectionActionMode?.title = getString(R.string.bulk_selected_count, selectedKeys.size)
+        }
+    }
+
+    private fun enterSelection(item: WatchedItem) {
+        if (selectionActionMode != null) {
+            toggleSelection(item)
+            return
+        }
+        selectedKeys.clear()
+        selectedKeys.add(selectionKey(item))
+        selectionActionMode = requireActivity().startActionMode(selectionCallback)
+        plannedAdapter.notifyDataSetChanged()
+    }
+
+    private fun clearSelection() {
+        selectedKeys.clear()
+        selectionActionMode = null
+        plannedAdapter.notifyDataSetChanged()
+    }
+
+    private fun selectedItems(): List<WatchedItem> =
+        plannedAdapter.currentList.filter { selectionKey(it) in selectedKeys }
+
+    private fun showUndoSnackbar(message: String, onUndo: () -> Unit) {
+        val anchor = view ?: return
+        Snackbar.make(anchor, message, Snackbar.LENGTH_LONG)
+            .setAction(R.string.undo) { onUndo() }
+            .show()
+    }
+
+    private val selectionCallback = object : ActionMode.Callback {
+        override fun onCreateActionMode(mode: ActionMode?, menu: Menu?): Boolean {
+            mode?.menuInflater?.inflate(R.menu.menu_list_selection, menu)
+            mode?.title = getString(R.string.bulk_selected_count, selectedKeys.size)
+            return true
+        }
+
+        override fun onPrepareActionMode(mode: ActionMode?, menu: Menu?): Boolean {
+            menu?.findItem(R.id.action_move_to_planned)?.isVisible = false
+            return false
+        }
+
+        override fun onActionItemClicked(mode: ActionMode?, item: MenuItem?): Boolean {
+            val selected = selectedItems()
+            if (selected.isEmpty()) return false
+            when (item?.itemId) {
+                R.id.action_delete -> {
+                    viewModel.deletePlannedItems(selected)
+                    showUndoSnackbar(getString(R.string.bulk_deleted_count, selected.size)) {
+                        viewModel.restorePlannedItems(selected)
+                    }
+                }
+                R.id.action_move_to_watched -> {
+                    viewModel.movePlannedToWatched(selected)
+                    Toast.makeText(requireContext(), R.string.moved_to_watched, Toast.LENGTH_SHORT).show()
+                }
+                R.id.action_move_to_watching -> {
+                    viewModel.movePlannedToWatching(selected)
+                    Toast.makeText(requireContext(), R.string.moved_to_watching, Toast.LENGTH_SHORT).show()
+                }
+            }
+            mode?.finish()
+            return true
+        }
+
+        override fun onDestroyActionMode(mode: ActionMode?) {
+            clearSelection()
+        }
+    }
+
     private fun setupRecyclerView() {
         plannedAdapter = PlannedAdapter(
             onItemClick = { item ->
@@ -132,7 +220,11 @@ class PlannedFragment : Fragment() {
             onMoveToWatchingClick = { item ->
                 viewModel.moveToWatching(item)
                 Toast.makeText(requireContext(), getString(R.string.moved_to_watching), Toast.LENGTH_SHORT).show()
-            }
+            },
+            isSelectionActive = { selectionActionMode != null },
+            isItemSelected = { selectionKey(it) in selectedKeys },
+            onItemSelectionToggle = ::toggleSelection,
+            onItemLongClick = ::enterSelection
         )
 
         binding.rvPlanned.apply {
@@ -162,7 +254,9 @@ class PlannedFragment : Fragment() {
                     }
                     1 -> {
                         viewModel.removeFromPlanned(item)
-                        Toast.makeText(requireContext(), getString(R.string.item_deleted), Toast.LENGTH_SHORT).show()
+                        showUndoSnackbar(getString(R.string.item_deleted)) {
+                            viewModel.addToPlanned(item)
+                        }
                     }
                 }
             }
@@ -173,6 +267,7 @@ class PlannedFragment : Fragment() {
     private fun setupTabs() {
         binding.tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
+                selectionActionMode?.finish()
                 currentFilter = when (tab?.position) {
                     0 -> "all"
                     1 -> "movie"
