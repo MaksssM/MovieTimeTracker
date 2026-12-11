@@ -39,6 +39,10 @@ class EnhancedSearchActivity : BaseActivity() {
     private lateinit var searchAdapter: GroupedSearchAdapter
     private lateinit var popularAdapter: GroupedSearchAdapter
 
+    companion object {
+        const val EXTRA_QUERY = "EXTRA_QUERY"
+    }
+
     private var searchJob: Job? = null
     private var currentFilter = "all"
     private var allSearchResults: List<GroupedSearchItem> = emptyList()
@@ -58,6 +62,11 @@ class EnhancedSearchActivity : BaseActivity() {
         setupToolbar()
         setupRecyclerViews()
         setupSearchInput()
+        // Shared text from other apps arrives as a ready-made query.
+        intent.getStringExtra(EXTRA_QUERY)?.takeIf { it.isNotBlank() }?.let { query ->
+            binding.etSearch.setText(query)
+            binding.etSearch.setSelection(query.length)
+        }
         setupTabs()
         setupSortButton()
         setupClearButton()

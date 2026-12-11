@@ -134,11 +134,17 @@ class TvProgressBottomSheet : BottomSheetDialogFragment() {
                 // All episodes in season were toggled
                 updateSelectAllState()
                 updateTotalProgress()
+                if (isChecked && season.isComplete) {
+                    binding.confettiView.burst()
+                }
             },
             onEpisodeChecked = { season, episode, isChecked ->
                 // Single episode was toggled
                 updateSelectAllState()
                 updateTotalProgress()
+                if (isChecked && season.isComplete) {
+                    binding.confettiView.burst()
+                }
             }
         )
         binding.rvSeasons.adapter = seasonAdapter
@@ -156,6 +162,9 @@ class TvProgressBottomSheet : BottomSheetDialogFragment() {
             }
             seasonAdapter.notifyDataSetChanged()
             updateTotalProgress()
+            if (isChecked && seasons.isNotEmpty() && seasons.all { it.isComplete }) {
+                binding.confettiView.burst(120)
+            }
         }
         
         // Cancel button

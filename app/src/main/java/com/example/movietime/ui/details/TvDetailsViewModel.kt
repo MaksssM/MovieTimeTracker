@@ -32,6 +32,9 @@ class TvDetailsViewModel @Inject constructor(
     private val _crew = MutableLiveData<List<CrewMember>>()
     val crew: LiveData<List<CrewMember>> = _crew
 
+    private val _similar = MutableLiveData<List<SimilarTitle>>()
+    val similar: LiveData<List<SimilarTitle>> = _similar
+
     fun loadTvShow(tvId: Int) {
         viewModelScope.launch {
             try {
@@ -60,6 +63,29 @@ class TvDetailsViewModel @Inject constructor(
                 throw e
             } catch (e: Exception) {
                 android.util.Log.e("TvDetailsViewModel", "Error loading TV credits: ${e.message}")
+            }
+        }
+    }
+
+    fun loadSimilar(tvId: Int) {
+        viewModelScope.launch {
+            try {
+                val items = repository.getSimilarTvShows(tvId)
+                    .map { SimilarTitle(it.id, it.name.orEmpty(), it.posterPath, it.voteAverage, true) }
+                    .ifEmpty {
+                        repository.getTvShowRecommendations(tvId).map {
+                            SimilarTitle(it.id, it.name.orEmpty(), it.posterPath, it.voteAverage, true)
+                        }
+                    }
+                _similar.value = items
+                    .filter { it.id != tvId }
+                    .distinctBy { it.id }
+                    .take(15)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                android.util.Log.e("TvDetailsViewModel", "Error loading similar: ${e.message}")
+                _similar.value = emptyList()
             }
         }
     }

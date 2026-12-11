@@ -682,6 +682,12 @@ class EnhancedMainFragment : Fragment() {
                     ?: palette.getMutedColor(Color.TRANSPARENT).takeIf { it != Color.TRANSPARENT }
                     ?: return@launch
                 if (!isAdded) return@launch
+                // Gentle Ken Burns drift while the hero is on screen.
+                _binding?.ivHeroBackdrop?.apply {
+                    scaleX = 1f
+                    scaleY = 1f
+                    animate().scaleX(1.08f).scaleY(1.08f).setDuration(9000L).start()
+                }
                 val scrimColor = ColorUtils.blendARGB(dominant, Color.BLACK, 0.62f)
                 _binding?.viewHeroScrim?.background = GradientDrawable(
                     GradientDrawable.Orientation.TOP_BOTTOM,

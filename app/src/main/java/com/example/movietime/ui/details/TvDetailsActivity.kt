@@ -47,6 +47,7 @@ class TvDetailsActivity : BaseActivity() {
     private lateinit var binding: ActivityTvDetailsBinding
     private val viewModel: TvDetailsViewModel by viewModels()
     private lateinit var castAdapter: CastAdapter
+    private lateinit var similarAdapter: SimilarTitlesAdapter
     private lateinit var seasonsAdapter: SeasonsOverviewAdapter
 
     @Inject
@@ -85,13 +86,16 @@ class TvDetailsActivity : BaseActivity() {
         if (tvId != -1) {
             Log.d(TAG, "Calling viewModel.loadTvShow($tvId)")
             viewModel.loadTvShow(tvId)
+            viewModel.loadSimilar(tvId)
         } else {
             Log.e(TAG, "Invalid TV show ID: $tvId")
         }
 
         observeViewModel()
         setupCastRecyclerView()
+        setupSimilarRecyclerView()
         observeCredits()
+        observeSimilar()
         setupClickListeners()
         animateEntranceElements()
         
@@ -472,6 +476,36 @@ class TvDetailsActivity : BaseActivity() {
             layoutManager = LinearLayoutManager(this@TvDetailsActivity, LinearLayoutManager.HORIZONTAL, false)
             adapter = seasonsAdapter
             setHasFixedSize(true)
+        }
+    }
+
+    private fun setupSimilarRecyclerView() {
+        similarAdapter = SimilarTitlesAdapter { item ->
+            val intent = if (item.isTv) {
+                Intent(this, TvDetailsActivity::class.java)
+            } else {
+                Intent(this, DetailsActivity::class.java)
+            }.apply {
+                putExtra("ITEM_ID", item.id)
+                putExtra("MEDIA_TYPE", if (item.isTv) "tv" else "movie")
+            }
+            startActivity(intent)
+        }
+        binding.rvSimilar.apply {
+            layoutManager = LinearLayoutManager(this@TvDetailsActivity, LinearLayoutManager.HORIZONTAL, false)
+            adapter = similarAdapter
+            setHasFixedSize(true)
+        }
+    }
+
+    private fun observeSimilar() {
+        viewModel.similar.observe(this) { items ->
+            if (items.isNullOrEmpty()) {
+                binding.layoutSimilar.visibility = View.GONE
+            } else {
+                binding.layoutSimilar.visibility = View.VISIBLE
+                similarAdapter.submitList(items)
+            }
         }
     }
 

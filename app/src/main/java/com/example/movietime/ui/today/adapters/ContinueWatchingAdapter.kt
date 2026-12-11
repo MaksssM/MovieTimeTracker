@@ -10,6 +10,7 @@ import coil.transform.RoundedCornersTransformation
 import com.example.movietime.R
 import com.example.movietime.data.model.ContinueWatchingItem
 import com.example.movietime.databinding.ItemContinueWatchingBinding
+import com.example.movietime.ui.views.applyPressScale
 
 class ContinueWatchingAdapter(
     private val onItemClick: (ContinueWatchingItem) -> Unit
@@ -31,6 +32,7 @@ class ContinueWatchingAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         init {
+            binding.root.applyPressScale()
             binding.root.setOnClickListener {
                 val position = bindingAdapterPosition
                 if (position != RecyclerView.NO_POSITION) {

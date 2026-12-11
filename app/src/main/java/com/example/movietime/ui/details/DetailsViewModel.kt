@@ -37,6 +37,9 @@ class DetailsViewModel @Inject constructor(
     private val _crew = MutableLiveData<List<CrewMember>>()
     val crew: LiveData<List<CrewMember>> = _crew
 
+    private val _similar = MutableLiveData<List<SimilarTitle>>()
+    val similar: LiveData<List<SimilarTitle>> = _similar
+
     fun loadMovie(movieId: Int) {
         viewModelScope.launch {
             try {
@@ -97,6 +100,39 @@ class DetailsViewModel @Inject constructor(
                 throw e
             } catch (e: Exception) {
                 android.util.Log.e("DetailsViewModel", "Error loading TV credits: ${e.message}")
+            }
+        }
+    }
+
+    fun loadSimilar(itemId: Int, mediaType: String) {
+        viewModelScope.launch {
+            try {
+                val items = if (mediaType == "tv") {
+                    repository.getSimilarTvShows(itemId)
+                        .map { SimilarTitle(it.id, it.name.orEmpty(), it.posterPath, it.voteAverage, true) }
+                        .ifEmpty {
+                            repository.getTvShowRecommendations(itemId).map {
+                                SimilarTitle(it.id, it.name.orEmpty(), it.posterPath, it.voteAverage, true)
+                            }
+                        }
+                } else {
+                    repository.getSimilarMovies(itemId)
+                        .map { SimilarTitle(it.id, it.title.orEmpty(), it.posterPath, it.voteAverage, false) }
+                        .ifEmpty {
+                            repository.getMovieRecommendations(itemId).map {
+                                SimilarTitle(it.id, it.title.orEmpty(), it.posterPath, it.voteAverage, false)
+                            }
+                        }
+                }
+                _similar.value = items
+                    .filter { it.id != itemId }
+                    .distinctBy { it.id }
+                    .take(15)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                android.util.Log.e("DetailsViewModel", "Error loading similar: ${e.message}")
+                _similar.value = emptyList()
             }
         }
     }

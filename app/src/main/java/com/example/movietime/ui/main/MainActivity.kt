@@ -3,6 +3,7 @@ package com.example.movietime.ui.main
 import kotlinx.coroutines.CancellationException
 
 import android.content.Context
+import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
 import android.os.Build
@@ -27,6 +28,10 @@ import android.util.Log
 import com.example.movietime.data.db.WatchedItemDao
 import com.example.movietime.data.migration.TvShowRuntimeFixer
 import com.example.movietime.ui.today.TodayActivity
+import com.example.movietime.ui.details.DetailsActivity
+import com.example.movietime.ui.details.TvDetailsActivity
+import com.example.movietime.ui.person.PersonDetailsActivity
+import com.example.movietime.ui.search.EnhancedSearchActivity
 import com.google.android.material.snackbar.Snackbar
 
 @AndroidEntryPoint
@@ -145,6 +150,68 @@ class MainActivity : BaseActivity() {
                 }
             }
         })
+
+        handleDeepLink(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleDeepLink(intent)
+    }
+
+    private fun openTmdbItem(kind: String, tmdbId: Int) {
+        val intent = when (kind) {
+            "movie" -> Intent(this, DetailsActivity::class.java).apply {
+                putExtra("ITEM_ID", tmdbId)
+                putExtra("MEDIA_TYPE", "movie")
+            }
+            "tv" -> Intent(this, TvDetailsActivity::class.java).apply {
+                putExtra("ITEM_ID", tmdbId)
+                putExtra("MEDIA_TYPE", "tv")
+            }
+            "person" -> Intent(this, PersonDetailsActivity::class.java).apply {
+                putExtra("PERSON_ID", tmdbId)
+            }
+            else -> return
+        }
+        startActivity(intent)
+    }
+
+    /**
+     * Opens shared TMDB links (VIEW) directly on the title/person page.
+     * Shared plain text containing a TMDB link does the same; any other
+     * text becomes a search query in EnhancedSearchActivity.
+     */
+    private fun handleDeepLink(intent: Intent?) {
+        if (intent == null) return
+        when (intent.action) {
+            Intent.ACTION_VIEW -> {
+                val segments = intent.data?.pathSegments.orEmpty()
+                if (segments.size >= 2) {
+                    // TMDB slugs look like "5920-the-mentalist" — id is the numeric prefix.
+                    segments[1].takeWhile { it.isDigit() }.toIntOrNull()
+                        ?.let { openTmdbItem(segments[0], it) }
+                }
+            }
+            Intent.ACTION_SEND -> {
+                val raw = intent.getStringExtra(Intent.EXTRA_TEXT)?.trim().orEmpty()
+                if (raw.isBlank()) return
+                val match = Regex("https?://(?:www\\.)?themoviedb\\.org/(movie|tv|person)/(\\d+)").find(raw)
+                if (match != null) {
+                    match.groupValues[2].toIntOrNull()?.let { openTmdbItem(match.groupValues[1], it) }
+                    return
+                }
+                val query = raw.substringBefore("(").trim()
+                if (query.isNotBlank()) {
+                    startActivity(
+                        Intent(this, EnhancedSearchActivity::class.java).apply {
+                            putExtra(EnhancedSearchActivity.EXTRA_QUERY, query)
+                        }
+                    )
+                }
+            }
+        }
     }
 
     private fun startTvShowUpdates() {

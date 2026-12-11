@@ -717,6 +717,28 @@ class AppRepository @Inject constructor(
         }
     }
 
+    suspend fun getSimilarMovies(movieId: Int): List<MovieResult> {
+        return try {
+            val response = api.getSimilarMovies(movieId, apiKey, languageManager.getApiLanguage())
+            response.results
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+
+    suspend fun getSimilarTvShows(tvId: Int): List<TvShowResult> {
+        return try {
+            val response = api.getSimilarTvShows(tvId, apiKey, languageManager.getApiLanguage())
+            response.results
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+
     suspend fun getUpcomingMovies(): List<MovieResult> {
         return try {
             val response = api.getUpcomingMovies(apiKey, languageManager.getApiLanguage(), languageManager.getRegion())

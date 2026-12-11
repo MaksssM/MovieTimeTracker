@@ -306,6 +306,7 @@
     <string name="import_backup_desc">Відновити дані з файлу</string>
     <string name="settings_auto_backup_title">Автоматичні бекапи</string>
     <string name="settings_auto_backup_desc">Щотижневий бекап у Завантаження (зберігається 5 останніх)</string>
+    <string name="similar_title">Схожі</string>
     
     <string name="tmdb_content_language">Мова контенту (TMDB)</string>
     <string name="tmdb_content_language_desc">Мова опису та назв для фільмів</string>

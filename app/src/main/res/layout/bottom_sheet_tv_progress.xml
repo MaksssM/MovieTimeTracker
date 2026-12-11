@@ -461,4 +461,12 @@
         </LinearLayout>
     </LinearLayout>
 
+    <!-- Confetti overlay celebrating a completed season/series -->
+    <com.example.movietime.ui.views.ConfettiView
+        android:id="@+id/confettiView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="false"
+        android:focusable="false" />
+
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

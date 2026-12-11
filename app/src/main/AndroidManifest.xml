@@ -20,10 +20,47 @@
         tools:targetApi="34">
         <activity
             android:name=".ui.main.MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Open title/person details from shared TMDB links -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="www.themoviedb.org"
+                    android:pathPrefix="/movie/"
+                    android:scheme="https" />
+                <data
+                    android:host="www.themoviedb.org"
+                    android:pathPrefix="/tv/"
+                    android:scheme="https" />
+                <data
+                    android:host="www.themoviedb.org"
+                    android:pathPrefix="/person/"
+                    android:scheme="https" />
+                <data
+                    android:host="themoviedb.org"
+                    android:pathPrefix="/movie/"
+                    android:scheme="https" />
+                <data
+                    android:host="themoviedb.org"
+                    android:pathPrefix="/tv/"
+                    android:scheme="https" />
+                <data
+                    android:host="themoviedb.org"
+                    android:pathPrefix="/person/"
+                    android:scheme="https" />
+            </intent-filter>
+            <!-- Shared text: TMDB link opens details, anything else becomes a search -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
 
