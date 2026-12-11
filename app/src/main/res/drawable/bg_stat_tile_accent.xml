@@ -14,9 +14,9 @@
         <shape android:shape="rectangle">
             <gradient
                 android:angle="135"
-                android:startColor="#A855F7"
+                android:startColor="#E4E4E7"
                 android:centerColor="@color/accent"
-                android:endColor="#7C3AED"
+                android:endColor="#A1A1AA"
                 android:type="linear" />
             <corners android:radius="16dp" />
         </shape>

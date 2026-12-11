@@ -118,7 +118,7 @@ class CalendarAdapter(
             // Text Color Logic
             when {
                 isSelected -> {
-                    binding.tvDayNumber.setTextColor(ContextCompat.getColor(context, android.R.color.white))
+                    binding.tvDayNumber.setTextColor(ContextCompat.getColor(context, R.color.on_primary))
                     binding.tvDayNumber.typeface = android.graphics.Typeface.DEFAULT_BOLD
                 }
                 day.isToday && day.isCurrentMonth -> {

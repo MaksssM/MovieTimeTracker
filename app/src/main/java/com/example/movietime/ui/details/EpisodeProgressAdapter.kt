@@ -106,7 +106,7 @@ class EpisodeProgressAdapter(
                 
                 // Text color based on watched state
                 val textColor = if (isWatched) {
-                    root.context.getColor(R.color.success)
+                    root.context.getColor(R.color.success_text)
                 } else {
                     root.context.getColor(R.color.text_primary)
                 }

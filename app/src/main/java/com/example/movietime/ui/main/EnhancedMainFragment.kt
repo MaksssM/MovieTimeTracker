@@ -284,14 +284,26 @@ class EnhancedMainFragment : Fragment() {
             }
         }
 
-        // Observe continue watching carousel
+        // Observe continue watching carousel + hero backdrop card
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.continueWatching.collect { items ->
+                bindHeroContinue(items)
                 if (items.isNotEmpty()) {
                     binding.layoutContinueWatching.visibility = View.VISIBLE
                     continueWatchingAdapter.submitList(items)
                 } else {
                     binding.layoutContinueWatching.visibility = View.GONE
+                }
+            }
+        }
+
+        // Observe hero backdrop (fetched async for the first continuing item)
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.heroBackdrop.collect { backdropPath ->
+                if (!backdropPath.isNullOrBlank()) {
+                    binding.ivHeroBackdrop.load("https://image.tmdb.org/t/p/w1280$backdropPath") {
+                        crossfade(true)
+                    }
                 }
             }
         }
@@ -902,20 +914,60 @@ class EnhancedMainFragment : Fragment() {
         loadData()
     }
 
+    private fun openContinueWatchingItem(item: com.example.movietime.data.model.ContinueWatchingItem) {
+        val intent = if (item.mediaType == "tv") {
+            Intent(requireContext(), TvDetailsActivity::class.java).apply {
+                putExtra("ITEM_ID", item.id)
+                putExtra("MEDIA_TYPE", "tv")
+            }
+        } else {
+            Intent(requireContext(), DetailsActivity::class.java).apply {
+                putExtra("ITEM_ID", item.id)
+                putExtra("MEDIA_TYPE", "movie")
+            }
+        }
+        startActivity(intent)
+    }
+
+    private fun bindHeroContinue(items: List<com.example.movietime.data.model.ContinueWatchingItem>) {
+        val heroItem = items.firstOrNull { !it.backdropPath.isNullOrBlank() } ?: items.firstOrNull()
+        if (heroItem == null) {
+            binding.heroContinueCard.visibility = View.GONE
+            return
+        }
+        binding.heroContinueCard.visibility = View.VISIBLE
+        binding.tvHeroTitle.text = heroItem.title
+        val percent = (heroItem.progress * 100).toInt().coerceIn(0, 100)
+        val episodeLabel = heroItem.nextEpisode ?: heroItem.lastWatchedEpisode
+        binding.tvHeroSubtitle.text = if (heroItem.mediaType == "tv" && !episodeLabel.isNullOrBlank()) {
+            "$episodeLabel · $percent%"
+        } else {
+            "$percent%"
+        }
+        binding.progressHero.progress = percent
+        binding.tvHeroProgress.text = if (heroItem.watchedEpisodes != null && heroItem.totalEpisodes != null) {
+            "${heroItem.watchedEpisodes} / ${heroItem.totalEpisodes}"
+        } else {
+            "$percent%"
+        }
+        // Backdrop arrives asynchronously via heroBackdrop; until then (or
+        // if the item has no backdrop) fall back to the poster artwork.
+        val backdropUrl = heroItem.backdropPath
+        if (backdropUrl != null) {
+            binding.ivHeroBackdrop.load("https://image.tmdb.org/t/p/w1280$backdropUrl") {
+                crossfade(true)
+            }
+        } else {
+            binding.ivHeroBackdrop.load(heroItem.posterPath?.let { "https://image.tmdb.org/t/p/w780$it" }) {
+                crossfade(true)
+            }
+        }
+        binding.heroContinueCard.setOnClickListener { openContinueWatchingItem(heroItem) }
+    }
+
     private fun setupContinueWatching() {
         continueWatchingAdapter = com.example.movietime.ui.today.adapters.ContinueWatchingAdapter { item ->
-            val intent = if (item.mediaType == "tv") {
-                Intent(requireContext(), TvDetailsActivity::class.java).apply {
-                    putExtra("ITEM_ID", item.id)
-                    putExtra("MEDIA_TYPE", "tv")
-                }
-            } else {
-                Intent(requireContext(), DetailsActivity::class.java).apply {
-                    putExtra("ITEM_ID", item.id)
-                    putExtra("MEDIA_TYPE", "movie")
-                }
-            }
-            startActivity(intent)
+            openContinueWatchingItem(item)
         }
 
         binding.rvContinueWatching.apply {

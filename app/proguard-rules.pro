@@ -11,6 +11,11 @@
 
 # Keep line numbers for crash reports
 -keepattributes SourceFile,LineNumberTable
+
+# Retrofit suspend endpoints resolve Continuation<T> from generic signatures
+# at runtime; R8 full mode strips them unless the API interface is fully kept.
+-keepattributes Signature,InnerClasses,EnclosingMethod
+-keep interface com.example.movietime.data.api.TmdbApi { *; }
 -renamesourcefileattribute SourceFile
 
 # ============================================
@@ -135,3 +140,18 @@
 -keepclassmembers,allowobfuscation class * {
     @com.google.gson.annotations.SerializedName <fields>;
 }
+
+# R8 shrinking stays on, but class/member renaming is disabled at runtime:
+# Retrofit/Gson/serialization resolve TMDB models reflectively and broke
+# under obfuscation (empty search/details in release). Names are not the
+# size/perf bottleneck for a personal app; correctness wins.
+-dontobfuscate
+
+# WorkManager workers are instantiated by name via WorkerFactory
+-keep class * extends androidx.work.ListenableWorker {
+    <init>(android.content.Context, androidx.work.WorkerParameters);
+}
+
+# MPAndroidChart (some reflective lookups inside the library)
+-dontwarn com.github.mikephil.charting.**
+-keep class com.github.mikephil.charting.** { *; }

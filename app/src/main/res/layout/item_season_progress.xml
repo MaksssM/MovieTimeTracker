@@ -33,7 +33,7 @@
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="10dp"
                 app:cardElevation="0dp"
-                app:cardBackgroundColor="#2560A5FA">
+                app:cardBackgroundColor="#25FAFAFA">
 
                 <com.google.android.material.checkbox.MaterialCheckBox
                     android:id="@+id/cbSeason"
@@ -42,7 +42,7 @@
                     android:button="@null"
                     android:gravity="center"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    app:buttonTint="#60A5FA"
+                    app:buttonTint="#FAFAFA"
                     app:useMaterialThemeColors="false" />
             </com.google.android.material.card.MaterialCardView>
 
@@ -89,7 +89,7 @@
                         android:id="@+id/tvSeasonTime"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="#6022C55E"
+                        android:textColor="@color/success_text"
                         android:textSize="13sp"
                         tools:text="5 год 15 хв" />
                 </LinearLayout>
@@ -106,7 +106,7 @@
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:layout_gravity="center"
-                    app:indicatorColor="#22C55E"
+                    app:indicatorColor="@color/success_text"
                     app:trackColor="@color/divider"
                     app:trackThickness="4dp"
                     app:indicatorSize="48dp"
@@ -117,7 +117,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:textColor="#22C55E"
+                    android:textColor="@color/success_text"
                     android:textSize="11sp"
                     android:textStyle="bold"
                     tools:text="70%" />

@@ -46,8 +46,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="#2A1B4E"
-                app:strokeColor="#7C4DFF"
+                app:cardBackgroundColor="#18181B"
+                app:strokeColor="#3F3F46"
                 app:strokeWidth="1.5dp">
 
                 <LinearLayout
@@ -82,8 +82,8 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@string/wrapped_subtitle"
-                            android:textSize="10sp"
-                            android:textColor="#D1C4E9"
+                            android:textSize="12sp"
+                            android:textColor="#A1A1AA"
                             android:layout_marginTop="2dp"
                             android:maxLines="3" />
 
@@ -98,6 +98,8 @@
                         android:paddingHorizontal="12dp"
                         android:text="@string/open"
                         android:textSize="12sp"
+                        android:textColor="@color/black"
+                        app:backgroundTint="@color/white"
                         app:cornerRadius="20dp" />
 
                 </LinearLayout>
@@ -131,7 +133,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/total_watch_time"
                         android:textSize="14sp"
-                        android:textColor="@android:color/white"
+                        android:textColor="@color/on_primary"
                         android:alpha="0.8"
                         android:layout_marginTop="8dp" />
 
@@ -141,7 +143,7 @@
                         android:layout_height="wrap_content"
                         android:textSize="42sp"
                         android:textStyle="bold"
-                        android:textColor="@android:color/white"
+                        android:textColor="@color/on_primary"
                         android:maxLines="1"
                         android:autoSizeTextType="uniform"
                         android:autoSizeMinTextSize="16sp"
@@ -153,7 +155,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textSize="14sp"
-                        android:textColor="@android:color/white"
+                        android:textColor="@color/on_primary"
                         android:alpha="0.8"
                         android:layout_marginTop="4dp"
                         tools:text="≈ 6.5 дней непрерывного просмотра" />
@@ -210,11 +212,14 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@string/movies"
-                            android:textSize="10sp"
+                            android:textSize="11sp"
                             android:textColor="?attr/colorOnSurfaceVariant"
                             android:gravity="center"
                             android:maxLines="1"
-                            android:ellipsize="end" />
+                            android:ellipsize="end"
+                            android:autoSizeTextType="uniform"
+                            android:autoSizeMinTextSize="9sp"
+                            android:autoSizeMaxTextSize="11sp" />
 
                     </LinearLayout>
 
@@ -260,11 +265,14 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@string/tv_shows"
-                            android:textSize="10sp"
+                            android:textSize="11sp"
                             android:textColor="?attr/colorOnSurfaceVariant"
                             android:gravity="center"
                             android:maxLines="1"
-                            android:ellipsize="end" />
+                            android:ellipsize="end"
+                            android:autoSizeTextType="uniform"
+                            android:autoSizeMinTextSize="9sp"
+                            android:autoSizeMaxTextSize="11sp" />
 
                     </LinearLayout>
 
@@ -310,11 +318,14 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@string/episodes"
-                            android:textSize="10sp"
+                            android:textSize="11sp"
                             android:textColor="?attr/colorOnSurfaceVariant"
                             android:gravity="center"
                             android:maxLines="1"
-                            android:ellipsize="end" />
+                            android:ellipsize="end"
+                            android:autoSizeTextType="uniform"
+                            android:autoSizeMinTextSize="9sp"
+                            android:autoSizeMaxTextSize="11sp" />
 
                     </LinearLayout>
 
@@ -1428,7 +1439,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/avg_daily_watch_time"
-                                android:textSize="10sp"
+                                android:textSize="12sp"
                                 android:textColor="?attr/colorOnSurfaceVariant"
                                 android:gravity="center" />
 
@@ -1462,7 +1473,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/genre_diversity"
-                                android:textSize="10sp"
+                                android:textSize="12sp"
                                 android:textColor="?attr/colorOnSurfaceVariant"
                                 android:gravity="center" />
 
@@ -1496,7 +1507,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/completion_rate"
-                                android:textSize="10sp"
+                                android:textSize="12sp"
                                 android:textColor="?attr/colorOnSurfaceVariant"
                                 android:gravity="center" />
 
@@ -1627,7 +1638,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/total_rewatches"
-                                android:textSize="10sp"
+                                android:textSize="12sp"
                                 android:textColor="?attr/colorOnSurfaceVariant"
                                 android:gravity="center" />
 
@@ -1662,7 +1673,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/avg_movie_runtime"
-                                android:textSize="10sp"
+                                android:textSize="12sp"
                                 android:textColor="?attr/colorOnSurfaceVariant"
                                 android:gravity="center" />
 
@@ -1707,7 +1718,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/movies_per_month"
-                                android:textSize="10sp"
+                                android:textSize="12sp"
                                 android:textColor="?attr/colorOnSurfaceVariant"
                                 android:gravity="center" />
 
@@ -1742,7 +1753,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/content_per_month"
-                                android:textSize="10sp"
+                                android:textSize="12sp"
                                 android:textColor="?attr/colorOnSurfaceVariant"
                                 android:gravity="center" />
 

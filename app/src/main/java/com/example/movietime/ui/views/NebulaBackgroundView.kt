@@ -84,13 +84,13 @@ class NebulaBackgroundView @JvmOverloads constructor(
 
     // ── Init helpers ──────────────────────────────────────────────────────
     private fun buildOrbs(dark: Boolean): List<Orb> = if (dark) listOf(
-        Orb(0.10f, 0.10f, 1.20f, 0x224F46E5.toInt(), phaseOffset = 0f,   speedX =  0.003f, speedY =  0.002f, pulsePeriod = 10f, pulseAmp = 0.08f),
-        Orb(0.90f, 0.85f, 1.10f, 0x1A6366F1.toInt(), phaseOffset = 1.1f, speedX = -0.002f, speedY = -0.002f, pulsePeriod = 12f, pulseAmp = 0.06f),
-        Orb(0.20f, 0.55f, 0.85f, 0x143B82F6.toInt(), phaseOffset = 2.3f, speedX =  0.002f, speedY = -0.003f, pulsePeriod = 9f,  pulseAmp = 0.08f),
-        Orb(0.80f, 0.30f, 0.70f, 0x127C3AED.toInt(), phaseOffset = 3.7f, speedX = -0.002f, speedY =  0.002f, pulsePeriod = 14f, pulseAmp = 0.05f),
+        Orb(0.10f, 0.10f, 1.20f, 0x22A1A1AA.toInt(), phaseOffset = 0f,   speedX =  0.003f, speedY =  0.002f, pulsePeriod = 10f, pulseAmp = 0.08f),
+        Orb(0.90f, 0.85f, 1.10f, 0x1AA1A1AA.toInt(), phaseOffset = 1.1f, speedX = -0.002f, speedY = -0.002f, pulsePeriod = 12f, pulseAmp = 0.06f),
+        Orb(0.20f, 0.55f, 0.85f, 0x1471717A.toInt(), phaseOffset = 2.3f, speedX =  0.002f, speedY = -0.003f, pulsePeriod = 9f,  pulseAmp = 0.08f),
+        Orb(0.80f, 0.30f, 0.70f, 0x1271717A.toInt(), phaseOffset = 3.7f, speedX = -0.002f, speedY =  0.002f, pulsePeriod = 14f, pulseAmp = 0.05f),
     ) else listOf(
-        Orb(0.10f, 0.10f, 1.10f, 0x154F46E5.toInt(), phaseOffset = 0f,   speedX =  0.003f, speedY =  0.002f, pulsePeriod = 10f, pulseAmp = 0.08f),
-        Orb(0.90f, 0.85f, 0.90f, 0x126366F1.toInt(), phaseOffset = 1.4f, speedX = -0.002f, speedY = -0.002f, pulsePeriod = 12f, pulseAmp = 0.06f),
+        Orb(0.10f, 0.10f, 1.10f, 0x1571717A.toInt(), phaseOffset = 0f,   speedX =  0.003f, speedY =  0.002f, pulsePeriod = 10f, pulseAmp = 0.08f),
+        Orb(0.90f, 0.85f, 0.90f, 0x1271717A.toInt(), phaseOffset = 1.4f, speedX = -0.002f, speedY = -0.002f, pulsePeriod = 12f, pulseAmp = 0.06f),
     )
 
     private fun initParticles(w: Float, h: Float, dark: Boolean) {
@@ -157,8 +157,8 @@ class NebulaBackgroundView @JvmOverloads constructor(
 
         // 2. Grid — subtle perspective dots
         val gridSpacing = 55f
-        gridPaint.color = if (dark) Color.argb(gridAlpha, 140, 160, 220)
-                          else Color.argb(gridAlpha, 100, 100, 160)
+        gridPaint.color = if (dark) Color.argb(gridAlpha, 161, 161, 170)
+                          else Color.argb(gridAlpha, 113, 113, 122)
         var gx = 0f
         while (gx < screenW) {
             var gy = 0f
@@ -192,7 +192,7 @@ class NebulaBackgroundView @JvmOverloads constructor(
             if (p.y > screenH + 4f) p.y -= screenH + 8f
             val twinkle = 0.5f + 0.5f * sin((t / p.twinklePeriod * 2f * PI + p.twinklePhase).toFloat())
             val a = (p.alpha * twinkle * baseAlpha * 255).toInt().coerceIn(0, 255)
-            starPaint.color = if (dark) Color.argb(a, 180, 200, 255) else Color.argb(a, 100, 80, 180)
+            starPaint.color = if (dark) Color.argb(a, 220, 220, 228) else Color.argb(a, 120, 120, 130)
             canvas.drawCircle(p.x, p.y, p.radius, starPaint)
         }
 
@@ -227,7 +227,7 @@ class NebulaBackgroundView @JvmOverloads constructor(
             shootPaint.shader = LinearGradient(
                 tailX, tailY, headX, headY,
                 Color.TRANSPARENT,
-                if (dark) Color.argb(alpha, 200, 220, 255) else Color.argb(alpha, 150, 130, 230),
+                if (dark) Color.argb(alpha, 240, 240, 245) else Color.argb(alpha, 120, 120, 130),
                 Shader.TileMode.CLAMP
             )
             canvas.drawLine(tailX, tailY, headX, headY, shootPaint)

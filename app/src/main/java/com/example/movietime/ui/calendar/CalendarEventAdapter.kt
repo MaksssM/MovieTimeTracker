@@ -91,17 +91,17 @@ class CalendarEventAdapter(
                 daysUntil == 0L -> {
                     binding.tvCountdownBadge.visibility = android.view.View.VISIBLE
                     binding.tvCountdownBadge.text = context.getString(R.string.countdown_today)
-                    binding.tvCountdownBadge.setTextColor(android.graphics.Color.parseColor("#F59E0B"))
+                    binding.tvCountdownBadge.setTextColor(android.graphics.Color.parseColor("#FBBF24"))
                 }
                 daysUntil == 1L -> {
                     binding.tvCountdownBadge.visibility = android.view.View.VISIBLE
                     binding.tvCountdownBadge.text = context.getString(R.string.countdown_tomorrow)
-                    binding.tvCountdownBadge.setTextColor(android.graphics.Color.parseColor("#C084FC"))
+                    binding.tvCountdownBadge.setTextColor(android.graphics.Color.parseColor("#FAFAFA"))
                 }
                 daysUntil in 2L..30L -> {
                     binding.tvCountdownBadge.visibility = android.view.View.VISIBLE
                     binding.tvCountdownBadge.text = context.getString(R.string.countdown_days, daysUntil.toInt())
-                    binding.tvCountdownBadge.setTextColor(android.graphics.Color.parseColor("#818CF8"))
+                    binding.tvCountdownBadge.setTextColor(android.graphics.Color.parseColor("#A1A1AA"))
                 }
                 else -> {
                     binding.tvCountdownBadge.visibility = android.view.View.GONE
@@ -132,16 +132,16 @@ class CalendarEventAdapter(
                 // Color code by type
                 if (release.isMovie) {
                     releaseBinding.chipType.setChipBackgroundColorResource(R.color.chip_movie_bg)
-                    releaseBinding.chipType.setTextColor(android.graphics.Color.parseColor("#60A5FA"))
-                    releaseBinding.chipType.chipIconTint = android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor("#60A5FA"))
+                    releaseBinding.chipType.setTextColor(context.getColor(R.color.info_text))
+                    releaseBinding.chipType.chipIconTint = android.content.res.ColorStateList.valueOf(context.getColor(R.color.info_text))
                     releaseBinding.releaseRoot.setBackgroundResource(R.drawable.bg_calendar_release_movie)
-                    releaseBinding.viewTypeBar.setBackgroundColor(android.graphics.Color.parseColor("#60A5FA"))
+                    releaseBinding.viewTypeBar.setBackgroundColor(context.getColor(R.color.info_text))
                 } else {
                     releaseBinding.chipType.setChipBackgroundColorResource(R.color.chip_tv_bg)
-                    releaseBinding.chipType.setTextColor(android.graphics.Color.parseColor("#22C55E"))
-                    releaseBinding.chipType.chipIconTint = android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor("#22C55E"))
+                    releaseBinding.chipType.setTextColor(context.getColor(R.color.success_text))
+                    releaseBinding.chipType.chipIconTint = android.content.res.ColorStateList.valueOf(context.getColor(R.color.success_text))
                     releaseBinding.releaseRoot.setBackgroundResource(R.drawable.bg_calendar_release_tv)
-                    releaseBinding.viewTypeBar.setBackgroundColor(android.graphics.Color.parseColor("#22C55E"))
+                    releaseBinding.viewTypeBar.setBackgroundColor(context.getColor(R.color.success_text))
                 }
                 
                 releaseBinding.chipRating.text = String.format(Locale.US, "⭐ %.1f", release.rating)

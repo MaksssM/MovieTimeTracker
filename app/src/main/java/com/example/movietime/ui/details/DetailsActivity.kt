@@ -165,7 +165,7 @@ class DetailsActivity : BaseActivity() {
                 android.widget.LinearLayout.LayoutParams.WRAP_CONTENT
             )
             text = role
-            setTextColor(resources.getColor(R.color.text_on_dark_tertiary, theme))
+            setTextColor(resources.getColor(R.color.text_secondary, theme))
             textSize = 14f
         }
         val nameView = TextView(this).apply {

@@ -58,7 +58,7 @@
                     android:id="@+id/tvYear"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/text_on_dark_secondary"
+                    android:textColor="@color/text_secondary"
                     android:textSize="13sp"
                     tools:text="2012" />
 
@@ -66,20 +66,20 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text=" • "
-                    android:textColor="@color/text_on_dark_tertiary" />
+                    android:textColor="@color/text_secondary" />
 
                 <ImageView
                     android:layout_width="12dp"
                     android:layout_height="12dp"
                     android:src="@drawable/ic_star_filled"
-                    app:tint="@color/badge_rating" />
+                    app:tint="@color/rating_text" />
 
                 <TextView
                     android:id="@+id/tvRating"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="2dp"
-                    android:textColor="@color/badge_rating"
+                    android:textColor="@color/rating_text"
                     android:textSize="13sp"
                     android:textStyle="bold"
                     tools:text="8.1" />

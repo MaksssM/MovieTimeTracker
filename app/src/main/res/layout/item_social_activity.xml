@@ -31,7 +31,7 @@
                 app:cardCornerRadius="22dp"
                 app:cardElevation="2dp"
                 app:strokeWidth="1dp"
-                app:strokeColor="#3060A5FA">
+                app:strokeColor="#30FAFAFA">
 
                 <ImageView
                     android:id="@+id/imgAvatar"
@@ -39,9 +39,9 @@
                     android:layout_height="match_parent"
                     android:scaleType="centerCrop"
                     android:src="@drawable/ic_person_24"
-                    android:background="#2060A5FA"
+                    android:background="#20FAFAFA"
                     android:padding="10dp"
-                    app:tint="#60A5FA"
+                    app:tint="#FAFAFA"
                     android:contentDescription="@null" />
             </com.google.android.material.card.MaterialCardView>
 
@@ -161,7 +161,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="4dp"
-                            android:textColor="#FBBF24"
+                            android:textColor="@color/rating_text"
                             android:textSize="14sp"
                             android:textStyle="bold"
                             tools:text="9.0" />

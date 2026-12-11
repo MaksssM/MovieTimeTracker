@@ -355,7 +355,7 @@
                             android:background="@drawable/bg_badge_accent"
                             android:paddingHorizontal="10dp"
                             android:paddingVertical="4dp"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/on_primary"
                             android:textSize="@dimen/caption_text_size"
                             android:textStyle="bold"
                             tools:text="3 нових" />
@@ -406,7 +406,7 @@
                             android:background="@drawable/bg_badge_primary"
                             android:paddingHorizontal="10dp"
                             android:paddingVertical="4dp"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/on_primary"
                             android:textSize="@dimen/caption_text_size"
                             android:textStyle="bold"
                             tools:text="5 релізів" />

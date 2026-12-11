@@ -35,7 +35,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center"
-                android:textSize="10sp"
+                android:textSize="12sp"
                 android:textStyle="bold"
                 android:textColor="?attr/colorOnSurface"
                 tools:text="2/3" />
@@ -80,7 +80,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             style="@style/Widget.MaterialComponents.Chip.Action"
-            android:textSize="10sp"
+            android:textSize="11sp"
             app:chipMinHeight="24dp"
             android:visibility="gone"
             tools:text="SPIN-OFF"

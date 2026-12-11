@@ -36,7 +36,7 @@
                     android:layout_height="24dp"
                     android:layout_gravity="center"
                     android:src="@drawable/ic_bookmark_24"
-                    app:tint="#C084FC"
+                    app:tint="#E4E4E7"
                     android:contentDescription="@null" />
 
             </FrameLayout>
@@ -62,7 +62,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/planned_content_desc"
                     android:textSize="12sp"
-                    android:textColor="#64748B"
+                    android:textColor="@color/text_secondary"
                     android:layout_marginTop="2dp" />
 
             </LinearLayout>
@@ -114,8 +114,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/total"
-                        android:textSize="10sp"
-                        android:textColor="#64748B"
+                        android:textSize="12sp"
+                        android:textColor="@color/text_secondary"
                         android:textAllCaps="true"
                         android:letterSpacing="0.06"
                         android:layout_marginTop="2dp"
@@ -144,7 +144,7 @@
                         android:text="0"
                         android:textSize="20sp"
                         android:textStyle="bold"
-                        android:textColor="#7CA8FF"
+                        android:textColor="@color/info_text"
                         android:fontFamily="@font/montserrat_semibold"
                         android:tag="font_heading"
                         tools:text="8" />
@@ -153,8 +153,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/movies"
-                        android:textSize="10sp"
-                        android:textColor="#64748B"
+                        android:textSize="12sp"
+                        android:textColor="@color/text_secondary"
                         android:textAllCaps="true"
                         android:letterSpacing="0.06"
                         android:layout_marginTop="2dp"
@@ -183,7 +183,7 @@
                         android:text="0"
                         android:textSize="20sp"
                         android:textStyle="bold"
-                        android:textColor="#C084FC"
+                        android:textColor="@color/text_primary"
                         android:fontFamily="@font/montserrat_semibold"
                         android:tag="font_heading"
                         tools:text="6" />
@@ -192,8 +192,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/tv_shows"
-                        android:textSize="10sp"
-                        android:textColor="#64748B"
+                        android:textSize="12sp"
+                        android:textColor="@color/text_secondary"
                         android:textAllCaps="true"
                         android:letterSpacing="0.06"
                         android:layout_marginTop="2dp"
@@ -229,7 +229,7 @@
                 app:tabIndicatorGravity="bottom"
                 app:tabSelectedTextColor="@color/text_primary"
                 app:tabTextColor="#64748B"
-                app:tabRippleColor="#15A855F7"
+                app:tabRippleColor="#15E4E4E7"
                 app:tabIndicatorFullWidth="false">
 
                 <com.google.android.material.tabs.TabItem
@@ -282,7 +282,7 @@
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:src="@drawable/ic_search"
-                        app:tint="#A855F7"
+                        app:tint="#E4E4E7"
                         android:contentDescription="@string/search_hint" />
 
                     <EditText
@@ -312,7 +312,7 @@
                 android:src="@drawable/ic_sort"
                 android:background="@drawable/bg_quick_action_glass"
                 android:padding="10dp"
-                app:tint="#A855F7"
+                app:tint="#E4E4E7"
                 android:contentDescription="@string/sort" />
 
         </LinearLayout>
@@ -355,7 +355,7 @@
                         android:layout_height="44dp"
                         android:layout_gravity="center"
                         android:src="@drawable/ic_bookmark_24"
-                        app:tint="#C084FC"
+                        app:tint="#E4E4E7"
                         android:contentDescription="@null" />
 
                 </FrameLayout>
@@ -373,7 +373,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/add_content_to_planned"
-                    android:textColor="#64748B"
+                    android:textColor="@color/text_secondary"
                     android:textSize="13sp"
                     android:gravity="center"
                     android:layout_marginBottom="24dp" />
@@ -384,7 +384,7 @@
                     android:layout_height="48dp"
                     android:text="@string/browse_content"
                     app:icon="@drawable/ic_search_24"
-                    app:backgroundTint="#7C3AED"
+                    app:backgroundTint="#A1A1AA"
                     android:textColor="@color/text_primary"
                     app:iconTint="@color/icon_tint"
                     app:cornerRadius="16dp" />
@@ -405,14 +405,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="16dp"
-                    app:indicatorColor="#A855F7"
-                    app:trackColor="#30A855F7" />
+                    app:indicatorColor="#E4E4E7"
+                    app:trackColor="#30E4E4E7" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/loading"
-                    android:textColor="#64748B" />
+                    android:textColor="@color/text_secondary" />
 
             </LinearLayout>
 
@@ -426,7 +426,7 @@
                 android:contentDescription="@string/add_to_planned"
                 android:src="@drawable/ic_add_24"
                 app:tint="@color/icon_tint"
-                app:backgroundTint="#7C3AED"
+                app:backgroundTint="#A1A1AA"
                 app:elevation="8dp"
                 app:borderWidth="0dp"
                 app:fabCustomSize="56dp" />

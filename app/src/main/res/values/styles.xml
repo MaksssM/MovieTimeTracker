@@ -39,7 +39,7 @@
 
     <!-- Premium Button Style -->
     <style name="Widget.App.Button.Primary" parent="Widget.MaterialComponents.Button.UnelevatedButton">
-        <item name="android:textColor">@color/text_on_dark</item>
+        <item name="android:textColor">@color/on_primary</item>
         <item name="android:textStyle">bold</item>
         <item name="android:letterSpacing">0.03</item>
         <item name="cornerRadius">18dp</item>

@@ -3,81 +3,61 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="160dp"
-    android:layout_height="wrap_content"
+    android:layout_width="168dp"
+    android:layout_height="248dp"
     android:layout_marginHorizontal="4dp"
+    android:clickable="true"
+    android:focusable="true"
     app:cardCornerRadius="16dp"
     app:cardElevation="0dp"
     app:strokeWidth="0dp"
-    app:cardBackgroundColor="@color/card_background_glass">
+    app:cardBackgroundColor="#000000">
 
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="match_parent">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <!-- Poster with play overlay -->
-        <FrameLayout
+        <!-- Full-bleed poster artwork -->
+        <ImageView
+            android:id="@+id/ivPoster"
             android:layout_width="match_parent"
-            android:layout_height="90dp">
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            tools:background="@color/primary" />
 
-            <ImageView
-                android:id="@+id/ivPoster"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="centerCrop"
-                tools:background="@color/primary" />
+        <!-- Bottom scrim for overlay text legibility -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/gradient_poster_overlay" />
 
-            <!-- Gradient overlay -->
+        <!-- Play button with glow -->
+        <FrameLayout
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_gravity="center">
+
             <View
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@drawable/gradient_poster_overlay" />
+                android:background="@drawable/bg_play_button_glow"
+                android:alpha="0.65" />
 
-            <!-- Play button with glow -->
-            <FrameLayout
-                android:layout_width="52dp"
-                android:layout_height="52dp"
-                android:layout_gravity="center">
-
-                <!-- Soft glow ring -->
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@drawable/bg_play_button_glow"
-                    android:alpha="0.65" />
-
-                <!-- Icon -->
-                <ImageView
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_play_circle_filled"
-                    app:tint="@android:color/white"
-                    android:alpha="0.95" />
-
-            </FrameLayout>
-
-            <!-- Progress bar -->
-            <ProgressBar
-                android:id="@+id/progressBar"
-                style="@style/Widget.AppCompat.ProgressBar.Horizontal"
-                android:layout_width="match_parent"
-                android:layout_height="3dp"
-                android:layout_gravity="bottom"
-                android:max="100"
-                android:progressDrawable="@drawable/progress_continue_watching"
-                tools:progress="65" />
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_play_circle_filled"
+                app:tint="@android:color/white"
+                android:alpha="0.95" />
 
         </FrameLayout>
 
+        <!-- Overlay info at the bottom -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
             android:orientation="vertical"
             android:padding="12dp">
 
@@ -85,36 +65,46 @@
                 android:id="@+id/tvTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/text_primary"
-                android:textSize="@dimen/body_text_size"
-                android:textStyle="bold"
-                android:maxLines="1"
                 android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@android:color/white"
+                android:textSize="14sp"
+                android:textStyle="bold"
                 tools:text="Breaking Bad" />
 
             <TextView
                 android:id="@+id/tvEpisode"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textColor="@color/text_secondary"
-                android:textSize="@dimen/caption_text_size"
-                android:maxLines="1"
+                android:layout_marginTop="2dp"
                 android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#CBD5E1"
+                android:textSize="11sp"
                 tools:text="S3 E5 • Mas" />
 
             <TextView
                 android:id="@+id/tvProgress"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textColor="@color/primary"
-                android:textSize="@dimen/caption_small_text_size"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/white"
+                android:textSize="11sp"
+                android:textStyle="bold"
                 tools:text="65% переглянуто" />
 
         </LinearLayout>
 
-    </LinearLayout>
+        <!-- Progress bar -->
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:layout_gravity="bottom"
+            android:max="100"
+            android:progressDrawable="@drawable/progress_continue_watching"
+            tools:progress="65" />
 
         <!-- Gradient top strip overlay -->
         <View

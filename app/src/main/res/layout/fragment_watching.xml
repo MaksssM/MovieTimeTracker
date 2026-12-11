@@ -62,7 +62,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/watching_movies"
                     android:textSize="12sp"
-                    android:textColor="#64748B"
+                    android:textColor="@color/text_secondary"
                     android:layout_marginTop="2dp" />
 
             </LinearLayout>
@@ -114,8 +114,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/total"
-                        android:textSize="10sp"
-                        android:textColor="#64748B"
+                        android:textSize="12sp"
+                        android:textColor="@color/text_secondary"
                         android:textAllCaps="true"
                         android:letterSpacing="0.06"
                         android:layout_marginTop="2dp"
@@ -144,7 +144,7 @@
                         android:text="0"
                         android:textSize="20sp"
                         android:textStyle="bold"
-                        android:textColor="#10B981"
+                        android:textColor="@color/success_text"
                         android:fontFamily="@font/montserrat_semibold"
                         android:tag="font_heading"
                         tools:text="4" />
@@ -153,8 +153,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/tv_shows"
-                        android:textSize="10sp"
-                        android:textColor="#64748B"
+                        android:textSize="12sp"
+                        android:textColor="@color/text_secondary"
                         android:textAllCaps="true"
                         android:letterSpacing="0.06"
                         android:layout_marginTop="2dp"
@@ -183,7 +183,7 @@
                         android:text="0"
                         android:textSize="20sp"
                         android:textStyle="bold"
-                        android:textColor="#7CA8FF"
+                        android:textColor="@color/info_text"
                         android:fontFamily="@font/montserrat_semibold"
                         android:tag="font_heading"
                         tools:text="1" />
@@ -192,8 +192,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/movies"
-                        android:textSize="10sp"
-                        android:textColor="#64748B"
+                        android:textSize="12sp"
+                        android:textColor="@color/text_secondary"
                         android:textAllCaps="true"
                         android:letterSpacing="0.06"
                         android:layout_marginTop="2dp"
@@ -372,7 +372,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/add_content_to_planned"
-                    android:textColor="#64748B"
+                    android:textColor="@color/text_secondary"
                     android:textSize="13sp"
                     android:gravity="center"
                     android:layout_marginBottom="24dp" />
@@ -411,7 +411,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/loading"
-                    android:textColor="#64748B" />
+                    android:textColor="@color/text_secondary" />
 
             </LinearLayout>
 

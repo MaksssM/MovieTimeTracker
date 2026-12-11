@@ -45,7 +45,7 @@
         android:text="@string/search"
         android:textColor="@color/text_primary"
         app:icon="@drawable/ic_search_premium"
-        app:backgroundTint="#60A5FA"
+        app:backgroundTint="#FAFAFA"
         app:iconTint="@android:color/white"
         app:elevation="12dp"
         app:borderWidth="0dp" />

@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.example.movietime.R
 import com.example.movietime.databinding.ItemRecentActivityBinding
@@ -42,6 +43,12 @@ class RecentActivityAdapter(
 
             val context = binding.root.context
 
+            // Status badge backgrounds are fixed dark tones (white text), except
+            // SEARCHED which uses the adaptive accent badge (on_primary text).
+            binding.tvActionBadge.setTextColor(
+                ContextCompat.getColor(context, android.R.color.white)
+            )
+
             when (item.type) {
                 RecentActivityItem.ActivityType.WATCHED -> {
                     binding.tvActionBadge.text = context.getString(R.string.activity_watched_movie)
@@ -69,6 +76,9 @@ class RecentActivityAdapter(
                         context.getString(R.string.activity_searched_tv)
                     }
                     binding.tvActionBadge.text = actionText
+                    binding.tvActionBadge.setTextColor(
+                        ContextCompat.getColor(context, R.color.on_primary)
+                    )
                     binding.tvActionBadge.setBackgroundResource(R.drawable.bg_badge_accent)
                     binding.ivActivityIcon.setBackgroundResource(R.drawable.bg_icon_3d_warning)
                     binding.ivActivityIcon.setImageResource(R.drawable.ic_search_24)

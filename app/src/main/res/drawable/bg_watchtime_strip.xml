@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Watch-time strip: same layered style as bg_hero_gradient, but with a
+     deeper violet fill and a warm amber glow accent (cinema feel) to set
+     the total-time metric apart from the surrounding purple UI. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Border: bright top-left → transparent bottom-right -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="135"
+                android:startColor="#E4E4E7"
+                android:centerColor="#71717A"
+                android:endColor="#00000000" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+
+    <!-- Fill: deep violet -->
+    <item
+        android:left="1dp"
+        android:top="1dp"
+        android:right="1dp"
+        android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="135"
+                android:startColor="#101014"
+                android:centerColor="#14141C"
+                android:endColor="#1E1E2A" />
+            <corners android:radius="23dp" />
+        </shape>
+    </item>
+
+    <!-- Warm amber glow, top-right corner -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.88"
+                android:centerY="0.02"
+                android:gradientRadius="220dp"
+                android:startColor="#26FFFFFF"
+                android:endColor="#00FFFFFF" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+
+</layer-list>

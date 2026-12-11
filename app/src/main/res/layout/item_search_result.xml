@@ -133,7 +133,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
                         android:textSize="12sp"
-                        android:textColor="#60A5FA"
+                        android:textColor="@color/text_primary"
                         android:fontFamily="@font/montserrat_semibold"
                        
                         tools:text="Фільм" />
@@ -196,7 +196,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
-                android:textSize="10sp"
+                android:textSize="11sp"
                 android:textColor="@android:color/white"
                 android:fontFamily="@font/montserrat_semibold"
                

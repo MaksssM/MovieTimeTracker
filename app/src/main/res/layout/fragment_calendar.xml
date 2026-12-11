@@ -105,12 +105,12 @@
                                 android:minHeight="0dp"
                                 android:text="@string/today"
                                 android:textSize="11sp"
-                                android:textColor="#60A5FA"
+                                android:textColor="@color/primary"
                                 app:icon="@drawable/ic_calendar_24"
                                 app:iconSize="14dp"
-                                app:iconTint="#60A5FA"
+                                app:iconTint="@color/primary"
                                 android:visibility="visible"
-                                app:rippleColor="#3060A5FA"
+                                app:rippleColor="#30FAFAFA"
                                 android:insetTop="0dp"
                                 android:insetBottom="0dp"
                                 android:paddingHorizontal="8dp"
@@ -164,7 +164,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="8dp"
-                                android:textColor="#60A5FA"
+                                android:textColor="@color/text_primary"
                                 android:textSize="12sp"
                                 android:fontFamily="@font/montserrat_semibold"
                                
@@ -194,7 +194,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="8dp"
-                                android:textColor="#22C55E"
+                                android:textColor="@color/success_text"
                                 android:textSize="12sp"
                                 android:fontFamily="@font/montserrat_semibold"
                                
@@ -273,7 +273,7 @@
                     android:text="@string/day_sat"
                     android:gravity="center"
                     android:textSize="11sp"
-                    android:textColor="#60A5FA"
+                    android:textColor="@color/text_primary"
                     android:fontFamily="@font/montserrat_semibold" />
 
                 <TextView
@@ -283,7 +283,7 @@
                     android:text="@string/day_sun"
                     android:gravity="center"
                     android:textSize="11sp"
-                    android:textColor="#F87171"
+                    android:textColor="@color/danger_text"
                     android:fontFamily="@font/montserrat_semibold" />
 
             </LinearLayout>
@@ -409,8 +409,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        app:indicatorColor="#60A5FA"
-        app:trackColor="#3060A5FA"
+        app:indicatorColor="#FAFAFA"
+        app:trackColor="#30FAFAFA"
         android:visibility="gone" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

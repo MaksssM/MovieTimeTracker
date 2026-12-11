@@ -62,8 +62,8 @@
                 android:visibility="gone"
                 app:indicatorSize="24dp"
                 app:trackThickness="2dp"
-                app:indicatorColor="#60A5FA"
-                app:trackColor="#3060A5FA" />
+                app:indicatorColor="#FAFAFA"
+                app:trackColor="#30FAFAFA" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 

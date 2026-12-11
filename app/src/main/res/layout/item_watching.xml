@@ -78,7 +78,7 @@
                         android:background="@drawable/bg_type_badge_watching"
                         android:paddingHorizontal="7dp"
                         android:paddingVertical="2dp"
-                        android:textSize="9sp"
+                        android:textSize="11sp"
                         android:textColor="#34D399"
                         android:fontFamily="@font/montserrat_semibold"
                        
@@ -110,8 +110,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="2dp"
-                            android:textSize="10sp"
-                            android:textColor="#FBBF24"
+                            android:textSize="12sp"
+                            android:textColor="@color/rating_text"
                             android:fontFamily="@font/montserrat_semibold"
                            
                             android:textStyle="bold"
@@ -212,7 +212,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="4dp"
                         android:textSize="11sp"
-                        android:textColor="#34D399"
+                        android:textColor="@color/success_text"
                         android:fontFamily="@font/montserrat_semibold"
                        
                         tools:text="62 серії" />
@@ -248,8 +248,8 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginStart="4dp"
-                            android:textSize="10sp"
-                            android:textColor="#34D399"
+                            android:textSize="12sp"
+                            android:textColor="@color/success_text"
                             android:fontFamily="@font/montserrat_semibold"
                            
                             tools:text="24/62 серій" />
@@ -258,8 +258,8 @@
                             android:id="@+id/tvProgressPercent"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textSize="10sp"
-                            android:textColor="#10B981"
+                            android:textSize="12sp"
+                            android:textColor="@color/success_text"
                             android:fontFamily="@font/montserrat_semibold"
                            
                             android:textStyle="bold"

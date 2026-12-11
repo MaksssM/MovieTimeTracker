@@ -121,7 +121,7 @@
         android:hint="@string/add_message_optional"
         app:boxBackgroundMode="outline"
         app:boxBackgroundColor="@color/surface_variant"
-        app:boxStrokeColor="#60A5FA"
+        app:boxStrokeColor="#FAFAFA"
         app:boxCornerRadiusTopStart="12dp"
         app:boxCornerRadiusTopEnd="12dp"
         app:boxCornerRadiusBottomStart="12dp"
@@ -165,7 +165,7 @@
             android:textAllCaps="false"
             app:icon="@drawable/ic_share_24"
             app:iconGravity="textStart"
-            app:backgroundTint="#A855F7"
+            app:backgroundTint="#E4E4E7"
             app:cornerRadius="12dp" />
     </LinearLayout>
 

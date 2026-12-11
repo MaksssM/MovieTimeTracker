@@ -91,7 +91,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/welcome_back"
-                            android:textColor="#64748B"
+                            android:textColor="@color/text_secondary"
                             android:textSize="13sp"
                             android:letterSpacing="0.02" />
 
@@ -129,6 +129,128 @@
             </FrameLayout>
 
             <!-- ═══════════════════════════════════════ -->
+            <!-- 1b. HERO CONTINUE WATCHING (backdrop)   -->
+            <!-- ═══════════════════════════════════════ -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/heroContinueCard"
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:layout_marginTop="8dp"
+                android:visibility="gone"
+                tools:visibility="visible"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardCornerRadius="0dp"
+                app:cardElevation="0dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_hero_gradient">
+
+                    <ImageView
+                        android:id="@+id/ivHeroBackdrop"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:scaleType="centerCrop" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_hero_scrim" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:id="@+id/tvHeroSubtitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="#CBD5E1"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            tools:text="S4E21 · 59%" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvHeroTitle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:textColor="@android:color/white"
+                                android:textSize="22sp"
+                                android:textStyle="bold"
+                                android:fontFamily="@font/montserrat_bold"
+                                android:tag="font_heading_bold"
+                                tools:text="Менталист" />
+
+                            <FrameLayout
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:layout_marginStart="12dp"
+                                android:background="@drawable/bg_quick_action_glass">
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_play_circle_filled"
+                                    app:tint="@android:color/white"
+                                    android:contentDescription="@string/continue_watching" />
+
+                            </FrameLayout>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.progressindicator.LinearProgressIndicator
+                                android:id="@+id/progressHero"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                app:indicatorColor="@android:color/white"
+                                app:trackColor="#55FFFFFF"
+                                app:trackCornerRadius="2dp"
+                                app:trackThickness="4dp"
+                                tools:progress="59" />
+
+                            <TextView
+                                android:id="@+id/tvHeroProgress"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:textColor="@android:color/white"
+                                android:textSize="12sp"
+                                tools:text="90/151" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </FrameLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ═══════════════════════════════════════ -->
             <!-- 2. HERO: Detailed Watch Time Spotlight -->
             <!-- ═══════════════════════════════════════ -->
             <LinearLayout
@@ -137,9 +259,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="14dp"
-                android:background="@drawable/bg_hero_gradient"
+                android:background="@drawable/bg_watchtime_strip"
                 android:orientation="vertical"
-                android:padding="22dp">
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="14dp">
 
                     <!-- Header Row: Indicator Bar + Title -->
                     <LinearLayout
@@ -160,7 +283,7 @@
                             android:layout_marginStart="10dp"
                             android:text="@string/total_watch_time"
                             android:textColor="@color/hero_label"
-                            android:textSize="10sp"
+                            android:textSize="11sp"
                             android:textAllCaps="true"
                             android:letterSpacing="0.14"
                             android:textStyle="bold" />
@@ -175,7 +298,7 @@
                             android:paddingVertical="4dp"
                             android:text="@string/tracker_badge"
                             android:textColor="@color/hero_accent_text"
-                            android:textSize="10sp"
+                            android:textSize="11sp"
                             android:textStyle="bold" />
 
                     </LinearLayout>
@@ -185,16 +308,16 @@
                         android:id="@+id/tvTotalTime"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="2dp"
                         android:textColor="@color/white"
-                        android:textSize="38sp"
+                        android:textSize="34sp"
                         android:textStyle="bold"
                         android:fontFamily="@font/montserrat_bold"
                         android:tag="font_heading_bold"
                         android:maxLines="1"
                         android:autoSizeTextType="uniform"
-                        android:autoSizeMinTextSize="20sp"
-                        android:autoSizeMaxTextSize="38sp"
+                        android:autoSizeMinTextSize="18sp"
+                        android:autoSizeMaxTextSize="34sp"
                         tools:text="125 год 30 хв" />
 
                     <TextView
@@ -203,7 +326,8 @@
                         android:layout_marginTop="6dp"
                         android:text="@string/watch_time_desc"
                         android:textColor="@color/hero_subtle"
-                        android:textSize="11sp" />
+                        android:textSize="11sp"
+                        android:visibility="gone" />
 
             </LinearLayout>
 
@@ -266,38 +390,39 @@
                     <!-- What to Watch / Randomizer -->
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/btnRandomizer"
-                        android:layout_width="wrap_content"
+                        android:layout_width="104dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="10dp"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
                         app:strokeWidth="1.5dp"
-                        app:strokeColor="#7C3AED"
+                        app:strokeColor="#A1A1AA"
                         android:clickable="true"
                         android:focusable="true"
                         app:cardBackgroundColor="@color/card_background">
 
                         <LinearLayout
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="12dp">
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="14dp">
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="🎲"
-                                android:textSize="16sp" />
+                                android:textSize="22sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
+                                android:layout_marginTop="6dp"
+                                android:gravity="center"
                                 android:text="@string/what_to_watch"
                                 android:textColor="@color/primary"
-                                android:textSize="13sp"
+                                android:textSize="11sp"
                                 android:textStyle="bold" />
 
                         </LinearLayout>
@@ -307,7 +432,7 @@
                     <!-- Trending -->
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/btnTrending"
-                        android:layout_width="wrap_content"
+                        android:layout_width="104dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="10dp"
                         app:cardCornerRadius="16dp"
@@ -319,16 +444,16 @@
                         app:cardBackgroundColor="@color/card_background">
 
                         <LinearLayout
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="12dp">
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="14dp">
 
                             <ImageView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
                                 android:src="@drawable/ic_trending_up_24"
                                 app:tint="@color/primary"
                                 android:contentDescription="@null" />
@@ -336,10 +461,11 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
+                                android:layout_marginTop="6dp"
+                                android:gravity="center"
                                 android:text="@string/trending"
                                 android:textColor="@color/text_primary"
-                                android:textSize="13sp"
+                                android:textSize="11sp"
                                 android:textStyle="bold" />
 
                         </LinearLayout>
@@ -349,7 +475,7 @@
                     <!-- Premieres / Calendar -->
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/btnUpcomingReleases"
-                        android:layout_width="wrap_content"
+                        android:layout_width="104dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="10dp"
                         app:cardCornerRadius="16dp"
@@ -361,16 +487,16 @@
                         app:cardBackgroundColor="@color/card_background">
 
                         <LinearLayout
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="12dp">
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="14dp">
 
                             <ImageView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
                                 android:src="@drawable/ic_calendar_24"
                                 app:tint="@color/primary"
                                 android:contentDescription="@null" />
@@ -378,10 +504,11 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
+                                android:layout_marginTop="6dp"
+                                android:gravity="center"
                                 android:text="@string/new_releases"
                                 android:textColor="@color/text_primary"
-                                android:textSize="13sp"
+                                android:textSize="11sp"
                                 android:textStyle="bold" />
 
                         </LinearLayout>
@@ -391,7 +518,7 @@
                     <!-- Collections -->
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/btnCollections"
-                        android:layout_width="wrap_content"
+                        android:layout_width="104dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="10dp"
                         app:cardCornerRadius="16dp"
@@ -403,16 +530,16 @@
                         app:cardBackgroundColor="@color/card_background">
 
                         <LinearLayout
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="12dp">
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="14dp">
 
                             <ImageView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
                                 android:src="@drawable/ic_folder"
                                 app:tint="@color/primary"
                                 android:contentDescription="@null" />
@@ -420,10 +547,11 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
+                                android:layout_marginTop="6dp"
+                                android:gravity="center"
                                 android:text="@string/collections"
                                 android:textColor="@color/text_primary"
-                                android:textSize="13sp"
+                                android:textSize="11sp"
                                 android:textStyle="bold" />
 
                         </LinearLayout>
@@ -433,7 +561,7 @@
                     <!-- Friends -->
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/btnFriends"
-                        android:layout_width="wrap_content"
+                        android:layout_width="104dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="10dp"
                         app:cardCornerRadius="16dp"
@@ -445,16 +573,16 @@
                         app:cardBackgroundColor="@color/card_background">
 
                         <LinearLayout
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="12dp">
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="14dp">
 
                             <ImageView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
                                 android:src="@drawable/ic_people_24"
                                 app:tint="@color/primary"
                                 android:contentDescription="@null" />
@@ -462,10 +590,11 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
+                                android:layout_marginTop="6dp"
+                                android:gravity="center"
                                 android:text="@string/friends"
                                 android:textColor="@color/text_primary"
-                                android:textSize="13sp"
+                                android:textSize="11sp"
                                 android:textStyle="bold" />
 
                         </LinearLayout>
@@ -475,7 +604,7 @@
                     <!-- Statistics -->
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/btnStatistics"
-                        android:layout_width="wrap_content"
+                        android:layout_width="104dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="10dp"
                         app:cardCornerRadius="16dp"
@@ -487,16 +616,16 @@
                         app:cardBackgroundColor="@color/card_background">
 
                         <LinearLayout
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="12dp">
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="14dp">
 
                             <ImageView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
                                 android:src="@drawable/ic_bar_chart_24"
                                 app:tint="@color/primary"
                                 android:contentDescription="@null" />
@@ -504,10 +633,11 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
+                                android:layout_marginTop="6dp"
+                                android:gravity="center"
                                 android:text="@string/statistics"
                                 android:textColor="@color/text_primary"
-                                android:textSize="13sp"
+                                android:textSize="11sp"
                                 android:textStyle="bold" />
 
                         </LinearLayout>
@@ -517,7 +647,7 @@
                     <!-- Search -->
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/btnSearchMovies"
-                        android:layout_width="wrap_content"
+                        android:layout_width="104dp"
                         android:layout_height="wrap_content"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
@@ -528,16 +658,16 @@
                         app:cardBackgroundColor="@color/card_background">
 
                         <LinearLayout
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="12dp">
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="14dp">
 
                             <ImageView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
                                 android:src="@drawable/ic_search_24"
                                 app:tint="@color/primary"
                                 android:contentDescription="@null" />
@@ -545,10 +675,11 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
+                                android:layout_marginTop="6dp"
+                                android:gravity="center"
                                 android:text="@string/search"
                                 android:textColor="@color/text_primary"
-                                android:textSize="13sp"
+                                android:textSize="11sp"
                                 android:textStyle="bold" />
 
                         </LinearLayout>
@@ -661,8 +792,7 @@
                                 android:layout_marginTop="4dp"
                                 android:text="@string/watched_content_desc"
                                 android:textColor="@color/text_secondary"
-                                android:alpha="0.8"
-                                android:textSize="10sp"
+                                android:textSize="11sp"
                                 android:maxLines="2" />
 
                         </LinearLayout>
@@ -733,8 +863,7 @@
                                 android:layout_marginTop="4dp"
                                 android:text="@string/planned_content_desc"
                                 android:textColor="@color/text_secondary"
-                                android:alpha="0.8"
-                                android:textSize="10sp"
+                                android:textSize="11sp"
                                 android:maxLines="2" />
 
                         </LinearLayout>
@@ -792,7 +921,6 @@
                                 android:layout_marginTop="2dp"
                                 android:text="@string/currently_in_progress"
                                 android:textColor="@color/text_secondary"
-                                android:alpha="0.85"
                                 android:textSize="11sp"
                                 android:maxLines="2" />
 
@@ -850,8 +978,8 @@
                                 android:paddingHorizontal="8dp"
                                 android:paddingVertical="3dp"
                                 android:text="@string/next_episode"
-                                android:textColor="#818CF8"
-                                android:textSize="10sp"
+                                android:textColor="#A1A1AA"
+                                android:textSize="11sp"
                                 android:textStyle="bold"
                                 android:letterSpacing="0.06"
                                 android:textAllCaps="true" />
@@ -920,7 +1048,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:textSize="11sp"
-                                    android:textColor="#64748B"
+                                    android:textColor="@color/text_secondary"
                                     android:layout_marginTop="2dp"
                                     tools:text="Переглянуто 12 з 27 серій" />
 
@@ -976,7 +1104,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="@string/recommendations_subtitle"
-                    android:textColor="#64748B"
+                    android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
 
             </LinearLayout>
@@ -1033,7 +1161,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="@string/recent_activity_subtitle"
-                            android:textColor="#64748B"
+                            android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
 
                     </LinearLayout>
@@ -1128,7 +1256,7 @@
         android:contentDescription="@string/add_movie"
         android:src="@drawable/ic_add_24"
         app:tint="@android:color/white"
-        app:backgroundTint="#6366F1"
+        app:backgroundTint="#A1A1AA"
         app:elevation="6dp"
         app:borderWidth="0dp" />
 

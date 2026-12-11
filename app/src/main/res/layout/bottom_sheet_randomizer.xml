@@ -64,7 +64,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/randomizer_subtitle"
                     android:textSize="12sp"
-                    android:textColor="#64748B"
+                    android:textColor="@color/text_secondary"
                     android:layout_marginTop="2dp" />
 
             </LinearLayout>
@@ -430,7 +430,7 @@
                                 android:background="@drawable/bg_type_badge_movie"
                                 android:paddingHorizontal="7dp"
                                 android:paddingVertical="2dp"
-                                android:textSize="9sp"
+                                android:textSize="11sp"
                                 android:textColor="@color/text_primary"
                                 android:textStyle="bold"
                                 tools:text="ФІЛЬМ" />
@@ -458,8 +458,8 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="3dp"
-                                    android:textSize="10sp"
-                                    android:textColor="#FBBF24"
+                                    android:textSize="12sp"
+                                    android:textColor="@color/rating_text"
                                     android:textStyle="bold"
                                     tools:text="8.6" />
 
@@ -488,7 +488,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textSize="12sp"
-                            android:textColor="#64748B"
+                            android:textColor="@color/text_secondary"
                             android:layout_marginTop="4dp"
                             tools:text="2014 • 2 год 49 хв" />
 
@@ -517,7 +517,7 @@
                 android:textStyle="bold"
                 app:icon="@drawable/ic_refresh_24"
                 app:iconGravity="textStart"
-                app:backgroundTint="#7C3AED"
+                app:backgroundTint="#A1A1AA"
                 android:textColor="@color/text_on_dark"
                 app:cornerRadius="18dp" />
 

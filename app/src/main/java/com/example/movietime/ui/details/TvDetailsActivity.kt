@@ -531,7 +531,7 @@ class TvDetailsActivity : BaseActivity() {
                 android.widget.LinearLayout.LayoutParams.WRAP_CONTENT
             )
             text = role
-            setTextColor(resources.getColor(R.color.text_on_dark_tertiary, theme))
+            setTextColor(resources.getColor(R.color.text_secondary, theme))
             textSize = 14f
         }
         val nameView = TextView(this).apply {
@@ -805,10 +805,10 @@ class TvDetailsActivity : BaseActivity() {
     
     private fun getStatusColor(status: String?): Int {
         return when (status) {
-            "Returning Series" -> 0xFF22C55E.toInt() // Green
-            "Ended" -> 0xFF60A5FA.toInt() // Blue
-            "Canceled" -> 0xFFEF4444.toInt() // Red
-            "In Production" -> 0xFFFBBF24.toInt() // Yellow
+            "Returning Series" -> resources.getColor(R.color.success_text, theme)
+            "Ended" -> resources.getColor(R.color.info_text, theme)
+            "Canceled" -> resources.getColor(R.color.danger_text, theme)
+            "In Production" -> resources.getColor(R.color.rating_text, theme)
             else -> resources.getColor(R.color.text_primary, theme)
         }
     }

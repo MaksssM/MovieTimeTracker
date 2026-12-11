@@ -30,7 +30,7 @@
             android:id="@+id/viewTypeBar"
             android:layout_width="3dp"
             android:layout_height="match_parent"
-            android:background="#60A5FA"
+            android:background="#FAFAFA"
             android:layout_marginEnd="12dp" />
 
         <!-- Poster with rounded corners -->
@@ -91,13 +91,13 @@
                     android:layout_height="28dp"
                     tools:text="Фильм"
                     android:textSize="11sp"
-                    app:chipBackgroundColor="#3060A5FA"
+                    app:chipBackgroundColor="@color/chip_movie_bg"
                     app:chipStrokeWidth="0dp"
-                    android:textColor="#60A5FA"
+                    android:textColor="@color/text_primary"
                     app:ensureMinTouchTargetSize="false"
                     android:paddingHorizontal="6dp"
                     app:chipIcon="@drawable/ic_movie_24"
-                    app:chipIconTint="#60A5FA"
+                    app:chipIconTint="#FAFAFA"
                     app:chipIconSize="14dp"
                     app:chipMinHeight="28dp" />
 
@@ -110,7 +110,7 @@
                     android:textSize="11sp"
                     app:chipBackgroundColor="#30FBBF24"
                     app:chipStrokeWidth="0dp"
-                    android:textColor="#FBBF24"
+                    android:textColor="@color/rating_text"
                     app:ensureMinTouchTargetSize="false"
                     android:paddingHorizontal="6dp"
                     android:layout_marginStart="6dp"

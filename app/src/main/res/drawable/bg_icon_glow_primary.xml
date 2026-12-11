@@ -9,7 +9,7 @@
         android:top="4dp"
         android:bottom="0dp">
         <shape android:shape="oval">
-            <solid android:color="#153B82F6" />
+            <solid android:color="#15D4D4D8" />
         </shape>
     </item>
     
@@ -18,8 +18,8 @@
         <shape android:shape="oval">
             <gradient
                 android:angle="135"
-                android:startColor="#60A5FA"
-                android:centerColor="#3B82F6"
+                android:startColor="#FAFAFA"
+                android:centerColor="#D4D4D8"
                 android:endColor="#2563EB"
                 android:type="linear" />
         </shape>

@@ -66,17 +66,17 @@
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:text="@string/select_all"
-                    android:textColor="#60A5FA"
+                    android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:checkable="true"
-                    app:chipBackgroundColor="#1560A5FA"
+                    app:chipBackgroundColor="@color/surface_variant"
                     app:chipCornerRadius="20dp"
-                    app:chipStrokeColor="#3060A5FA"
+                    app:chipStrokeColor="@color/outline_variant"
                     app:chipStrokeWidth="1dp"
                     app:checkedIconVisible="true"
                     app:checkedIcon="@drawable/ic_check_circle"
-                    app:checkedIconTint="#60A5FA"
-                    app:chipIconTint="#60A5FA"
+                    app:checkedIconTint="@color/text_primary"
+                    app:chipIconTint="@color/text_primary"
                     style="@style/Widget.MaterialComponents.Chip.Filter" />
             </RelativeLayout>
 
@@ -125,7 +125,7 @@
                             android:id="@+id/tvShowTitle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/text_on_dark"
                             android:textSize="17sp"
                             android:textStyle="bold"
                             android:maxLines="2"
@@ -138,11 +138,11 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
-                            android:textColor="#A0FFFFFF"
+                            android:textColor="@color/text_on_dark_secondary"
                             android:textSize="13sp"
                             android:drawablePadding="6dp"
                             app:drawableStartCompat="@drawable/ic_episodes_small"
-                            app:drawableTint="#60A5FA"
+                            app:drawableTint="@color/text_on_dark_secondary"
                             tools:text="5 сезонів • 62 серії" />
 
                         <!-- Total runtime -->
@@ -151,7 +151,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:textColor="#80FFFFFF"
+                            android:textColor="@color/text_on_dark_secondary"
                             android:textSize="12sp"
                             android:drawablePadding="6dp"
                             app:drawableStartCompat="@drawable/ic_time_small"
@@ -193,7 +193,7 @@
                             android:id="@+id/tvWatchedCount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="#22C55E"
+                            android:textColor="@color/success_text"
                             android:textSize="20sp"
                             android:textStyle="bold"
                             tools:text="45" />
@@ -202,7 +202,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/watched"
-                            android:textColor="#8022C55E"
+                            android:textColor="@color/success_text"
                             android:textSize="11sp"
                             android:textAllCaps="true"
                             android:letterSpacing="0.05" />
@@ -231,7 +231,7 @@
                             android:id="@+id/tvRemainingCount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="#F59E0B"
+                            android:textColor="@color/rating_text"
                             android:textSize="20sp"
                             android:textStyle="bold"
                             tools:text="17" />
@@ -240,7 +240,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/remaining"
-                            android:textColor="#80F59E0B"
+                            android:textColor="@color/rating_text"
                             android:textSize="11sp"
                             android:textAllCaps="true"
                             android:letterSpacing="0.05" />
@@ -255,7 +255,7 @@
                     android:layout_marginStart="6dp"
                     app:cardCornerRadius="14dp"
                     app:cardElevation="0dp"
-                    app:cardBackgroundColor="#1560A5FA">
+                    app:cardBackgroundColor="#15FAFAFA">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -268,7 +268,7 @@
                             android:id="@+id/tvWatchedTime"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="#60A5FA"
+                            android:textColor="@color/text_primary"
                             android:textSize="20sp"
                             android:textStyle="bold"
                             tools:text="32г" />
@@ -277,7 +277,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/time_spent"
-                            android:textColor="#8060A5FA"
+                            android:textColor="@color/text_secondary"
                             android:textSize="11sp"
                             android:textAllCaps="true"
                             android:letterSpacing="0.05" />
@@ -333,7 +333,7 @@
                     android:id="@+id/progressLoading"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:indeterminateTint="#60A5FA" />
+                    android:indeterminateTint="#FAFAFA" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -378,7 +378,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="@string/retry"
-                    android:textColor="#60A5FA" />
+                    android:textColor="@color/text_primary" />
             </LinearLayout>
 
             <!-- Seasons List -->
@@ -411,7 +411,7 @@
             android:layout_marginHorizontal="16dp"
             android:layout_marginTop="12dp"
             app:indicatorColor="#22C55E"
-            app:trackColor="@color/divider"
+            app:trackColor="@color/divider_on_dark"
             app:trackThickness="6dp"
             app:trackCornerRadius="3dp"
             android:progress="0" />
@@ -433,7 +433,7 @@
                 android:layout_weight="1"
                 android:layout_marginEnd="8dp"
                 android:text="@string/cancel"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/text_on_dark"
                 android:textSize="15sp"
                 app:cornerRadius="16dp"
                 app:strokeColor="@color/outline_variant"
@@ -447,7 +447,7 @@
                 android:layout_weight="1.5"
                 android:layout_marginStart="8dp"
                 android:text="@string/save_progress"
-                android:textColor="@android:color/white"
+                android:textColor="@color/on_primary"
                 android:textSize="15sp"
                 android:textStyle="bold"
                 app:cornerRadius="16dp"
@@ -457,7 +457,7 @@
                 app:icon="@drawable/ic_check_circle"
                 app:iconGravity="textStart"
                 app:iconPadding="8dp"
-                app:iconTint="@android:color/white" />
+                app:iconTint="@color/on_primary" />
         </LinearLayout>
     </LinearLayout>
 

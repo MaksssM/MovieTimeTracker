@@ -71,7 +71,7 @@
                                     android:layout_height="22dp"
                                     android:layout_gravity="center"
                                     android:src="@drawable/ic_time"
-                                    app:tint="#A5B4FC"
+                                    app:tint="@color/black"
                                     android:contentDescription="@string/total_time_spent" />
 
                             </FrameLayout>
@@ -92,8 +92,8 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/total_time_spent"
-                                android:textSize="10sp"
-                                android:textColor="#64748B"
+                                android:textSize="12sp"
+                                android:textColor="@color/text_secondary"
                                 android:textAllCaps="true"
                                 android:letterSpacing="0.08"
                                 android:layout_marginTop="3dp"
@@ -127,7 +127,7 @@
                                     android:layout_height="22dp"
                                     android:layout_gravity="center"
                                     android:src="@drawable/ic_movie"
-                                    app:tint="#86EFAC"
+                                    app:tint="@color/black"
                                     android:contentDescription="@string/watched" />
 
                             </FrameLayout>
@@ -148,8 +148,8 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/watched"
-                                android:textSize="10sp"
-                                android:textColor="#64748B"
+                                android:textSize="12sp"
+                                android:textColor="@color/text_secondary"
                                 android:textAllCaps="true"
                                 android:letterSpacing="0.08"
                                 android:layout_marginTop="3dp"
@@ -183,7 +183,7 @@
                         app:tabIndicatorGravity="bottom"
                         app:tabSelectedTextColor="@color/text_primary"
                         app:tabTextColor="#64748B"
-                        app:tabRippleColor="#15818CF8" />
+                        app:tabRippleColor="#15A1A1AA" />
 
                 </com.google.android.material.card.MaterialCardView>
 
@@ -224,7 +224,7 @@
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:src="@drawable/ic_search"
-                        app:tint="#818CF8"
+                        app:tint="#A1A1AA"
                         android:contentDescription="@string/search_hint" />
 
                     <EditText
@@ -255,7 +255,7 @@
                 android:src="@drawable/ic_sort"
                 android:background="@drawable/bg_quick_action_glass"
                 android:padding="10dp"
-                app:tint="#818CF8"
+                app:tint="#A1A1AA"
                 android:contentDescription="@string/sort" />
 
         </LinearLayout>
@@ -297,7 +297,7 @@
                         android:layout_height="44dp"
                         android:layout_gravity="center"
                         android:src="@drawable/ic_movie"
-                        app:tint="#818CF8"
+                        app:tint="#A1A1AA"
                         android:contentDescription="@string/app_name" />
 
                 </FrameLayout>
@@ -316,7 +316,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/start_watching_hint"
                     android:textSize="13sp"
-                    android:textColor="#64748B"
+                    android:textColor="@color/text_secondary"
                     android:gravity="center"
                     android:layout_marginTop="6dp" />
 
@@ -329,8 +329,8 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:visibility="gone"
-                app:indicatorColor="#818CF8"
-                app:trackColor="#20818CF8" />
+                app:indicatorColor="#A1A1AA"
+                app:trackColor="#20A1A1AA" />
 
         </FrameLayout>
 

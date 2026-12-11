@@ -5,8 +5,8 @@
     <gradient
         android:type="radial"
         android:gradientRadius="150dp"
-        android:startColor="#503B82F6"
-        android:centerColor="#208B5CF6"
+        android:startColor="#50D4D4D8"
+        android:centerColor="#20D4D4D8"
         android:endColor="#00000000" />
     <size android:width="300dp" android:height="300dp" />
 </shape>

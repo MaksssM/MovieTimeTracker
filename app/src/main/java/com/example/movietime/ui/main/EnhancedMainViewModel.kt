@@ -15,7 +15,8 @@ import javax.inject.Inject
 class EnhancedMainViewModel @Inject constructor(
     private val repository: SimpleEnhancedRepository,
     private val recommendationService: com.example.movietime.service.RecommendationService,
-    private val todayRepository: com.example.movietime.data.repository.TodayRepository
+    private val todayRepository: com.example.movietime.data.repository.TodayRepository,
+    private val appRepository: com.example.movietime.data.repository.AppRepository
 ) : ViewModel() {
 
     private val _backgroundImage = MutableStateFlow<String?>(null)
@@ -131,11 +132,39 @@ class EnhancedMainViewModel @Inject constructor(
     fun loadContinueWatching() {
         viewModelScope.launch {
             try {
-                _continueWatching.value = todayRepository.getContinueWatchingPreview()
+                val items = todayRepository.getContinueWatchingPreview()
+                _continueWatching.value = items
+                loadHeroBackdrop(items)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 _error.value = e.message
+            }
+        }
+    }
+
+    // Backdrop for the hero card on the main screen. ContinueWatching items
+    // carry only poster paths (local DB has no backdrop), so fetch the hero
+    // item's backdrop from TMDB details; the fragment falls back to the
+    // poster while this is in flight or if it fails.
+    private val _heroBackdrop = MutableStateFlow<String?>(null)
+    val heroBackdrop: StateFlow<String?> = _heroBackdrop.asStateFlow()
+
+    private fun loadHeroBackdrop(
+        items: List<com.example.movietime.data.model.ContinueWatchingItem>
+    ) {
+        val hero = items.firstOrNull { it.mediaType == "tv" } ?: items.firstOrNull() ?: return
+        viewModelScope.launch {
+            _heroBackdrop.value = try {
+                if (hero.mediaType == "tv") {
+                    appRepository.getTvShowDetails(hero.id).backdropPath
+                } else {
+                    appRepository.getMovieDetails(hero.id).backdropPath
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                null
             }
         }
     }

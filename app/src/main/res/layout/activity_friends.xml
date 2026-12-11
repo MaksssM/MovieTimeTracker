@@ -99,7 +99,7 @@
                 android:text="@string/sign_in"
                 android:textColor="@android:color/white"
                 android:textAllCaps="false"
-                app:backgroundTint="#60A5FA"
+                app:backgroundTint="#FAFAFA"
                 app:cornerRadius="16dp"
                 app:icon="@drawable/ic_login_24"
                 app:iconGravity="textStart"
@@ -133,11 +133,11 @@
                     android:background="@android:color/transparent"
                     app:tabMode="fixed"
                     app:tabGravity="fill"
-                    app:tabIndicatorColor="#60A5FA"
+                    app:tabIndicatorColor="#FAFAFA"
                     app:tabIndicatorHeight="3dp"
                     app:tabSelectedTextColor="@color/text_primary"
                     app:tabTextColor="@color/text_secondary"
-                    app:tabRippleColor="#2060A5FA"
+                    app:tabRippleColor="#20FAFAFA"
                     app:tabTextAppearance="@style/TabTextStyle">
 
                     <com.google.android.material.tabs.TabItem
@@ -176,7 +176,7 @@
         android:src="@drawable/ic_person_add_24"
         android:contentDescription="@string/add_friend"
         app:tint="@android:color/white"
-        app:backgroundTint="#60A5FA"
+        app:backgroundTint="#FAFAFA"
         app:elevation="12dp"
         app:borderWidth="0dp" />
 
@@ -195,8 +195,8 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:indeterminate="true"
-            app:indicatorColor="#60A5FA"
-            app:trackColor="#3060A5FA" />
+            app:indicatorColor="#FAFAFA"
+            app:trackColor="#30FAFAFA" />
     </FrameLayout>
 
 </FrameLayout>

@@ -10,23 +10,32 @@
     <color name="transparent">#00000000</color>
 
     <!-- Core Backgrounds — soft lavender-white -->
-    <color name="background">#F5F3FA</color>
-    <color name="app_bg">#F5F3FA</color>
-    <color name="background_primary">#F5F3FA</color>
+    <color name="background">#F4F4F5</color>
+    <color name="app_bg">#F4F4F5</color>
+    <color name="background_primary">#F4F4F5</color>
     <color name="surface">#FFFFFF</color>
-    <color name="surface_variant">#F0EDF6</color>
+    <color name="surface_variant">#E4E4E7</color>
     <color name="surface_elevated">#FFFFFF</color>
     <color name="surface_card">#FFFFFF</color>
 
     <!-- Primary brand colors (same in both themes) -->
-    <color name="primary">#FF7C5CE7</color>
-    <color name="primary_container">#FF6366F1</color>
-    <color name="primary_dark">#FF4338CA</color>
-    <color name="primary_light">#FFC7D2FE</color>
-    <color name="secondary_container">#FF00B8D4</color>
-    <color name="accent">#FF00B8D4</color>
-    <color name="accent_light">#FF80F5FF</color>
-    <color name="accent_dark">#FF177B73</color>
+    <color name="primary">#FF18181B</color>
+    <color name="primary_container">#FFE4E4E7</color>
+    <color name="primary_dark">#FF3F3F46</color>
+    <color name="primary_light">#FFE4E4E7</color>
+    <color name="secondary_container">#FFE4E4E7</color>
+    <color name="secondary">#FF71717A</color>
+    <color name="tertiary">#FF71717A</color>
+    <color name="accent">#FF18181B</color>
+    <color name="accent_light">#FFD4D4D8</color>
+    <color name="accent_dark">#FF52525B</color>
+
+    <!-- Readable semantic TEXT colors — adaptive per theme (values-night overrides) -->
+    <color name="on_primary">#FFFFFFFF</color>
+    <color name="success_text">#FF15803D</color>
+    <color name="info_text">#FF2563EB</color>
+    <color name="rating_text">#FFB45309</color>
+    <color name="danger_text">#FFDC2626</color>
 
     <!-- Semantic colors (same in both themes) -->
     <color name="success">#FF00C853</color>
@@ -36,7 +45,7 @@
 
     <!-- Text / Content on Surface — dark text on light backgrounds -->
     <color name="on_surface">#FF1B1B1F</color>
-    <color name="on_surface_variant">#FF49454F</color>
+    <color name="on_surface_variant">#FF52525B</color>
     <color name="text_primary">@color/on_surface</color>
     <color name="text_secondary">@color/on_surface_variant</color>
     <color name="primary_text">@color/on_surface</color>
@@ -85,7 +94,7 @@
     <color name="card_bg_elevated">#FFFFFF</color>
 
     <!-- Theme-specific references -->
-    <color name="md_theme_light_primaryContainer">#FFE8DEF8</color>
+    <color name="md_theme_light_primaryContainer">#FFE4E4E7</color>
     <color name="primaryContainer">@color/primary_container</color>
     <color name="primary_variant">@color/primary_dark</color>
 
@@ -147,7 +156,7 @@
     <!-- Named accent colors -->
     <color name="success_green_light">@color/success_light</color>
     <color name="accent_purple_light">@color/primary_light</color>
-    <color name="accent_blue">#FF4A7FD4</color>
+    <color name="accent_blue">#FF2563EB</color>
 
     <!-- Social -->
     <color name="social_accent">#FFE84080</color>
@@ -156,9 +165,9 @@
     <color name="social_accent_alpha_icon">#80E84080</color>
 
     <!-- Chip backgrounds (alpha on light) -->
-    <color name="chip_movie_bg">#264A7FD4</color>
-    <color name="chip_tv_bg">#2600B8D4</color>
-    <color name="chip_genre_bg">#1A49454F</color>
+    <color name="chip_movie_bg">#1A18181B</color>
+    <color name="chip_tv_bg">#1A18181B</color>
+    <color name="chip_genre_bg">#1A18181B</color>
     <color name="chip_genre_text">@color/on_surface</color>
     <color name="chip_stroke_color">#33000000</color>
 
@@ -184,15 +193,15 @@
     <color name="status_search">#2600B8D4</color>
 
     <!-- Home category cards — opaque per theme (no translucency wash) -->
-    <color name="home_watched_bg">#E9F7EF</color>
-    <color name="home_watched_stroke">#A8E0C0</color>
-    <color name="home_planned_bg">#EFE9FB</color>
-    <color name="home_planned_stroke">#C9BCF0</color>
-    <color name="home_watching_bg">#E9F1FD</color>
-    <color name="home_watching_stroke">#AECDF5</color>
+    <color name="home_watched_bg">#F4F4F5</color>
+    <color name="home_watched_stroke">#D4D4D8</color>
+    <color name="home_planned_bg">#F4F4F5</color>
+    <color name="home_planned_stroke">#D4D4D8</color>
+    <color name="home_watching_bg">#F4F4F5</color>
+    <color name="home_watching_stroke">#D4D4D8</color>
     <!-- Hero spotlight text tones (dark violet card, both themes) -->
-    <color name="hero_label">#A89DDB</color>
-    <color name="hero_value_suffix">#C4BDE6</color>
-    <color name="hero_subtle">#9B94BE</color>
-    <color name="hero_accent_text">#C4B5FD</color>
+    <color name="hero_label">#A1A1AA</color>
+    <color name="hero_value_suffix">#A1A1AA</color>
+    <color name="hero_subtle">#71717A</color>
+    <color name="hero_accent_text">#FAFAFA</color>
 </resources>

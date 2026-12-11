@@ -104,11 +104,11 @@
                         android:background="@drawable/bg_glass"
                         app:tabMode="fixed"
                         app:tabGravity="fill"
-                        app:tabIndicatorColor="#60A5FA"
+                        app:tabIndicatorColor="#FAFAFA"
                         app:tabIndicatorHeight="3dp"
                         app:tabSelectedTextColor="@color/text_primary"
                         app:tabTextColor="@color/text_secondary"
-                        app:tabRippleColor="#3060A5FA">
+                        app:tabRippleColor="#30FAFAFA">
 
                         <com.google.android.material.tabs.TabItem
                             android:layout_width="wrap_content"
@@ -197,14 +197,14 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="56dp"
                                 android:text="@string/sign_in"
-                                android:textColor="@android:color/white"
+                                android:textColor="@color/on_primary"
                                 android:textSize="16sp"
                                 android:textAllCaps="false"
-                                app:backgroundTint="#60A5FA"
+                                app:backgroundTint="@color/primary"
                                 app:cornerRadius="16dp"
                                 app:icon="@drawable/ic_login_24"
                                 app:iconGravity="textStart"
-                                app:iconTint="@android:color/white" />
+                                app:iconTint="@color/on_primary" />
                         </LinearLayout>
 
                         <!-- Sign Up Form -->
@@ -304,14 +304,14 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="56dp"
                                 android:text="@string/sign_up"
-                                android:textColor="@android:color/white"
+                                android:textColor="@color/black"
                                 android:textSize="16sp"
                                 android:textAllCaps="false"
                                 app:backgroundTint="#34D399"
                                 app:cornerRadius="16dp"
                                 app:icon="@drawable/ic_person_add_24"
                                 app:iconGravity="textStart"
-                                app:iconTint="@android:color/white" />
+                                app:iconTint="@color/black" />
                         </LinearLayout>
                     </ViewFlipper>
 
@@ -360,7 +360,7 @@
                         app:icon="@drawable/ic_google"
                         app:iconGravity="textStart"
                         app:iconTint="@null"
-                        app:rippleColor="#2060A5FA" />
+                        app:rippleColor="#20FAFAFA" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -375,7 +375,7 @@
                 android:textSize="14sp"
                 android:textAllCaps="false"
                 style="@style/Widget.MaterialComponents.Button.TextButton"
-                app:rippleColor="#2060A5FA" />
+                app:rippleColor="#20FAFAFA" />
 
         </LinearLayout>
     </ScrollView>
@@ -395,8 +395,8 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:indeterminate="true"
-            app:indicatorColor="#60A5FA"
-            app:trackColor="#3060A5FA" />
+            app:indicatorColor="#FAFAFA"
+            app:trackColor="#30FAFAFA" />
     </FrameLayout>
 
 </FrameLayout>

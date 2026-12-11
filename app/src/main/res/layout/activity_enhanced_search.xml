@@ -158,7 +158,7 @@
                     android:layout_width="16dp"
                     android:layout_height="16dp"
                     android:src="@drawable/ic_filter"
-                    app:tint="#C084FC"
+                    app:tint="@color/text_primary"
                     android:contentDescription="@null" />
 
                 <TextView
@@ -167,7 +167,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:text="@string/advanced_filters"
-                    android:textColor="#C084FC"
+                    android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:fontFamily="@font/montserrat_semibold" />
 
@@ -178,8 +178,8 @@
                     android:layout_marginStart="8dp"
                     android:background="@drawable/bg_event_count_micro"
                     android:gravity="center"
-                    android:textColor="@android:color/white"
-                    android:textSize="10sp"
+                    android:textColor="@color/text_primary"
+                    android:textSize="11sp"
                     android:textStyle="bold"
                     android:visibility="gone"
                     tools:text="2"
@@ -210,7 +210,7 @@
                     app:tabSelectedTextColor="@color/text_primary"
                     app:tabTextColor="@color/text_secondary"
                     app:tabTextAppearance="@style/TextAppearance.MovieTime.Tab"
-                    app:tabRippleColor="#2060A5FA">
+                    app:tabRippleColor="#20FAFAFA">
 
                     <com.google.android.material.tabs.TabItem
                         android:layout_width="wrap_content"
@@ -353,7 +353,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/clear_history"
-                        android:textColor="#60A5FA"
+                        android:textColor="@color/text_primary"
                         android:textSize="13sp"
                         android:paddingHorizontal="8dp"
                         android:paddingVertical="4dp"
@@ -472,8 +472,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="16dp"
-                    app:indicatorColor="#60A5FA"
-                    app:trackColor="#2060A5FA" />
+                    app:indicatorColor="#FAFAFA"
+                    app:trackColor="#20FAFAFA" />
 
                 <TextView
                     android:layout_width="wrap_content"

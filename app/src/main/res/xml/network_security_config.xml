@@ -7,17 +7,35 @@
         </trust-anchors>
     </base-config>
 
-    <!-- TMDB API - тільки HTTPS з certificate pinning -->
+    <!-- TMDB API - тільки HTTPS з certificate pinning.
+         Pins are SPKI hashes of the CURRENT chains (verified 2026-12-11):
+         api.themoviedb.org is issued under Amazon RSA 2048 M04 / Amazon Root CA 1,
+         image.tmdb.org under Let's Encrypt YR2 / ISRG Root X1. The previous
+         DigiCert/ISRG pins no longer matched api.themoviedb.org, which silently
+         broke every TMDB API call on fresh installs ("Pin verification failed");
+         warm OkHttp cache in the long-lived debug install masked it.
+         Re-verify chains before the expiration date if TMDB rotates CAs. -->
     <domain-config cleartextTrafficPermitted="false">
         <domain includeSubdomains="true">api.themoviedb.org</domain>
+        <pin-set expiration="2027-12-31">
+            <!-- Amazon RSA 2048 M04 (intermediate, valid to 2030) -->
+            <pin digest="SHA-256">G9LNNAql897egYsabashkzUCTEJkWBzgoEtk8X/678c=</pin>
+            <!-- Amazon Root CA 1 (presented in chain, valid to 2037) -->
+            <pin digest="SHA-256">++MBgDH5WGvL9Bcn5Be30cRcL0f5O+NyoXuWtQdX1aI=</pin>
+        </pin-set>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+
+    <domain-config cleartextTrafficPermitted="false">
         <domain includeSubdomains="true">image.tmdb.org</domain>
-        <pin-set expiration="2026-12-31">
-            <!-- TMDB використовує Let's Encrypt / DigiCert сертифікати -->
-            <!-- SHA-256 pin для api.themoviedb.org (backup pins) -->
-            <pin digest="SHA-256">C5+lpZ7tcVwmwQIMcRtPbsQtWLABXhQzejna0wHFr8M=</pin>
-            <!-- DigiCert Global Root CA -->
-            <pin digest="SHA-256">i7WTqTvh0OioIruIfFR4kMPnBqrS2rdiVPl/s2uC/CY=</pin>
-            <!-- ISRG Root X1 (Let's Encrypt) -->
+        <pin-set expiration="2027-12-31">
+            <!-- Let's Encrypt YR2 (intermediate, valid to 2028) -->
+            <pin digest="SHA-256">nWN7PSep5XDQdge5zK24CnCRXHr3KvzhKEGxsdqCX9E=</pin>
+            <!-- ISRG Root YR (valid to 2032) -->
+            <pin digest="SHA-256">fk6IOKit1ild5647BH06ujSIq5XbCgqlbYl6ANhhi88=</pin>
+            <!-- ISRG Root X1 (valid to 2035) -->
             <pin digest="SHA-256">C5+lpZ7tcVwmwQIMcRtPbsQtWLABXhQzejna0wHFr8M=</pin>
         </pin-set>
         <trust-anchors>

@@ -134,7 +134,7 @@
                 android:layout_marginTop="56dp"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="8dp"
-                app:cardBackgroundColor="#CC3B82F6"
+                app:cardBackgroundColor="#CCD4D4D8"
                 android:visibility="gone"
                 tools:visibility="gone"
                 app:layout_collapseMode="parallax">
@@ -278,7 +278,7 @@
                                 android:layout_width="14dp"
                                 android:layout_height="14dp"
                                 android:src="@drawable/ic_tv_24"
-                                app:tint="#A78BFA"
+                                app:tint="@color/text_secondary"
                                 android:contentDescription="@null" />
 
                             <TextView
@@ -286,7 +286,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="4dp"
                                 android:text="@string/tv_shows"
-                                android:textColor="#A78BFA"
+                                android:textColor="@color/text_secondary"
                                 android:textSize="11sp"
                                 android:fontFamily="@font/montserrat_semibold" />
                         </LinearLayout>
@@ -667,7 +667,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:text="@string/user_score"
-                            android:textColor="@color/text_on_dark_tertiary"
+                            android:textColor="@color/text_secondary"
                             android:textSize="11sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -1069,7 +1069,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="@string/first_air_date"
-                            android:textColor="@color/text_on_dark_tertiary"
+                            android:textColor="@color/text_secondary"
                             android:textSize="14sp" />
 
                         <TextView
@@ -1100,7 +1100,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="@string/last_air_date"
-                            android:textColor="@color/text_on_dark_tertiary"
+                            android:textColor="@color/text_secondary"
                             android:textSize="14sp" />
 
                         <TextView
@@ -1131,7 +1131,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="@string/episode_runtime"
-                            android:textColor="@color/text_on_dark_tertiary"
+                            android:textColor="@color/text_secondary"
                             android:textSize="14sp" />
 
                         <TextView
@@ -1162,7 +1162,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="@string/status"
-                            android:textColor="@color/text_on_dark_tertiary"
+                            android:textColor="@color/text_secondary"
                             android:textSize="14sp" />
 
                         <TextView
@@ -1193,7 +1193,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="@string/votes"
-                            android:textColor="@color/text_on_dark_tertiary"
+                            android:textColor="@color/text_secondary"
                             android:textSize="14sp" />
 
                         <TextView

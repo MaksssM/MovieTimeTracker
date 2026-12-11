@@ -6,8 +6,8 @@
         <shape android:shape="oval">
             <gradient
                 android:gradientRadius="60%p"
-                android:startColor="#6060A5FA"
-                android:centerColor="#3060A5FA"
+                android:startColor="#60FAFAFA"
+                android:centerColor="#30FAFAFA"
                 android:endColor="@android:color/transparent"
                 android:type="radial" />
         </shape>
