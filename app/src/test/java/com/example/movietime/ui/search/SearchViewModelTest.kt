@@ -88,6 +88,8 @@ class SearchViewModelTest {
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
+        whenever(appContext.getString(org.mockito.kotlin.any<Int>(), org.mockito.kotlin.any<String>()))
+            .thenAnswer { it.arguments[1].toString() }
     }
 
     @After

@@ -1,8 +1,11 @@
 package com.example.movietime.ui.details
 
+import kotlinx.coroutines.CancellationException
+
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.content.Context
+import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
 import android.widget.EditText
@@ -20,6 +23,7 @@ import androidx.lifecycle.lifecycleScope
 import coil.load
 import coil.request.CachePolicy
 import com.example.movietime.databinding.ActivityDetailsBinding
+import com.example.movietime.ui.person.PersonDetailsActivity
 import dagger.hilt.android.AndroidEntryPoint
 import com.example.movietime.util.Utils
 import com.example.movietime.R
@@ -84,7 +88,14 @@ class DetailsActivity : BaseActivity() {
     }
 
     private fun setupCastRecyclerView() {
-        castAdapter = CastAdapter()
+        castAdapter = CastAdapter { cast ->
+            startActivity(
+                Intent(this, PersonDetailsActivity::class.java).apply {
+                    putExtra("PERSON_ID", cast.id)
+                    putExtra("PERSON_NAME", cast.name)
+                }
+            )
+        }
         binding.rvCast.apply {
             layoutManager = LinearLayoutManager(this@DetailsActivity, LinearLayoutManager.HORIZONTAL, false)
             adapter = castAdapter
@@ -931,6 +942,8 @@ class DetailsActivity : BaseActivity() {
             val outputFormat = java.text.SimpleDateFormat("MMM d", Locale.getDefault())
             val date = inputFormat.parse(dateStr)
             date?.let { outputFormat.format(it) } ?: "N/A"
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             dateStr.take(10)
         }

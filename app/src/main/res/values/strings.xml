@@ -112,12 +112,12 @@
     <string name="avg_rating">Avg Rating</string>
     <string name="rating_short">Rating</string>
     <string name="categories">Categories</string>
-    <string name="categories_subtitle">Your personal lists and media library</string>
+    <string name="categories_subtitle">Counts by type; lists can overlap</string>
     <string name="recommendations_subtitle">Based on your viewing preferences</string>
     <string name="recent_activity_subtitle">Latest watched and added titles</string>
     <string name="watched_content_desc">Watched content</string>
     <string name="planned_content_desc">In your watchlist</string>
-    <string name="category_breakdown_format">%1$d movies • %2$d TV</string>
+    <string name="category_breakdown_format">Movies: %1$d · Series: %2$d</string>
     <string name="this_year_streak_format">✨ %d this year</string>
     <string name="streak_days_format">🔥 %d days streak</string>
     <string name="tracker_badge">🎬 TRACKER</string>
@@ -349,11 +349,11 @@
     <string name="new_releases">New Releases</string>
     <string name="activity_added_planned">Added to Planned</string>
     <string name="activity_started_series">Started watching a series</string>
+    <string name="activity_started_movie">Started watching a movie</string>
+    <string name="activity_progress_updated">Updated viewing progress</string>
     <string name="two_hours_ago">2 hours ago</string>
     <string name="yesterday">Yesterday</string>
     <string name="three_days_ago">3 days ago</string>
-    <string name="text_on_dark">@android:color/white</string>
-
     <!-- TV Show Status -->
     <string name="status_ongoing"> • Ongoing</string>
     <string name="status_ended">Ended</string>
@@ -441,6 +441,7 @@
     <string name="find_friends_hint">Find friends by their username</string>
     <string name="no_activity">No activity</string>
     <string name="activity_hint">Your friends haven\'t shared any activity yet</string>
+    <string name="activity_progress">Progress update</string>
     <string name="no_requests">No requests</string>
     <string name="incoming_requests">Incoming requests</string>
     <string name="recommendations">Recommendations from friends</string>
@@ -612,7 +613,10 @@
     <string name="delete_collection">Delete Collection</string>
     <string name="no_collections">You have no collections yet.\nCreate your first!</string>
     <string name="collection_tab_empty">This collection is empty.\nAdd movies or shows here!</string>
-    <string name="items_count">%d items</string>
+    <plurals name="items_count">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
     <string name="your_progress">Your Progress</string>
     <string name="create_new_collection">Create new collection</string>
     <string name="delete_collection_title">Delete Collection?</string>
@@ -641,6 +645,7 @@
     <string name="source_recommendations">Smart AI Picks</string>
     <string name="source_top_rated">Top Rated</string>
     <string name="no_random_items">No content found for selected filters</string>
+    <string name="genre_not_available_for_tv">This genre is not available for TV shows</string>
     <string name="type_all">All</string>
     <string name="type_movies">Movies</string>
     <string name="type_tv">TV Shows</string>
@@ -792,6 +797,23 @@
     <string name="wrapped_share_results">📤 Share Results</string>
     <string name="your_rating_label">Your Rating:</string>
     <string name="wrapped_year_title">%d Wrapped</string>
+    <string name="wrapped_title">Year in Review</string>
+    <string name="error_loading_format">Failed to load: %1$s</string>
+    <string name="error_adding_format">Failed to add: %1$s</string>
+    <string name="error_removing_format">Failed to remove: %1$s</string>
+    <string name="error_moving_format">Failed to move: %1$s</string>
+    <string name="error_search_format">Search failed: %1$s</string>
+    <string name="error_backup_loading_format">Error loading backups: %1$s</string>
+    <string name="error_generic_format">Error: %1$s</string>
+    <string name="collection_name_hint">Collection name</string>
+    <string name="collection_description_hint">Description (optional)</string>
+    <string name="badge_new">NEW</string>
+    <string name="wrapped_card_title">MovieTime Wrapped</string>
+    <string name="collections_discover_title">Trending in Sci-Fi</string>
+    <string name="collections_chip_action">Action</string>
+    <string name="collections_chip_universes">🌌 Cinematic Universes</string>
+    <string name="collections_chip_neo_noir">Neo-Noir</string>
+    <string name="notifications_permission_denied">Notification permission denied. Enable it in system settings to receive episode alerts.</string>
     <string name="wrapped_rewatch_count_format">%d times</string>
     <string name="wrapped_days_equivalent">That is %.1f days non-stop!</string>
     <string name="wrapped_hours_equivalent">That is %.1f hours non-stop!</string>
@@ -832,4 +854,144 @@
 
     <string name="share_wrapped_template">🎬 My Cinematic Year %1$d 🎬\n\n⏱️ Total Watch Time: %2$s\n🎬 Movies: %3$d\n📺 Episodes: %4$d\n⭐ Favorite: %5$s\n\n#MovieTimeWrapped #CinematicYear%1$d</string>
     <string name="share_wrapped_template_no_favorite">🎬 My Cinematic Year %1$d 🎬\n\n⏱️ Total Watch Time: %2$s\n🎬 Movies: %3$d\n📺 Episodes: %4$d\n\n#MovieTimeWrapped #CinematicYear%1$d</string>
+
+    <string name="universes_title">Cinematic Universes</string>
+    <string-array name="seed_universe_names">
+        <item>Marvel Cinematic Universe</item>
+        <item>DC Extended Universe</item>
+        <item>Star Wars</item>
+        <item>Wizarding World</item>
+        <item>Middle-earth</item>
+    </string-array>
+    <string-array name="seed_universe_descriptions">
+        <item>An interconnected cinematic universe from Marvel Studios spanning more than 30 films and series.</item>
+        <item>The DC Films cinematic universe founded by Zack Snyder in 2013.</item>
+        <item>The universe of a galaxy far, far away from Lucasfilm and Disney.</item>
+        <item>The magical world of Harry Potter and Fantastic Beasts.</item>
+        <item>Peter Jackson\'s Tolkien adaptations — The Lord of the Rings and The Hobbit.</item>
+    </string-array>
+    <string-array name="seed_saga_names">
+        <item>Infinity Saga</item>
+        <item>Multiverse Saga</item>
+        <item>Main Universe</item>
+        <item>Prequel Trilogy</item>
+        <item>Original Trilogy</item>
+        <item>Sequel Trilogy</item>
+        <item>Anthology</item>
+        <item>Harry Potter</item>
+        <item>Fantastic Beasts</item>
+        <item>The Lord of the Rings</item>
+        <item>The Hobbit</item>
+    </string-array>
+    <string-array name="seed_saga_descriptions">
+        <item>MCU Phases 1–3, culminating in Avengers: Endgame.</item>
+        <item>Phases 4–6, exploring the multiverse.</item>
+        <item>DCEU films from Man of Steel to Aquaman.</item>
+        <item>Episodes I–III: the rise and fall of Anakin Skywalker.</item>
+        <item>Episodes IV–VI: Luke Skywalker and the fall of the Empire.</item>
+        <item>Episodes VII–IX: a new generation.</item>
+        <item>Standalone films set in the Star Wars universe.</item>
+        <item>Eight films about the Hogwarts student.</item>
+        <item>The adventures of Newt Scamander.</item>
+        <item>The trilogy about the destruction of the One Ring.</item>
+        <item>The trilogy about Bilbo Baggins\' adventures.</item>
+    </string-array>
+    <string-array name="seed_entry_names">
+        <item>Iron Man</item>
+        <item>The Incredible Hulk</item>
+        <item>Thor</item>
+        <item>Captain America</item>
+        <item>The Avengers</item>
+        <item>Guardians of the Galaxy</item>
+        <item>Spider-Man (MCU)</item>
+        <item>Doctor Strange</item>
+        <item>Black Panther</item>
+        <item>Ant-Man</item>
+        <item>Captain Marvel</item>
+        <item>Eternals</item>
+        <item>Shang-Chi</item>
+        <item>Black Widow</item>
+        <item>Loki</item>
+        <item>WandaVision</item>
+        <item>The Falcon and the Winter Soldier</item>
+        <item>Spider-Man: No Way Home</item>
+        <item>Thor: Love and Thunder</item>
+        <item>X-Men (Fox)</item>
+        <item>Spider-Man (Sony)</item>
+        <item>Man of Steel</item>
+        <item>Batman v Superman: Dawn of Justice</item>
+        <item>Suicide Squad</item>
+        <item>Wonder Woman</item>
+        <item>Justice League</item>
+        <item>Aquaman</item>
+        <item>Shazam!</item>
+        <item>Joker</item>
+        <item>Episode I — The Phantom Menace</item>
+        <item>Episode II — Attack of the Clones</item>
+        <item>Episode III — Revenge of the Sith</item>
+        <item>Episode IV — A New Hope</item>
+        <item>Episode V — The Empire Strikes Back</item>
+        <item>Episode VI — Return of the Jedi</item>
+        <item>Episode VII — The Force Awakens</item>
+        <item>Episode VIII — The Last Jedi</item>
+        <item>Episode IX — The Rise of Skywalker</item>
+        <item>Rogue One: A Star Wars Story</item>
+        <item>Solo: A Star Wars Story</item>
+        <item>Harry Potter (8 films)</item>
+        <item>Fantastic Beasts</item>
+        <item>The Lord of the Rings (Trilogy)</item>
+        <item>The Hobbit (Trilogy)</item>
+    </string-array>
+    <string-array name="seed_entry_notes">
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item>Not part of the official MCU, but part of Marvel\'s legacy</item>
+        <item>The original and Amazing Spider-Man Sony series</item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item>Not connected to the main DCEU</item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+    </string-array>
+    <string name="notif_digest_title">Your week in MovieTime</string>
+    <string name="notif_digest_text">%1$s this week · Watching now: %2$d series</string>
+    <plurals name="notif_digest_episodes">
+        <item quantity="one">%d episode</item>
+        <item quantity="other">%d episodes</item>
+    </plurals>
 </resources>

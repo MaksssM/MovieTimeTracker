@@ -1,5 +1,7 @@
 package com.example.movietime.ui.person
 
+import kotlinx.coroutines.CancellationException
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.movietime.data.model.PersonDetails
@@ -36,6 +38,8 @@ class PersonDetailsViewModel @Inject constructor(
 
                 // Load credits (Filmography)
                 loadCredits(personId)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _error.value = e.message
             } finally {

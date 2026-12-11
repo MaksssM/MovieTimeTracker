@@ -1,5 +1,7 @@
 package com.example.movietime.ui.details
 
+import kotlinx.coroutines.CancellationException
+
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -44,6 +46,8 @@ class DetailsViewModel @Inject constructor(
                 _item.value = movie
                 // Load watched status
                 _watchedItem.value = repository.getWatchedItemById(movieId, "movie")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 android.util.Log.e("DetailsViewModel", "Error loading movie: ${e.message}")
                 _item.value = null
@@ -57,6 +61,8 @@ class DetailsViewModel @Inject constructor(
                 val credits = repository.getMovieCredits(movieId)
                 _cast.value = credits?.cast?.take(20) ?: emptyList()
                 _crew.value = credits?.crew ?: emptyList()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 android.util.Log.e("DetailsViewModel", "Error loading movie credits: ${e.message}")
             }
@@ -72,6 +78,8 @@ class DetailsViewModel @Inject constructor(
                 _item.value = tvShow
                 // Load watched status
                 _watchedItem.value = repository.getWatchedItemById(tvShowId, "tv")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 android.util.Log.e("DetailsViewModel", "Error loading TV show: ${e.message}")
                 _item.value = null
@@ -85,6 +93,8 @@ class DetailsViewModel @Inject constructor(
                 val credits = repository.getTvCredits(tvShowId)
                 _cast.value = credits?.cast?.take(20) ?: emptyList()
                 _crew.value = credits?.crew ?: emptyList()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 android.util.Log.e("DetailsViewModel", "Error loading TV credits: ${e.message}")
             }
@@ -97,6 +107,8 @@ class DetailsViewModel @Inject constructor(
             try {
                 val found = repository.getWatchedItemById(id, mediaType)
                 callback(found != null)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 callback(false)
             }
@@ -113,6 +125,8 @@ class DetailsViewModel @Inject constructor(
                 try {
                     repository.removeFromPlanned(item.id, item.mediaType)
                     android.util.Log.d("DetailsViewModel", "Removed from planned: ${item.id}")
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     // Ignore if not in planned
                 }
@@ -121,16 +135,20 @@ class DetailsViewModel @Inject constructor(
                 try {
                     repository.removeFromWatching(item.id, item.mediaType)
                     android.util.Log.d("DetailsViewModel", "Removed from watching: ${item.id}")
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     // Ignore if not in watching
                 }
                 
                 // Add to watched
-                repository.addWatchedItem(item)
+                repository.addWatchedItem(item, activityType = "WATCHED")
                 android.util.Log.d("DetailsViewModel", "Successfully added watched item: ${item.id}")
                 // Push to LiveData so badges/buttons update immediately (no reopen needed)
                 _watchedItem.value = item
                 callback(true)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 android.util.Log.e("DetailsViewModel", "Failed to add watched item: ${e.message}", e)
                 callback(false)
@@ -144,6 +162,8 @@ class DetailsViewModel @Inject constructor(
             try {
                 val found = repository.getPlannedItemById(id, mediaType)
                 callback(found != null)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 callback(false)
             }
@@ -156,12 +176,16 @@ class DetailsViewModel @Inject constructor(
             try {
                 try {
                     repository.removeFromWatching(item.id, item.mediaType)
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     // Ignore if not in watching
                 }
                 repository.addToPlanned(item)
                 android.util.Log.d("DetailsViewModel", "Successfully added to planned: ${item.id}")
                 callback(true)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 android.util.Log.e("DetailsViewModel", "Failed to add to planned: ${e.message}", e)
                 callback(false)
@@ -175,6 +199,8 @@ class DetailsViewModel @Inject constructor(
             try {
                 val found = repository.getWatchingItemById(id, mediaType)
                 callback(found != null)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 callback(false)
             }
@@ -186,6 +212,8 @@ class DetailsViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 _watchedItem.value = repository.getWatchedItemById(id, mediaType)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 android.util.Log.e("DetailsViewModel", "Failed to refresh watched item", e)
             }
@@ -200,6 +228,8 @@ class DetailsViewModel @Inject constructor(
                 try {
                     repository.removeFromPlanned(item.id, item.mediaType)
                     android.util.Log.d("DetailsViewModel", "Removed from planned before adding to watching: ${item.id}")
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     // Ignore if not in planned
                 }
@@ -207,6 +237,8 @@ class DetailsViewModel @Inject constructor(
                 repository.addToWatching(item)
                 android.util.Log.d("DetailsViewModel", "Successfully added to watching: ${item.id}")
                 callback(true)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 android.util.Log.e("DetailsViewModel", "Failed to add to watching: ${e.message}", e)
                 callback(false)
@@ -229,6 +261,8 @@ class DetailsViewModel @Inject constructor(
                     android.util.Log.w("DetailsViewModel", "Item not found in watched list, cannot update rating")
                     callback(false)
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 android.util.Log.e("DetailsViewModel", "Failed to update rating: ${e.message}", e)
                 callback(false)

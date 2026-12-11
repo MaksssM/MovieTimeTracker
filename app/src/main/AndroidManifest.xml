@@ -9,7 +9,6 @@
         android:name=".MovieTimeApp"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
-        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:localeConfig="@xml/locales_config"
@@ -27,11 +26,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <activity
-            android:name=".ui.search.SearchActivity"
-            android:exported="false"
-            android:theme="@style/Theme.MovieTimeTracker" />
 
         <activity
             android:name=".ui.collection.CollectionDetailsActivity"
@@ -69,27 +63,12 @@
             android:theme="@style/Theme.MovieTimeTracker" />
 
         <activity
-            android:name=".ui.upcoming.UpcomingReleasesActivity"
-            android:exported="false"
-            android:theme="@style/Theme.MovieTimeTracker" />
-
-        <activity
             android:name=".ui.friends.FriendsActivity"
             android:exported="false"
             android:theme="@style/Theme.MovieTimeTracker" />
 
         <activity
             android:name=".ui.auth.AuthActivity"
-            android:exported="false"
-            android:theme="@style/Theme.MovieTimeTracker" />
-
-        <activity
-            android:name=".ui.planned.PlannedActivity"
-            android:exported="false"
-            android:theme="@style/Theme.MovieTimeTracker" />
-
-        <activity
-            android:name=".ui.watching.WatchingActivity"
             android:exported="false"
             android:theme="@style/Theme.MovieTimeTracker" />
 
@@ -102,19 +81,13 @@
         <activity
             android:name=".ui.statistics.YearInReviewActivity"
             android:exported="false"
-            android:label="@string/wrapped_subtitle"
+            android:label="@string/wrapped_title"
             android:theme="@style/Theme.MovieTimeTracker" />
 
         <activity
             android:name=".ui.today.TodayActivity"
             android:exported="false"
             android:label="@string/today"
-            android:theme="@style/Theme.MovieTimeTracker" />
-
-        <activity
-            android:name=".ui.test.TestDatabaseActivity"
-            android:exported="false"
-            android:label="Test Database"
             android:theme="@style/Theme.MovieTimeTracker" />
 
         <service
@@ -129,6 +102,18 @@
                 android:name="autoStoreLocales"
                 android:value="true" />
         </service>
+
+        <!-- MovieTimeApp implements WorkManager's Configuration.Provider
+             (on-demand initialization), so the default App Startup
+             initializer must be removed from the merged manifest. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                tools:node="remove" />
+        </provider>
     </application>
 
 </manifest>

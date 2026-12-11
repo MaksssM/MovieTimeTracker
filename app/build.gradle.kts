@@ -12,9 +12,18 @@ plugins {
     id("com.android.application")
     id("com.google.devtools.ksp")
     id("com.google.dagger.hilt.android")
-    // Temporarily disabled: requires google-services.json
-    // id("com.google.gms.google-services")
     id("org.jetbrains.kotlin.plugin.serialization") version "2.4.10"
+}
+
+// Firebase is optional: the google-services plugin is applied only when
+// google-services.json is present. Without it the app still builds and the
+// offline core works; social features (auth/friends) require the config file.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 kotlin {
@@ -74,6 +83,10 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        // java.time (LocalDate etc.) used by Calendar/Today screens needs
+        // API 26+; desugaring makes it available on minSdk 24/25 instead of
+        // crashing there with NoClassDefFoundError.
+        isCoreLibraryDesugaringEnabled = true
     }
     // kotlinOptions removed - moved to kotlin block
 
@@ -92,6 +105,8 @@ android {
 
 dependencies {
 
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+
     implementation("androidx.core:core-ktx:1.12.0")
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("com.google.android.material:material:1.11.0")
@@ -101,6 +116,8 @@ dependencies {
     testImplementation("org.mockito.kotlin:mockito-kotlin:5.2.1")
     testImplementation("androidx.arch.core:core-testing:2.2.0")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3")
+    testImplementation("androidx.test:core:1.6.1")
+    testImplementation("org.robolectric:robolectric:4.15.1")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
 

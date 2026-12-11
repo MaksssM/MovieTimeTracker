@@ -51,7 +51,7 @@
             android:id="@+id/chipSagaProgress"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            style="@style/Widget.Material3.Chip.Assist"
+            style="@style/Widget.MaterialComponents.Chip.Action"
             android:textSize="12sp"
             app:chipMinHeight="28dp"
             tools:text="14 / 23" />

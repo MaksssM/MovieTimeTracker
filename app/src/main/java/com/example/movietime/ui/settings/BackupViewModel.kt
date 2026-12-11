@@ -1,11 +1,14 @@
 package com.example.movietime.ui.settings
 
+import kotlinx.coroutines.CancellationException
+
 import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.movietime.R
 import com.example.movietime.data.backup.BackupFile
 import com.example.movietime.data.backup.BackupManager
 import com.example.movietime.data.repository.AppRepository
@@ -40,8 +43,10 @@ class BackupViewModel @Inject constructor(
             try {
                 val backups = backupManager.getBackupListAsync()
                 _backupList.value = backups
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                _backupMessage.value = "Ошибка при загрузке резервных копий: ${e.message}"
+                _backupMessage.value = context.getString(R.string.error_backup_loading_format, e.message ?: "")
             }
         }
     }

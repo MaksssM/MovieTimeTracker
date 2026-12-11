@@ -1,5 +1,7 @@
 package com.example.movietime.ui.today
 
+import kotlinx.coroutines.CancellationException
+
 import androidx.lifecycle.*
 import com.example.movietime.data.model.*
 import com.example.movietime.data.repository.TodayRepository
@@ -35,6 +37,8 @@ class TodayViewModel @Inject constructor(
             try {
                 val digest = todayRepository.getTodayDigest()
                 _digest.value = digest
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _error.value = e.message
             } finally {

@@ -1,5 +1,7 @@
 package com.example.movietime.ui.details
 
+import kotlinx.coroutines.CancellationException
+
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -19,6 +21,7 @@ import com.example.movietime.data.db.WatchedItemDao
 import com.example.movietime.data.db.PlannedDao
 import com.example.movietime.data.db.WatchingDao
 import com.example.movietime.data.db.WatchingItem
+import com.example.movietime.data.repository.AppRepository
 import com.example.movietime.data.model.TvSeasonDetails
 import com.example.movietime.data.model.TvShowResult
 import com.example.movietime.databinding.BottomSheetTvProgressBinding
@@ -54,6 +57,9 @@ class TvProgressBottomSheet : BottomSheetDialogFragment() {
 
     @Inject
     lateinit var watchingDao: WatchingDao
+
+    @Inject
+    lateinit var appRepository: AppRepository
 
     @Inject
     lateinit var languageManager: LanguageManager
@@ -230,6 +236,8 @@ class TvProgressBottomSheet : BottomSheetDialogFragment() {
                                         API_KEY, 
                                         language
                                     )
+                                } catch (e: CancellationException) {
+                                    throw e
                                 } catch (e: Exception) {
                                     Log.e(TAG, "Error loading season ${season.seasonNumber}: ${e.message}", e)
                                     null
@@ -292,6 +300,8 @@ class TvProgressBottomSheet : BottomSheetDialogFragment() {
                     showError(getString(R.string.error_loading_data))
                 }
                 
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Error loading TV show data: ${e.message}", e)
                 withContext(Dispatchers.Main) {
@@ -397,6 +407,8 @@ class TvProgressBottomSheet : BottomSheetDialogFragment() {
         if (airDate.isNullOrBlank()) return true
         return try {
             airDate <= todayIso
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             true
         }
@@ -516,6 +528,12 @@ class TvProgressBottomSheet : BottomSheetDialogFragment() {
 
                             Log.d(TAG, "Series partial progress - Progress: $watchedEpisodes/$totalEpisodes, moved to watching")
                         }
+
+                        appRepository.recordTvProgressActivity(
+                            id = tvShowId,
+                            title = show.name ?: "",
+                            posterPath = show.posterPath
+                        )
                     } else {
                         // Remove from watched if no episodes watched and item exists
                         existingItem?.let {
@@ -550,6 +568,8 @@ class TvProgressBottomSheet : BottomSheetDialogFragment() {
                     dismiss()
                 }
                 
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) {
                     binding.btnSave.isEnabled = true

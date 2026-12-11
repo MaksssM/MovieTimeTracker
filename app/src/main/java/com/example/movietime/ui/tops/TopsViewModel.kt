@@ -1,5 +1,7 @@
 package com.example.movietime.ui.tops
 
+import kotlinx.coroutines.CancellationException
+
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -93,6 +95,8 @@ class TopsViewModel @Inject constructor(
                 val rows = deferred.awaitAll().filter { it.items.isNotEmpty() }
                 _rows.value = rows
                 _error.value = rows.isEmpty()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _rows.value = emptyList()
                 _error.value = true

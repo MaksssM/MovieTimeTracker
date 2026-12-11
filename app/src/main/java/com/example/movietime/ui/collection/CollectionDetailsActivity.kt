@@ -1,5 +1,7 @@
 package com.example.movietime.ui.collection
 
+import kotlinx.coroutines.CancellationException
+
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -161,6 +163,8 @@ class CollectionDetailsActivity : BaseActivity() {
                      // Could implement similar palette logic here if needed
                 }
 
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 e.printStackTrace()
             }

@@ -99,7 +99,7 @@ class CollectionDetailFragment : Fragment() {
 
         viewModel.items.observe(viewLifecycleOwner) { items ->
             adapter.submitList(items)
-            binding.tvItemCount.text = requireContext().getString(R.string.items_count, items.size)
+            binding.tvItemCount.text = requireContext().resources.getQuantityString(R.plurals.items_count, items.size, items.size)
             binding.tvEmptyState.isVisible = items.isEmpty()
             binding.rvCollectionItems.isVisible = items.isNotEmpty()
         }

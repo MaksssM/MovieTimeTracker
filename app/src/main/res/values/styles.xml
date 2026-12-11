@@ -141,4 +141,12 @@
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
 
+    <!-- Smaller tab labels so RU words like "ФИЛЬМЫ" fit a quarter-width tab
+         on one line instead of wrapping mid-word. -->
+    <style name="TextAppearance.MovieTime.Tab" parent="TextAppearance.MaterialComponents.Subtitle2">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:fontFamily">@font/montserrat_semibold</item>
+    </style>
+
 </resources>

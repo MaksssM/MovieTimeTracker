@@ -1,5 +1,7 @@
 package com.example.movietime.ui.main
 
+import kotlinx.coroutines.CancellationException
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.movietime.data.model.*
@@ -41,6 +43,8 @@ class EnhancedMainViewModel @Inject constructor(
                 repository.getDetailedStatistics().collect { stats ->
                     _isLoading.value = false
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _error.value = e.message
                 _isLoading.value = false
@@ -52,6 +56,8 @@ class EnhancedMainViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 // Activities are loaded via Flow, no need for explicit loading
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _error.value = e.message
             }
@@ -68,6 +74,8 @@ class EnhancedMainViewModel @Inject constructor(
                 }.onFailure { error ->
                     _error.value = error.message
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _error.value = e.message
             }
@@ -101,6 +109,8 @@ class EnhancedMainViewModel @Inject constructor(
                 }
 
                 _recommendations.value = allRecs
+            } catch (ce: CancellationException) {
+                throw ce
             } catch (_: Exception) {
                 if (_recommendations.value.isEmpty()) {
                     _recommendations.value = emptyList()
@@ -122,6 +132,8 @@ class EnhancedMainViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 _continueWatching.value = todayRepository.getContinueWatchingPreview()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _error.value = e.message
             }

@@ -13,7 +13,7 @@
         android:background="@android:color/transparent"
         app:navigationIcon="@drawable/ic_arrow_back_24"
         app:navigationIconTint="?attr/colorOnBackground"
-        app:title="@string/wrapped_year_title"
+        app:title="@string/wrapped_title"
         app:titleTextColor="?attr/colorOnBackground"
         app:titleTextAppearance="@style/TextAppearance.Material3.TitleLarge" />
 

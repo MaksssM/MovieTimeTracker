@@ -1,5 +1,7 @@
 package com.example.movietime.data.repository
 
+import kotlinx.coroutines.CancellationException
+
 import android.util.Log
 import com.example.movietime.data.db.*
 import com.example.movietime.util.LanguageManager
@@ -308,6 +310,8 @@ class StatisticsRepository @Inject constructor(
     fun getGenreNameLocalized(id: Int, languageCode: String? = null): String {
         val lang = (languageCode ?: try {
             languageManager.getApiLanguage()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             "en-US"
         }).lowercase()
@@ -330,7 +334,17 @@ class StatisticsRepository @Inject constructor(
         val allWatched = watchedItemDao.getAllSync()
         val movies = allWatched.filter { it.mediaType == "movie" }
         val tvShows = allWatched.filter { it.mediaType == "tv" }
-        
+
+        // Minutes from ticked episodes of shows still in progress.
+        // Finished shows live in the watched table already — excluded here
+        // so the same minutes are never counted twice.
+        val inProgressMinutes = tvShowProgressDao.getAllSync()
+            .filter { progress ->
+                progress.watched && tvShows.none { it.id == progress.tvShowId }
+            }
+            .sumOf { it.episodeRuntime ?: 0 }
+            .toLong()
+
         // Total watch time
         var totalWatchTime = 0L
         movies.forEach { movie ->
@@ -341,6 +355,7 @@ class StatisticsRepository @Inject constructor(
             val episodes = tv.totalEpisodes ?: 1
             totalWatchTime += episodeRuntime.toLong() * episodes
         }
+        totalWatchTime += inProgressMinutes
         
         // Average ratings
         val movieRatings = movies.mapNotNull { it.userRating }
@@ -578,6 +593,7 @@ class StatisticsRepository @Inject constructor(
             val episodes = tv.totalEpisodes ?: 1
             totalWatchTimeTvShows += episodeRuntime.toLong() * episodes
         }
+        totalWatchTimeTvShows += inProgressMinutes
         
         // Average movies per month
         val avgMoviesPerMonth = if (daysSinceFirst >= 30) {

@@ -190,4 +190,9 @@
     <color name="home_planned_stroke">#C9BCF0</color>
     <color name="home_watching_bg">#E9F1FD</color>
     <color name="home_watching_stroke">#AECDF5</color>
+    <!-- Hero spotlight text tones (dark violet card, both themes) -->
+    <color name="hero_label">#A89DDB</color>
+    <color name="hero_value_suffix">#C4BDE6</color>
+    <color name="hero_subtle">#9B94BE</color>
+    <color name="hero_accent_text">#C4B5FD</color>
 </resources>

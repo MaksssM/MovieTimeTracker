@@ -22,6 +22,7 @@
     <fragment
         android:id="@+id/enhancedMainFragment"
         android:name="com.example.movietime.ui.main.EnhancedMainFragment"
+        android:label="@string/app_name"
         tools:layout="@layout/fragment_enhanced_main">
 
         <action
@@ -101,6 +102,7 @@
     <fragment
         android:id="@+id/trendingFragment"
         android:name="com.example.movietime.ui.trending.TrendingFragment"
+        android:label="@string/trending"
         tools:layout="@layout/fragment_trending">
         <action
             android:id="@+id/action_trending_to_main"
@@ -114,6 +116,7 @@
     <fragment
         android:id="@+id/settingsFragment"
         android:name="com.example.movietime.ui.settings.SettingsFragment"
+        android:label="@string/settings_title"
         tools:layout="@layout/fragment_settings">
         <action
             android:id="@+id/action_settings_to_main"
@@ -127,6 +130,7 @@
     <fragment
         android:id="@+id/calendarFragment"
         android:name="com.example.movietime.ui.calendar.CalendarFragment"
+        android:label="@string/nav_calendar"
         tools:layout="@layout/fragment_calendar">
         <action
             android:id="@+id/action_calendar_to_main"
@@ -140,6 +144,7 @@
     <fragment
         android:id="@+id/collectionsFragment"
         android:name="com.example.movietime.ui.collections.CollectionsFragment"
+        android:label="@string/collections"
         tools:layout="@layout/fragment_collections">
         <action
             android:id="@+id/action_collections_to_detail"
@@ -153,6 +158,7 @@
     <fragment
         android:id="@+id/collectionDetailFragment"
         android:name="com.example.movietime.ui.collections.CollectionDetailFragment"
+        android:label="@string/collections"
         tools:layout="@layout/fragment_collection_detail">
         <argument
             android:name="collection_id"
@@ -162,11 +168,13 @@
     <fragment
         android:id="@+id/yearInReviewFragment"
         android:name="com.example.movietime.ui.statistics.YearInReviewFragment"
+        android:label="@string/wrapped_title"
         tools:layout="@layout/fragment_year_in_review" />
 
     <fragment
         android:id="@+id/topsFragment"
         android:name="com.example.movietime.ui.tops.TopsFragment"
+        android:label="@string/tops_title"
         tools:layout="@layout/fragment_tops" />
 
 </navigation>

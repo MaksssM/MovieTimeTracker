@@ -101,7 +101,8 @@
                                 android:id="@+id/btnToday"
                                 style="@style/Widget.Material3.Button.TextButton"
                                 android:layout_width="wrap_content"
-                                android:layout_height="28dp"
+                                android:layout_height="wrap_content"
+                                android:minHeight="0dp"
                                 android:text="@string/today"
                                 android:textSize="11sp"
                                 android:textColor="#60A5FA"
@@ -110,7 +111,10 @@
                                 app:iconTint="#60A5FA"
                                 android:visibility="visible"
                                 app:rippleColor="#3060A5FA"
-                                android:paddingHorizontal="8dp" />
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:paddingHorizontal="8dp"
+                                android:paddingVertical="2dp" />
 
                         </LinearLayout>
 
@@ -163,7 +167,7 @@
                                 android:textColor="#60A5FA"
                                 android:textSize="12sp"
                                 android:fontFamily="@font/montserrat_semibold"
-                                android:tag="font_heading"
+                               
                                 tools:text="5 фильмов" />
 
                         </LinearLayout>
@@ -193,7 +197,7 @@
                                 android:textColor="#22C55E"
                                 android:textSize="12sp"
                                 android:fontFamily="@font/montserrat_semibold"
-                                android:tag="font_heading"
+                               
                                 tools:text="3 сериала" />
 
                         </LinearLayout>
@@ -220,7 +224,7 @@
                     android:gravity="center"
                     android:textSize="11sp"
                     android:textColor="@color/text_hint"
-                    android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+                    android:fontFamily="@font/montserrat_semibold" />
 
                 <TextView
                     android:layout_width="0dp"
@@ -230,7 +234,7 @@
                     android:gravity="center"
                     android:textSize="11sp"
                     android:textColor="@color/text_hint"
-                    android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+                    android:fontFamily="@font/montserrat_semibold" />
 
                 <TextView
                     android:layout_width="0dp"
@@ -240,7 +244,7 @@
                     android:gravity="center"
                     android:textSize="11sp"
                     android:textColor="@color/text_hint"
-                    android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+                    android:fontFamily="@font/montserrat_semibold" />
 
                 <TextView
                     android:layout_width="0dp"
@@ -250,7 +254,7 @@
                     android:gravity="center"
                     android:textSize="11sp"
                     android:textColor="@color/text_hint"
-                    android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+                    android:fontFamily="@font/montserrat_semibold" />
 
                 <TextView
                     android:layout_width="0dp"
@@ -260,7 +264,7 @@
                     android:gravity="center"
                     android:textSize="11sp"
                     android:textColor="@color/text_hint"
-                    android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+                    android:fontFamily="@font/montserrat_semibold" />
 
                 <TextView
                     android:layout_width="0dp"
@@ -270,7 +274,7 @@
                     android:gravity="center"
                     android:textSize="11sp"
                     android:textColor="#60A5FA"
-                    android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+                    android:fontFamily="@font/montserrat_semibold" />
 
                 <TextView
                     android:layout_width="0dp"
@@ -280,7 +284,7 @@
                     android:gravity="center"
                     android:textSize="11sp"
                     android:textColor="#F87171"
-                    android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+                    android:fontFamily="@font/montserrat_semibold" />
 
             </LinearLayout>
 

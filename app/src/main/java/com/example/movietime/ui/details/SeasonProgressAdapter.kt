@@ -64,7 +64,9 @@ class SeasonProgressAdapter(
                 }
                 
                 // Season info - episodes count
-                tvSeasonInfo.text = "${season.watchedCount} / ${season.totalCount} серій"
+                tvSeasonInfo.text = "${season.watchedCount} / ${
+                    context.resources.getQuantityString(R.plurals.episodes_count, season.totalCount, season.totalCount)
+                }"
                 
                 // Season time
                 val watchedTime = Utils.formatMinutesToHoursAndMinutes(context, season.watchedRuntime)
@@ -152,7 +154,9 @@ class SeasonProgressAdapter(
         private fun updateSeasonInfo(season: SeasonUiModel) {
             val context = binding.root.context
             val watchedTime = Utils.formatMinutesToHoursAndMinutes(context, season.watchedRuntime)
-            binding.tvSeasonInfo.text = "${season.watchedCount} / ${season.totalCount} серій"
+            binding.tvSeasonInfo.text = "${season.watchedCount} / ${
+                context.resources.getQuantityString(R.plurals.episodes_count, season.totalCount, season.totalCount)
+            }"
             binding.tvSeasonTime.text = watchedTime
             binding.tvProgressPercent.text = "${season.progressPercent}%"
             

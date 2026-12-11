@@ -81,7 +81,7 @@
                 android:textSize="14sp"
                 android:textColor="#60A5FA"
                 android:fontFamily="@font/montserrat_semibold"
-                android:tag="font_heading"
+               
                 android:layout_marginBottom="20dp"
                 tools:text="Актор" />
 

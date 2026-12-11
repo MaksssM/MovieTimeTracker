@@ -1,8 +1,11 @@
 package com.example.movietime.data.repository
 
+import kotlinx.coroutines.CancellationException
+
 import android.util.Log
 import android.util.LruCache
 import androidx.lifecycle.LiveData
+import androidx.lifecycle.asFlow
 import com.example.movietime.BuildConfig
 import com.example.movietime.data.api.TmdbApi
 import com.example.movietime.data.db.WatchedItem
@@ -15,6 +18,8 @@ import com.example.movietime.data.db.TvShowProgress
 import com.example.movietime.data.db.TvShowProgressDao
 import com.example.movietime.data.db.SearchHistoryItem
 import com.example.movietime.data.db.SearchHistoryDao
+import com.example.movietime.data.db.ActivityEvent
+import com.example.movietime.data.db.ActivityEventDao
 import com.example.movietime.data.model.MovieResult
 import com.example.movietime.data.model.MoviesResponse
 import com.example.movietime.data.model.TvShowResult
@@ -29,6 +34,10 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -42,6 +51,7 @@ class AppRepository @Inject constructor(
     private val watchingDao: WatchingDao,
     private val tvShowProgressDao: TvShowProgressDao,
     private val searchHistoryDao: SearchHistoryDao,
+    private val activityEventDao: ActivityEventDao,
     private val languageManager: LanguageManager,
     private val apiKey: String
 ) {
@@ -68,6 +78,8 @@ class AppRepository @Inject constructor(
                     refreshLibraryTitles()
                     languageManager.clearLibraryRefreshFlag()
                     d("init: library refresh completed, flag cleared")
+                } catch (ex: CancellationException) {
+                    throw ex
                 } catch (ex: Exception) {
                     e("init: library refresh failed: ${ex.message}", ex)
                 }
@@ -101,6 +113,8 @@ class AppRepository @Inject constructor(
         val movieDeferred = async {
             try {
                 api.searchMovies(apiKey, query, language, page).results
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 d("Movie search failed ($language): ${e.message}")
                 emptyList()
@@ -109,6 +123,8 @@ class AppRepository @Inject constructor(
         val tvDeferred = async {
             try {
                 api.searchTvShows(apiKey, query, language, page).results
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 d("TV search failed ($language): ${e.message}")
                 emptyList()
@@ -143,6 +159,8 @@ class AppRepository @Inject constructor(
                     async {
                         try {
                             getMovieDetails(movie.id)
+                        } catch (ce: CancellationException) {
+                            throw ce
                         } catch (_: Exception) { movie }
                     }
                 }
@@ -150,6 +168,8 @@ class AppRepository @Inject constructor(
                     async {
                         try {
                             getTvShowDetails(tv.id)
+                        } catch (ce: CancellationException) {
+                            throw ce
                         } catch (_: Exception) { tv }
                     }
                 }
@@ -262,6 +282,8 @@ class AppRepository @Inject constructor(
                     val seasonDetails = getTvSeasonDetails(tvId, seasonNumber)
                     Log.d("AppRepo", "Loaded season $seasonNumber with ${seasonDetails.episodes?.size} episodes")
                     seasonDetails
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     Log.e("AppRepo", "Failed to load season $seasonNumber: ${e.message}")
                     null
@@ -274,11 +296,28 @@ class AppRepository @Inject constructor(
         seasons
     }
 
-    suspend fun addWatchedItem(item: WatchedItem) {
+    suspend fun addWatchedItem(
+        item: WatchedItem,
+        recordActivity: Boolean = true,
+        activityType: String? = null
+    ) {
         Log.d("AppRepository", "Inserting watched item: id=${item.id}, title=${item.title}, mediaType=${item.mediaType}, runtime=${item.runtime}")
         try {
+            val existingItem = dao.getById(item.id, item.mediaType)
             dao.insert(item)
+            if (recordActivity) {
+                val inferredActivityType = activityType ?: when {
+                    existingItem == null -> "WATCHED"
+                    item.mediaType == "tv" && existingItem.lastUpdated != item.lastUpdated -> "PROGRESS"
+                    else -> null
+                }
+                inferredActivityType?.let { type ->
+                    recordActivity(item.id, item.title, item.posterPath, item.mediaType, type, item.lastUpdated)
+                }
+            }
             Log.d("AppRepository", "Successfully inserted watched item: ${item.id}")
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e("AppRepository", "Failed to insert watched item: ${e.message}", e)
             throw e
@@ -295,10 +334,20 @@ class AppRepository @Inject constructor(
                     lastUpdated = System.currentTimeMillis() // Оновлюємо час останнього перегляду
                 )
                 dao.update(updatedItem)
+                recordActivity(
+                    id = updatedItem.id,
+                    title = updatedItem.title,
+                    posterPath = updatedItem.posterPath,
+                    mediaType = updatedItem.mediaType,
+                    actionType = "WATCHED",
+                    timestamp = updatedItem.lastUpdated
+                )
                 Log.d("AppRepository", "Successfully incremented watch count to: ${updatedItem.watchCount}")
             } else {
                 Log.e("AppRepository", "Item not found for rewatch: id=$id, mediaType=$mediaType")
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e("AppRepository", "Failed to increment watch count: ${e.message}", e)
             throw e
@@ -340,15 +389,27 @@ class AppRepository @Inject constructor(
     }
 
     suspend fun addToPlanned(item: WatchedItem) {
+        val existingItem = plannedDao.getById(item.id, item.mediaType)
         val plannedItem = PlannedItem(
             id = item.id,
             title = item.title,
             posterPath = item.posterPath,
             releaseDate = item.releaseDate,
             runtime = item.runtime,
-            mediaType = item.mediaType
+            mediaType = item.mediaType,
+            dateAdded = existingItem?.dateAdded ?: System.currentTimeMillis()
         )
         plannedDao.insert(plannedItem)
+        if (existingItem == null) {
+            recordActivity(
+                plannedItem.id,
+                plannedItem.title,
+                plannedItem.posterPath,
+                plannedItem.mediaType,
+                "PLANNED",
+                plannedItem.dateAdded
+            )
+        }
     }
 
     suspend fun removeFromPlanned(id: Int, mediaType: String) {
@@ -420,24 +481,45 @@ class AppRepository @Inject constructor(
         episodeNumber: Int
     ) {
         val item = watchingDao.getById(id, mediaType) ?: return
-        watchingDao.insert(
-            item.copy(
+        val updatedItem = item.copy(
                 currentSeason = seasonNumber,
                 currentEpisode = episodeNumber
             )
-        )
+        watchingDao.insert(updatedItem)
+        if (item.currentSeason != seasonNumber || item.currentEpisode != episodeNumber) {
+            recordActivity(
+                updatedItem.id,
+                updatedItem.title,
+                updatedItem.posterPath,
+                updatedItem.mediaType,
+                "PROGRESS"
+            )
+        }
     }
 
     suspend fun addToWatching(item: WatchedItem) {
+        val existingItem = watchingDao.getById(item.id, item.mediaType)
+        val timestamp = existingItem?.dateAdded ?: System.currentTimeMillis()
         val watchingItem = WatchingItem(
             id = item.id,
             title = item.title,
             posterPath = item.posterPath,
             releaseDate = item.releaseDate,
             runtime = item.runtime,
-            mediaType = item.mediaType
+            mediaType = item.mediaType,
+            dateAdded = timestamp
         )
         watchingDao.insert(watchingItem)
+        if (existingItem == null) {
+            recordActivity(
+                watchingItem.id,
+                watchingItem.title,
+                watchingItem.posterPath,
+                watchingItem.mediaType,
+                "WATCHING",
+                watchingItem.dateAdded
+            )
+        }
     }
 
     suspend fun removeFromWatching(id: Int, mediaType: String) {
@@ -479,46 +561,71 @@ class AppRepository @Inject constructor(
             seenIds.addAll(plannedDao.getAllIds())
             seenIds.addAll(watchingDao.getAllIds())
             seenIds.addAll(searchHistoryDao.getAllIds())
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e("AppRepository", "Error collecting seen item IDs", e)
         }
         return seenIds.distinct()
     }
 
-    suspend fun getRecentActivity(limit: Int = 10): List<com.example.movietime.data.model.RecentActivityItem> = coroutineScope {
-        android.util.Log.d("AppRepository", "getRecentActivity: Starting...")
-        
-        // Get search history - items user searched for and clicked on
-        val searchHistory = searchHistoryDao.getRecent(limit)
-        
-        android.util.Log.d("AppRepository", "getRecentActivity: searchHistory=${searchHistory.size}")
+    fun observeRecentActivity(limit: Int = 10): Flow<List<com.example.movietime.data.model.RecentActivityItem>> =
+        activityEventDao.observeRecent(limit.coerceAtLeast(0)).map { events ->
+            events.mapNotNull { event ->
+                when (event.actionType) {
+                    "WATCHED" -> com.example.movietime.data.model.RecentActivityItem.Watched(
+                        id = event.mediaId,
+                        title = event.title,
+                        timestamp = event.timestamp,
+                        mediaType = event.mediaType,
+                        posterPath = event.posterPath,
+                        eventId = event.eventId
+                    )
+                    "PLANNED" -> com.example.movietime.data.model.RecentActivityItem.Planned(
+                        id = event.mediaId,
+                        title = event.title,
+                        timestamp = event.timestamp,
+                        mediaType = event.mediaType,
+                        posterPath = event.posterPath,
+                        eventId = event.eventId
+                    )
+                    "WATCHING" -> com.example.movietime.data.model.RecentActivityItem.Watching(
+                        id = event.mediaId,
+                        title = event.title,
+                        timestamp = event.timestamp,
+                        mediaType = event.mediaType,
+                        posterPath = event.posterPath,
+                        eventId = event.eventId
+                    )
+                    "SEARCHED" -> com.example.movietime.data.model.RecentActivityItem.Searched(
+                        id = event.mediaId,
+                        title = event.title,
+                        timestamp = event.timestamp,
+                        mediaType = event.mediaType,
+                        posterPath = event.posterPath,
+                        eventId = event.eventId
+                    )
+                    "PROGRESS" -> com.example.movietime.data.model.RecentActivityItem.Progress(
+                        id = event.mediaId,
+                        title = event.title,
+                        timestamp = event.timestamp,
+                        mediaType = event.mediaType,
+                        posterPath = event.posterPath,
+                        eventId = event.eventId
+                    )
+                    else -> null
+                }
+            }
+        }
 
-        val allItems = mutableListOf<com.example.movietime.data.model.RecentActivityItem>()
-
-        // Add search history items as "Searched" type
-        allItems.addAll(searchHistory.map { 
-            com.example.movietime.data.model.RecentActivityItem.Searched(
-                id = it.id, 
-                title = it.title, 
-                timestamp = it.timestamp, 
-                mediaType = it.mediaType,
-                posterPath = it.posterPath,
-                voteAverage = it.voteAverage
-            ) 
-        })
-
-        android.util.Log.d("AppRepository", "getRecentActivity: total items=${allItems.size}")
-        
-        // Sort by timestamp desc to show actual most recent items at the top
-        val result = allItems.sortedByDescending { it.timestamp }
-        android.util.Log.d("AppRepository", "getRecentActivity: returning ${result.size} items")
-        result
-    }
+    suspend fun getRecentActivity(limit: Int = 10): List<com.example.movietime.data.model.RecentActivityItem> =
+        observeRecentActivity(limit).first()
 
     // --- Search History Methods ---
     
     suspend fun addToSearchHistory(item: SearchHistoryItem) {
         searchHistoryDao.insert(item)
+        recordActivity(item.id, item.title, item.posterPath, item.mediaType, "SEARCHED", item.timestamp)
     }
     
     suspend fun addMovieToSearchHistory(movie: MovieResult) {
@@ -530,7 +637,7 @@ class AppRepository @Inject constructor(
             releaseDate = movie.releaseDate,
             voteAverage = movie.voteAverage.toDouble()
         )
-        searchHistoryDao.insert(historyItem)
+        addToSearchHistory(historyItem)
     }
     
     suspend fun addTvShowToSearchHistory(tvShow: TvShowResult) {
@@ -542,15 +649,48 @@ class AppRepository @Inject constructor(
             releaseDate = tvShow.firstAirDate,
             voteAverage = tvShow.voteAverage.toDouble()
         )
-        searchHistoryDao.insert(historyItem)
+        addToSearchHistory(historyItem)
     }
     
     suspend fun clearSearchHistory() {
         searchHistoryDao.deleteAll()
+        activityEventDao.clearSearchEvents()
     }
     
     suspend fun removeFromSearchHistory(id: Int, mediaType: String) {
         searchHistoryDao.delete(id, mediaType)
+        activityEventDao.deleteSearchEvents(id, mediaType)
+    }
+
+    suspend fun recordTvProgressActivity(id: Int, title: String, posterPath: String?) {
+        recordActivity(id, title, posterPath, "tv", "PROGRESS")
+    }
+
+    private suspend fun recordActivity(
+        id: Int,
+        title: String,
+        posterPath: String?,
+        mediaType: String,
+        actionType: String,
+        timestamp: Long? = null
+    ) {
+        try {
+            activityEventDao.insert(
+                ActivityEvent(
+                    mediaId = id,
+                    title = title,
+                    posterPath = posterPath,
+                    mediaType = mediaType,
+                    actionType = actionType,
+                    timestamp = timestamp ?: System.currentTimeMillis()
+                )
+            )
+            activityEventDao.trimToLatest()
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (e: Exception) {
+            Log.e("AppRepository", "Failed to record activity event: ${e.message}", e)
+        }
     }
 
     // --- Recommendations & Similar Content ---
@@ -559,6 +699,8 @@ class AppRepository @Inject constructor(
         return try {
             val response = api.getMovieRecommendations(movieId, apiKey, languageManager.getApiLanguage())
             response.results
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             emptyList()
         }
@@ -568,6 +710,8 @@ class AppRepository @Inject constructor(
         return try {
             val response = api.getTvShowRecommendations(tvId, apiKey, languageManager.getApiLanguage())
             response.results
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             emptyList()
         }
@@ -577,6 +721,8 @@ class AppRepository @Inject constructor(
         return try {
             val response = api.getUpcomingMovies(apiKey, languageManager.getApiLanguage(), languageManager.getRegion())
             response.results
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e("AppRepo", "Failed to get upcoming movies: ${e.message}")
             emptyList()
@@ -587,6 +733,8 @@ class AppRepository @Inject constructor(
         return try {
             val response = api.getOnTheAirTvShows(apiKey, languageManager.getApiLanguage())
             response.results
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e("AppRepo", "Failed to get on-the-air TV shows: ${e.message}")
             emptyList()
@@ -600,6 +748,8 @@ class AppRepository @Inject constructor(
             val response = api.getMovieGenres(apiKey, languageManager.getApiLanguage())
             d("getMovieGenres success: ${response.genres.size} genres")
             response.genres
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("getMovieGenres failed: ${e.message}", e)
             emptyList()
@@ -611,6 +761,8 @@ class AppRepository @Inject constructor(
             val response = api.getTvGenres(apiKey, languageManager.getApiLanguage())
             d("getTvGenres success: ${response.genres.size} genres")
             response.genres
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("getTvGenres failed: ${e.message}", e)
             emptyList()
@@ -620,6 +772,8 @@ class AppRepository @Inject constructor(
     suspend fun getPersonDetails(personId: Int): com.example.movietime.data.model.PersonDetails? {
         return try {
             api.getPersonDetails(personId, apiKey, languageManager.getApiLanguage())
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("getPersonDetails failed: ${e.message}", e)
             null
@@ -629,6 +783,8 @@ class AppRepository @Inject constructor(
     suspend fun getPersonCombinedCredits(personId: Int): com.example.movietime.data.model.PersonCombinedCredits? {
         return try {
             api.getPersonCombinedCredits(personId, apiKey, languageManager.getApiLanguage())
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("getPersonCombinedCredits failed: ${e.message}", e)
             null
@@ -653,6 +809,8 @@ class AppRepository @Inject constructor(
             val response = api.searchPeople(apiKey, query, languageManager.getApiLanguage(), page)
             d("searchPeople success: ${response.results.size} results for '$query' page=$page")
             response.results
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("searchPeople failed: ${e.message}", e)
             emptyList()
@@ -665,6 +823,8 @@ class AppRepository @Inject constructor(
             val response = api.searchCompanies(apiKey, query)
             d("searchCompanies success: ${response.results.size} results for '$query'")
             response.results
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("searchCompanies failed: ${e.message}", e)
             emptyList()
@@ -676,6 +836,8 @@ class AppRepository @Inject constructor(
             val response = api.getPopularPeople(apiKey, languageManager.getApiLanguage())
             d("getPopularPeople success: ${response.results.size} people")
             response.results
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("getPopularPeople failed: ${e.message}", e)
             emptyList()
@@ -687,6 +849,8 @@ class AppRepository @Inject constructor(
             val result = api.getPersonDetails(personId, apiKey, languageManager.getApiLanguage())
             d("getPersonDetails success: ${result.name}")
             result
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("getPersonDetails failed: ${e.message}", e)
             null
@@ -698,6 +862,8 @@ class AppRepository @Inject constructor(
             val result = api.getMovieCredits(movieId, apiKey, languageManager.getApiLanguage())
             d("getMovieCredits success: ${result.cast.size} cast, ${result.crew.size} crew")
             result
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("getMovieCredits failed: ${e.message}", e)
             null
@@ -709,6 +875,8 @@ class AppRepository @Inject constructor(
             val result = api.getTvCredits(tvId, apiKey, languageManager.getApiLanguage())
             d("getTvCredits success: ${result.cast.size} cast, ${result.crew.size} crew")
             result
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("getTvCredits failed: ${e.message}", e)
             null
@@ -720,6 +888,8 @@ class AppRepository @Inject constructor(
             val result = api.getCollectionDetails(collectionId, apiKey, languageManager.getApiLanguage())
             d("getCollectionDetails success: ${result.name} with ${result.parts.size} parts")
             result
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("getCollectionDetails failed: ${e.message}", e)
             null
@@ -770,6 +940,8 @@ class AppRepository @Inject constructor(
             
             d("discoverMovies success: ${response.results.size} results (genres=$genresStr, person=$personId, role=$personRole, company=$companyId)")
             response.results
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("discoverMovies failed: ${e.message}", e)
             emptyList()
@@ -826,6 +998,8 @@ class AppRepository @Inject constructor(
             
             d("discoverTvShows success: ${response.results.size} results (genres=$genresStr, person=$personId, role=$personRole, company=$companyId)")
             response.results
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("discoverTvShows failed: ${e.message}", e)
             emptyList()
@@ -848,6 +1022,8 @@ class AppRepository @Inject constructor(
                 voteCountGte = minVotes
             )
             response.results
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("discoverTopMovies failed: ${e.message}", e)
             emptyList()
@@ -866,6 +1042,8 @@ class AppRepository @Inject constructor(
                 voteCountGte = minVotes
             )
             response.results
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("discoverTopTvShows failed: ${e.message}", e)
             emptyList()
@@ -895,6 +1073,8 @@ class AppRepository @Inject constructor(
                     page = randomPage,
                     sortBy = "vote_count.desc"
                 ).results
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 e("getPopularDiscoverContent movies failed: ${e.message}", e)
                 emptyList()
@@ -908,6 +1088,8 @@ class AppRepository @Inject constructor(
                     page = randomPage,
                     sortBy = "vote_count.desc"
                 ).results
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 e("getPopularDiscoverContent tv failed: ${e.message}", e)
                 emptyList()
@@ -978,6 +1160,8 @@ class AppRepository @Inject constructor(
             val result = api.getPersonMovieCredits(personId, apiKey, languageManager.getApiLanguage())
             d("getPersonMovieCredits success: ${result.cast.size} cast, ${result.crew.size} crew")
             result
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("getPersonMovieCredits failed: ${e.message}", e)
             null
@@ -989,6 +1173,8 @@ class AppRepository @Inject constructor(
             val result = api.getPersonTvCredits(personId, apiKey, languageManager.getApiLanguage())
             d("getPersonTvCredits success: ${result.cast.size} cast, ${result.crew.size} crew")
             result
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("getPersonTvCredits failed: ${e.message}", e)
             null
@@ -1000,6 +1186,8 @@ class AppRepository @Inject constructor(
         try {
             dao.deleteAll()
             d("All watched items deleted")
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("deleteAllWatched failed: ${e.message}", e)
         }
@@ -1009,6 +1197,8 @@ class AppRepository @Inject constructor(
         try {
             plannedDao.deleteAll()
             d("All planned items deleted")
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("deleteAllPlanned failed: ${e.message}", e)
         }
@@ -1018,6 +1208,8 @@ class AppRepository @Inject constructor(
         try {
             watchingDao.deleteAll()
             d("All watching items deleted")
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("deleteAllWatching failed: ${e.message}", e)
         }
@@ -1026,6 +1218,8 @@ class AppRepository @Inject constructor(
     suspend fun getWatchedItemsForBackup(): List<WatchedItem> {
         return try {
             dao.getAllSync()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("getWatchedItemsForBackup failed: ${e.message}", e)
             emptyList()
@@ -1035,6 +1229,8 @@ class AppRepository @Inject constructor(
     suspend fun getPlannedItemsForBackup(): List<PlannedItem> {
         return try {
             plannedDao.getAllSync()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("getPlannedItemsForBackup failed: ${e.message}", e)
             emptyList()
@@ -1044,6 +1240,8 @@ class AppRepository @Inject constructor(
     suspend fun getWatchingItemsForBackup(): List<WatchingItem> {
         return try {
             watchingDao.getAllSync()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("getWatchingItemsForBackup failed: ${e.message}", e)
             emptyList()
@@ -1064,6 +1262,8 @@ class AppRepository @Inject constructor(
         try {
             plannedDao.insert(item)
             d("Planned item inserted directly: ${item.title}")
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("insertPlannedDirect failed: ${e.message}", e)
         }
@@ -1073,6 +1273,8 @@ class AppRepository @Inject constructor(
         try {
             watchingDao.insert(item)
             d("Watching item inserted directly: ${item.title}")
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("insertWatchingDirect failed: ${e.message}", e)
         }
@@ -1082,6 +1284,8 @@ class AppRepository @Inject constructor(
         try {
             tvShowProgressDao.deleteAll()
             d("All episode progress deleted")
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("deleteAllEpisodeProgress failed: ${e.message}", e)
         }
@@ -1090,6 +1294,8 @@ class AppRepository @Inject constructor(
     suspend fun getEpisodeProgressForBackup(): List<TvShowProgress> {
         return try {
             tvShowProgressDao.getAllSync()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("getEpisodeProgressForBackup failed: ${e.message}", e)
             emptyList()
@@ -1102,6 +1308,8 @@ class AppRepository @Inject constructor(
             tvShowProgressDao.getAllSync()
                 .map { Triple(it.tvShowId, it.seasonNumber, it.episodeNumber) }
                 .toSet()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("getEpisodeProgressKeys failed: ${e.message}", e)
             emptySet()
@@ -1111,10 +1319,20 @@ class AppRepository @Inject constructor(
         try {
             tvShowProgressDao.insertEpisode(item)
             d("Episode progress inserted directly: show=${item.tvShowId} S${item.seasonNumber}E${item.episodeNumber}")
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e("insertEpisodeProgressDirect failed: ${e.message}", e)
         }
     }
+
+    /**
+     * Watched-episode progress as a Flow, for live statistics.
+     * These are minutes the user really watched but which are not in the
+     * watched table yet (shows still in progress).
+     */
+    fun getWatchedEpisodeProgress(): kotlinx.coroutines.flow.Flow<List<TvShowProgress>> =
+        tvShowProgressDao.getAllWatchedFlow()
 
     /**
      * Обновляет title/overview/posterPath всех элементов библиотеки (watched/planned/watching)
@@ -1143,6 +1361,8 @@ class AppRepository @Inject constructor(
                             posterPath = s.posterPath ?: item.posterPath
                         ))
                     }
+                } catch (ex: CancellationException) {
+                    throw ex
                 } catch (ex: Exception) {
                     d("refreshLibraryTitles: skip watched ${item.id} – ${ex.message}")
                 }
@@ -1163,6 +1383,8 @@ class AppRepository @Inject constructor(
                             posterPath = s.posterPath ?: item.posterPath
                         ))
                     }
+                } catch (ex: CancellationException) {
+                    throw ex
                 } catch (ex: Exception) {
                     d("refreshLibraryTitles: skip planned ${item.id} – ${ex.message}")
                 }
@@ -1183,11 +1405,15 @@ class AppRepository @Inject constructor(
                             posterPath = s.posterPath ?: item.posterPath
                         ))
                     }
+                } catch (ex: CancellationException) {
+                    throw ex
                 } catch (ex: Exception) {
                     d("refreshLibraryTitles: skip watching ${item.id} – ${ex.message}")
                 }
             }
             d("refreshLibraryTitles: done, lang=$lang")
+        } catch (ex: CancellationException) {
+            throw ex
         } catch (ex: Exception) {
             e("refreshLibraryTitles failed: ${ex.message}", ex)
         }
@@ -1202,6 +1428,8 @@ class AppRepository @Inject constructor(
             try {
                 refreshLibraryTitles()
                 languageManager.clearLibraryRefreshFlag()
+            } catch (ex: CancellationException) {
+                throw ex
             } catch (ex: Exception) {
                 e("triggerLibraryRefresh failed: ${ex.message}", ex)
             }

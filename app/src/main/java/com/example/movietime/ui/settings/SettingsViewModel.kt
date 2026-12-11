@@ -1,5 +1,7 @@
 package com.example.movietime.ui.settings
 
+import kotlinx.coroutines.CancellationException
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.movietime.data.db.PlannedDao
@@ -46,6 +48,8 @@ class SettingsViewModel @Inject constructor(
                 plannedDao.deleteAll()
                 // Delete all watching items
                 watchingDao.deleteAll()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 android.util.Log.e("SettingsViewModel", "Error clearing data: ${e.message}")
             }

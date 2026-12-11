@@ -159,11 +159,10 @@
                             android:layout_weight="1"
                             android:layout_marginStart="10dp"
                             android:text="@string/total_watch_time"
-                            android:textColor="@color/text_on_dark"
-                            android:alpha="0.8"
-                            android:textSize="11sp"
+                            android:textColor="@color/hero_label"
+                            android:textSize="10sp"
                             android:textAllCaps="true"
-                            android:letterSpacing="0.12"
+                            android:letterSpacing="0.14"
                             android:textStyle="bold" />
 
                         <!-- Micro indicator badge -->
@@ -171,11 +170,11 @@
                             android:id="@+id/tvStreakBadge"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/bg_quick_action_glass"
-                            android:paddingHorizontal="8dp"
-                            android:paddingVertical="3dp"
+                            android:background="@drawable/bg_hero_badge"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="4dp"
                             android:text="@string/tracker_badge"
-                            android:textColor="#A5B4FC"
+                            android:textColor="@color/hero_accent_text"
                             android:textSize="10sp"
                             android:textStyle="bold" />
 
@@ -186,8 +185,8 @@
                         android:id="@+id/tvTotalTime"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:textColor="@color/text_on_dark"
+                        android:layout_marginTop="10dp"
+                        android:textColor="@color/white"
                         android:textSize="38sp"
                         android:textStyle="bold"
                         android:fontFamily="@font/montserrat_bold"
@@ -201,159 +200,10 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="6dp"
                         android:text="@string/watch_time_desc"
-                        android:textColor="@color/text_on_dark"
-                        android:alpha="0.8"
-                        android:textSize="12sp" />
-
-                    <!-- Divider -->
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginTop="18dp"
-                        android:layout_marginBottom="16dp"
-                        android:background="#40FFFFFF" />
-
-                    <!-- 4-Stat Metrics Grid for Rich Details -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal">
-
-                        <!-- 1. This month -->
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:id="@+id/tvThisMonthCount"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textColor="@color/text_on_dark"
-                                android:textSize="20sp"
-                                android:textStyle="bold"
-                                android:fontFamily="@font/montserrat_semibold"
-                                android:tag="font_heading"
-                                tools:text="8" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="@string/this_month"
-                                android:textColor="@color/text_on_dark"
-                                android:alpha="0.7"
-                                android:textSize="11sp" />
-
-                        </LinearLayout>
-
-                        <!-- 2. Avg Rating -->
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <LinearLayout
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:orientation="horizontal"
-                                android:gravity="center_vertical">
-
-                                <ImageView
-                                    android:layout_width="14dp"
-                                    android:layout_height="14dp"
-                                    android:layout_marginEnd="3dp"
-                                    android:src="@drawable/ic_star_filled_24"
-                                    app:tint="#F59E0B"
-                                    android:contentDescription="@null" />
-
-                                <TextView
-                                    android:id="@+id/tvAverageRating"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:textColor="@color/text_on_dark"
-                                    android:textSize="20sp"
-                                    android:textStyle="bold"
-                                    android:fontFamily="@font/montserrat_semibold"
-                                    android:tag="font_heading"
-                                    tools:text="8.4" />
-
-                            </LinearLayout>
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="@string/rating_short"
-                                android:textColor="@color/text_on_dark"
-                                android:alpha="0.7"
-                                android:textSize="11sp" />
-
-                        </LinearLayout>
-
-                        <!-- 3. Movies -->
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:id="@+id/tvMoviesCountWidget"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textColor="@color/text_on_dark"
-                                android:textSize="20sp"
-                                android:textStyle="bold"
-                                android:fontFamily="@font/montserrat_semibold"
-                                android:tag="font_heading"
-                                tools:text="45" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="@string/movies"
-                                android:textColor="@color/text_on_dark"
-                                android:alpha="0.7"
-                                android:textSize="11sp" />
-
-                        </LinearLayout>
-
-                        <!-- 4. TV Shows -->
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:id="@+id/tvTvShowsCountWidget"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textColor="@color/text_on_dark"
-                                android:textSize="20sp"
-                                android:textStyle="bold"
-                                android:fontFamily="@font/montserrat_semibold"
-                                android:tag="font_heading"
-                                tools:text="12" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="@string/tv_shows"
-                                android:textColor="@color/text_on_dark"
-                                android:alpha="0.7"
-                                android:textSize="11sp" />
-
-                        </LinearLayout>
-
-                    </LinearLayout>
+                        android:textColor="@color/hero_subtle"
+                        android:textSize="11sp" />
 
             </LinearLayout>
 
@@ -812,9 +662,8 @@
                                 android:text="@string/watched_content_desc"
                                 android:textColor="@color/text_secondary"
                                 android:alpha="0.8"
-                                android:textSize="11sp"
-                                android:maxLines="1"
-                                android:ellipsize="end" />
+                                android:textSize="10sp"
+                                android:maxLines="2" />
 
                         </LinearLayout>
 
@@ -885,9 +734,8 @@
                                 android:text="@string/planned_content_desc"
                                 android:textColor="@color/text_secondary"
                                 android:alpha="0.8"
-                                android:textSize="11sp"
-                                android:maxLines="1"
-                                android:ellipsize="end" />
+                                android:textSize="10sp"
+                                android:maxLines="2" />
 
                         </LinearLayout>
 
@@ -945,7 +793,8 @@
                                 android:text="@string/currently_in_progress"
                                 android:textColor="@color/text_secondary"
                                 android:alpha="0.85"
-                                android:textSize="12sp" />
+                                android:textSize="11sp"
+                                android:maxLines="2" />
 
                         </LinearLayout>
 

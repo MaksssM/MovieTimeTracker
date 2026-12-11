@@ -1,5 +1,7 @@
 package com.example.movietime.ui.auth
 
+import kotlinx.coroutines.CancellationException
+
 import android.content.Context
 import android.util.Log
 import androidx.credentials.CredentialManager
@@ -84,6 +86,8 @@ class AuthViewModel @Inject constructor(
             
             val result = credentialManager.getCredential(context, request)
             handleSignInResult(result)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Google sign in failed", e)
             _error.postValue(appContext.getString(R.string.auth_login_failed_format, e.localizedMessage))
@@ -120,6 +124,8 @@ class AuthViewModel @Inject constructor(
                     Result.failure(Exception("Unexpected credential type"))
                 }
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Handle sign in result failed", e)
             _isLoading.value = false

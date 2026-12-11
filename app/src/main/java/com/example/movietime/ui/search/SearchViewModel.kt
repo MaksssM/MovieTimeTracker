@@ -1,5 +1,7 @@
 package com.example.movietime.ui.search
 
+import kotlinx.coroutines.CancellationException
+
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -146,6 +148,8 @@ class SearchViewModel @Inject constructor(
                 val watching = repository.getWatchingItemsSync().associate { "${it.id}_${it.mediaType}" to "watching" }
                 // watching > planned > watched in priority order
                 _libraryStatusMap.value = watched + planned + watching
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("SearchViewModel", "Error loading library status", e)
             }
@@ -185,6 +189,8 @@ class SearchViewModel @Inject constructor(
                 watchedItemIds = watched.map { "${it.mediaType}:${it.id}" }.toSet()
                 
                 Log.d("SearchViewModel", "Refreshed seen items: ${seenItemIds.size}, watched: ${watchedItemIds.size}")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("SearchViewModel", "Error refreshing seen items", e)
             }
@@ -294,11 +300,13 @@ class SearchViewModel @Inject constructor(
                 }
                 
                 _errorMessage.value = null
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("SearchViewModel", "Error searching content", e)
                 if (!loadMore) {
                     _searchResult.value = emptyList()
-                    _errorMessage.value = "Помилка при пошуці: ${e.localizedMessage ?: e.message}"
+                    _errorMessage.value = appContext.getString(R.string.error_search_format, e.localizedMessage ?: e.message ?: "")
                 }
             } finally {
                 _isLoading.value = false
@@ -374,6 +382,8 @@ class SearchViewModel @Inject constructor(
                     
                     Log.d("SearchViewModel", "People search returned ${newPeople.size} results for '$query' page $reqPage")
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("SearchViewModel", "Error searching people", e)
                 if (!loadMore) _searchResult.value = emptyList()
@@ -644,6 +654,8 @@ class SearchViewModel @Inject constructor(
         val filterTypeName = prefs.getString("filter_type", FilterType.ALL.name) ?: FilterType.ALL.name
         _filterType.value = try {
             FilterType.valueOf(filterTypeName)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             FilterType.ALL
         }
@@ -720,6 +732,8 @@ class SearchViewModel @Inject constructor(
 
                 // Shuffle the final selection a bit for extra variety
                 _popularContent.value = sortedCombined.shuffled()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("SearchViewModel", "Error loading random content", e)
                 _popularContent.value = emptyList()
@@ -734,6 +748,8 @@ class SearchViewModel @Inject constructor(
             try {
                 repository.addMovieToSearchHistory(movie)
                 Log.d("SearchViewModel", "Added movie to search history: ${movie.title}")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("SearchViewModel", "Error adding movie to search history", e)
             }
@@ -745,6 +761,8 @@ class SearchViewModel @Inject constructor(
             try {
                 repository.addTvShowToSearchHistory(tvShow)
                 Log.d("SearchViewModel", "Added TV show to search history: ${tvShow.name}")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("SearchViewModel", "Error adding TV show to search history", e)
             }
@@ -760,6 +778,8 @@ class SearchViewModel @Inject constructor(
                 val genres = repository.getAllGenres()
                 _availableGenres.value = genres
                 Log.d("SearchViewModel", "Loaded ${genres.size} genres")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("SearchViewModel", "Error loading genres", e)
             }
@@ -797,6 +817,8 @@ class SearchViewModel @Inject constructor(
                 val people = repository.searchPeople(query)
                 _searchedPeople.value = people
                 Log.d("SearchViewModel", "Found ${people.size} people for '$query'")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("SearchViewModel", "Error searching people", e)
                 _searchedPeople.value = emptyList()
@@ -810,6 +832,8 @@ class SearchViewModel @Inject constructor(
                 val people = repository.getPopularPeople()
                 _popularPeople.value = people
                 Log.d("SearchViewModel", "Loaded ${people.size} popular people")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("SearchViewModel", "Error loading popular people", e)
             }
@@ -827,6 +851,8 @@ class SearchViewModel @Inject constructor(
                 val companies = repository.searchCompanies(query)
                 _searchedCompanies.value = companies
                 Log.d("SearchViewModel", "Found ${companies.size} companies for '$query'")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("SearchViewModel", "Error searching companies", e)
                 _searchedCompanies.value = emptyList()
@@ -908,10 +934,12 @@ class SearchViewModel @Inject constructor(
                 _errorMessage.value = null
                 
                 Log.d("SearchViewModel", "Discover returned ${results.size} results")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("SearchViewModel", "Error discovering content", e)
                 _searchResult.value = emptyList()
-                _errorMessage.value = "Помилка при пошуці: ${e.localizedMessage ?: e.message}"
+                _errorMessage.value = appContext.getString(R.string.error_search_format, e.localizedMessage ?: e.message ?: "")
             } finally {
                 _isLoading.value = false
             }

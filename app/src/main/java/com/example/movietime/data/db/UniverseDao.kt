@@ -16,6 +16,9 @@ interface UniverseDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertUniverses(universes: List<CinematicUniverse>): Unit
 
+    @Query("UPDATE cinematic_universes SET name = :name, description = :description WHERE id = :id")
+    suspend fun updateUniverseTexts(id: Long, name: String, description: String): Unit
+
     // ── Sagas ────────────────────────────────────────────────────────────────
 
     @Query("SELECT * FROM franchise_sagas WHERE universeId = :universeId ORDER BY displayOrder ASC")
@@ -23,6 +26,9 @@ interface UniverseDao {
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertSagas(sagas: List<FranchiseSaga>): Unit
+
+    @Query("UPDATE franchise_sagas SET name = :name, description = :description WHERE id = :id")
+    suspend fun updateSagaTexts(id: Long, name: String, description: String): Unit
 
     // ── Entries ──────────────────────────────────────────────────────────────
 
@@ -41,6 +47,9 @@ interface UniverseDao {
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertEntries(entries: List<FranchiseEntry>): Unit
+
+    @Query("UPDATE franchise_entries SET name = :name, note = :note WHERE id = :id")
+    suspend fun updateEntryTexts(id: Long, name: String, note: String?): Unit
 
     // ── Progress ─────────────────────────────────────────────────────────────
 

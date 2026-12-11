@@ -1,6 +1,7 @@
 package com.example.movietime.data.model
 
 sealed class RecentActivityItem {
+    abstract val eventId: Long
     abstract val id: Int
     abstract val title: String
     abstract val timestamp: Long
@@ -13,7 +14,8 @@ sealed class RecentActivityItem {
         override val title: String,
         override val timestamp: Long,
         override val mediaType: String,
-        override val posterPath: String? = null
+        override val posterPath: String? = null,
+        override val eventId: Long = timestamp
     ) : RecentActivityItem() {
         override val type = ActivityType.WATCHED
     }
@@ -23,7 +25,8 @@ sealed class RecentActivityItem {
         override val title: String,
         override val timestamp: Long,
         override val mediaType: String,
-        override val posterPath: String? = null
+        override val posterPath: String? = null,
+        override val eventId: Long = timestamp
     ) : RecentActivityItem() {
         override val type = ActivityType.PLANNED
     }
@@ -33,7 +36,8 @@ sealed class RecentActivityItem {
         override val title: String,
         override val timestamp: Long,
         override val mediaType: String,
-        override val posterPath: String? = null
+        override val posterPath: String? = null,
+        override val eventId: Long = timestamp
     ) : RecentActivityItem() {
         override val type = ActivityType.WATCHING
     }
@@ -47,12 +51,24 @@ sealed class RecentActivityItem {
         override val timestamp: Long,
         override val mediaType: String,
         override val posterPath: String? = null,
-        val voteAverage: Double? = null
+        val voteAverage: Double? = null,
+        override val eventId: Long = timestamp
     ) : RecentActivityItem() {
         override val type = ActivityType.SEARCHED
     }
 
+    data class Progress(
+        override val id: Int,
+        override val title: String,
+        override val timestamp: Long,
+        override val mediaType: String,
+        override val posterPath: String? = null,
+        override val eventId: Long = timestamp
+    ) : RecentActivityItem() {
+        override val type = ActivityType.PROGRESS
+    }
+
     enum class ActivityType {
-        WATCHED, PLANNED, WATCHING, SEARCHED
+        WATCHED, PLANNED, WATCHING, SEARCHED, PROGRESS
     }
 }

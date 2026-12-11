@@ -19,10 +19,11 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         YearlyStats::class,
         CinematicUniverse::class,
         FranchiseSaga::class,
-        FranchiseEntry::class
+        FranchiseEntry::class,
+        ActivityEvent::class
     ],
-    version = 15,
-    exportSchema = false
+    version = 17,
+    exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
 
@@ -39,6 +40,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun followedPersonDao(): FollowedPersonDao
     abstract fun yearlyStatsDao(): YearlyStatsDao
     abstract fun universeDao(): UniverseDao
+    abstract fun activityEventDao(): ActivityEventDao
 
     companion object {
 
@@ -263,8 +265,10 @@ abstract class AppDatabase : RoomDatabase() {
             override fun migrate(database: SupportSQLiteDatabase) {
                 // Add watchCount column to watched_items table if not exists
                 database.execSQL("ALTER TABLE `watched_items` ADD COLUMN `watchCount` INTEGER NOT NULL DEFAULT 1")
-                // Add watchDate column to track last watch date
-                database.execSQL("ALTER TABLE `watched_items` ADD COLUMN `watchDate` INTEGER DEFAULT NULL")
+                // NOTE: a `watchDate` column was added here historically, but no
+                // entity field ever mapped it, so it made the schema drift from
+                // WatchedItem. It is no longer added; databases that already have
+                // it are cleaned up by MIGRATION_16_17.
             }
         }
         
@@ -339,6 +343,86 @@ abstract class AppDatabase : RoomDatabase() {
                 """.trimIndent())
                 database.execSQL("CREATE INDEX IF NOT EXISTS `index_franchise_entries_universeId` ON `franchise_entries` (`universeId`)")
                 database.execSQL("CREATE INDEX IF NOT EXISTS `index_franchise_entries_sagaId` ON `franchise_entries` (`sagaId`)")
+            }
+        }
+
+        val MIGRATION_15_16 = object : Migration(15, 16) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL(
+                    """CREATE TABLE IF NOT EXISTS `activity_events` (
+                        `eventId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `mediaId` INTEGER NOT NULL,
+                        `title` TEXT NOT NULL,
+                        `posterPath` TEXT,
+                        `mediaType` TEXT NOT NULL,
+                        `actionType` TEXT NOT NULL,
+                        `timestamp` INTEGER NOT NULL
+                    )""".trimIndent()
+                )
+                database.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_activity_events_timestamp` ON `activity_events` (`timestamp`)"
+                )
+                database.execSQL(
+                    """INSERT INTO `activity_events` (`mediaId`, `title`, `posterPath`, `mediaType`, `actionType`, `timestamp`)
+                        SELECT `mediaId`, `title`, `posterPath`, `mediaType`, `actionType`, `timestamp`
+                        FROM (
+                            SELECT `id` AS `mediaId`, `title`, `posterPath`, `mediaType`, 'WATCHED' AS `actionType`, COALESCE(`lastUpdated`, 0) AS `timestamp` FROM `watched_items`
+                            UNION ALL
+                            SELECT `id`, `title`, `posterPath`, `mediaType`, 'PLANNED', `dateAdded` FROM `planned_items`
+                            UNION ALL
+                            SELECT `id`, `title`, `posterPath`, `mediaType`, 'WATCHING', `dateAdded` FROM `watching_items`
+                            UNION ALL
+                            SELECT `id`, `title`, `posterPath`, `mediaType`, 'SEARCHED', `timestamp` FROM `search_history`
+                        )
+                        ORDER BY `timestamp` DESC
+                        LIMIT 200""".trimIndent()
+                )
+            }
+        }
+
+        val MIGRATION_16_17 = object : Migration(16, 17) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                // Rebuild watched_items without the stray `watchDate` column that
+                // an old MIGRATION_12_13 added but WatchedItem never mapped.
+                // The explicit column list works whether or not the source
+                // table still has that column, and preserves all mapped data.
+                database.execSQL(
+                    """CREATE TABLE IF NOT EXISTS `watched_items_new` (
+                        `id` INTEGER NOT NULL,
+                        `title` TEXT NOT NULL,
+                        `posterPath` TEXT,
+                        `releaseDate` TEXT,
+                        `runtime` INTEGER,
+                        `mediaType` TEXT NOT NULL,
+                        `overview` TEXT,
+                        `voteAverage` REAL,
+                        `userRating` REAL,
+                        `episodeRuntime` INTEGER,
+                        `totalEpisodes` INTEGER,
+                        `isOngoing` INTEGER NOT NULL,
+                        `status` TEXT,
+                        `lastUpdated` INTEGER,
+                        `genreIds` TEXT,
+                        `watchCount` INTEGER NOT NULL,
+                        PRIMARY KEY(`id`, `mediaType`)
+                    )""".trimIndent()
+                )
+                database.execSQL(
+                    """INSERT INTO `watched_items_new` (
+                        `id`, `title`, `posterPath`, `releaseDate`, `runtime`, `mediaType`,
+                        `overview`, `voteAverage`, `userRating`, `episodeRuntime`,
+                        `totalEpisodes`, `isOngoing`, `status`, `lastUpdated`, `genreIds`, `watchCount`
+                    ) SELECT
+                        `id`, `title`, `posterPath`, `releaseDate`, `runtime`, `mediaType`,
+                        `overview`, `voteAverage`, `userRating`, `episodeRuntime`,
+                        `totalEpisodes`, `isOngoing`, `status`, `lastUpdated`, `genreIds`, `watchCount`
+                    FROM `watched_items`""".trimIndent()
+                )
+                database.execSQL("DROP TABLE IF EXISTS `watched_items`")
+                database.execSQL("ALTER TABLE `watched_items_new` RENAME TO `watched_items`")
+                database.execSQL("CREATE INDEX IF NOT EXISTS `index_watched_items_mediaType` ON `watched_items` (`mediaType`)")
+                database.execSQL("CREATE INDEX IF NOT EXISTS `index_watched_items_lastUpdated` ON `watched_items` (`lastUpdated`)")
+                database.execSQL("CREATE INDEX IF NOT EXISTS `index_watched_items_userRating` ON `watched_items` (`userRating`)")
             }
         }
     }

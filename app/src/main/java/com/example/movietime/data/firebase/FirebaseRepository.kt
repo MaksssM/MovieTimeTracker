@@ -1,5 +1,7 @@
 package com.example.movietime.data.firebase
 
+import kotlinx.coroutines.CancellationException
+
 import android.util.Log
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
@@ -17,16 +19,20 @@ import javax.inject.Singleton
 @Singleton
 class FirebaseRepository @Inject constructor() {
     
-    private val auth = FirebaseAuth.getInstance()
-    private val firestore = FirebaseFirestore.getInstance()
-    
+    // Lazy: constructing the repository must not crash when Firebase is not
+    // configured (no google-services.json / plugin not applied). The first
+    // actual use will fail the same way it did before, but object creation
+    // (e.g. Hilt injection into unrelated screens) stays safe.
+    private val auth: FirebaseAuth by lazy { FirebaseAuth.getInstance() }
+    private val firestore: FirebaseFirestore by lazy { FirebaseFirestore.getInstance() }
+
     // Collections
-    private val usersCollection = firestore.collection("users")
-    private val friendshipsCollection = firestore.collection("friendships")
-    private val friendRequestsCollection = firestore.collection("friend_requests")
-    private val activitiesCollection = firestore.collection("activities")
-    private val recommendationsCollection = firestore.collection("recommendations")
-    private val notificationsCollection = firestore.collection("notifications")
+    private val usersCollection by lazy { firestore.collection("users") }
+    private val friendshipsCollection by lazy { firestore.collection("friendships") }
+    private val friendRequestsCollection by lazy { firestore.collection("friend_requests") }
+    private val activitiesCollection by lazy { firestore.collection("activities") }
+    private val recommendationsCollection by lazy { firestore.collection("recommendations") }
+    private val notificationsCollection by lazy { firestore.collection("notifications") }
     
     companion object {
         private const val TAG = "FirebaseRepository"
@@ -63,6 +69,8 @@ class FirebaseRepository @Inject constructor() {
             } else {
                 Result.failure(Exception("Sign in failed"))
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Google sign in failed", e)
             Result.failure(e)
@@ -78,6 +86,8 @@ class FirebaseRepository @Inject constructor() {
             } else {
                 Result.failure(Exception("Sign in failed"))
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Email sign in failed", e)
             Result.failure(e)
@@ -101,6 +111,8 @@ class FirebaseRepository @Inject constructor() {
             } else {
                 Result.failure(Exception("Sign up failed"))
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Email sign up failed", e)
             Result.failure(e)
@@ -145,6 +157,8 @@ class FirebaseRepository @Inject constructor() {
         return try {
             usersCollection.document(userId).get().await()
                 .toObject(com.example.movietime.data.firebase.FirebaseUser::class.java)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to get user profile", e)
             null
@@ -155,6 +169,8 @@ class FirebaseRepository @Inject constructor() {
         return try {
             usersCollection.document(userId).get().await()
                 .toObject(com.example.movietime.data.firebase.FirebaseUser::class.java)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to get user profile: $userId", e)
             null
@@ -180,6 +196,8 @@ class FirebaseRepository @Inject constructor() {
         return try {
             usersCollection.document(userId).update(updates).await()
             Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to update profile", e)
             Result.failure(e)
@@ -208,6 +226,8 @@ class FirebaseRepository @Inject constructor() {
             results.filter { 
                 it.id != currentUserId && it.isPublic 
             }.distinctBy { it.id }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to search users", e)
             emptyList()
@@ -259,6 +279,8 @@ class FirebaseRepository @Inject constructor() {
             )
             
             Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to send friend request", e)
             Result.failure(e)
@@ -303,6 +325,8 @@ class FirebaseRepository @Inject constructor() {
             )
             
             Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to accept friend request", e)
             Result.failure(e)
@@ -313,6 +337,8 @@ class FirebaseRepository @Inject constructor() {
         return try {
             friendRequestsCollection.document(requestId).update("status", RequestStatus.DECLINED.name).await()
             Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to decline friend request", e)
             Result.failure(e)
@@ -343,6 +369,8 @@ class FirebaseRepository @Inject constructor() {
             decrementFriendCount(friendUserId)
             
             Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to remove friend", e)
             Result.failure(e)
@@ -368,6 +396,8 @@ class FirebaseRepository @Inject constructor() {
                 .await()
             
             !friendships2.isEmpty
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             false
         }
@@ -441,6 +471,8 @@ class FirebaseRepository @Inject constructor() {
             friendIds.distinct().mapNotNull { friendId ->
                 getUserProfile(friendId)
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to get friends", e)
             emptyList()
@@ -492,6 +524,8 @@ class FirebaseRepository @Inject constructor() {
             
             activitiesCollection.add(activity).await()
             Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to share activity", e)
             Result.failure(e)
@@ -542,6 +576,8 @@ class FirebaseRepository @Inject constructor() {
                 .get()
                 .await()
                 .toObjects(SharedActivity::class.java)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to get user activities", e)
             emptyList()
@@ -570,6 +606,8 @@ class FirebaseRepository @Inject constructor() {
             ).await()
             
             Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to like activity", e)
             Result.failure(e)
@@ -591,6 +629,8 @@ class FirebaseRepository @Inject constructor() {
             ).await()
             
             Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to unlike activity", e)
             Result.failure(e)
@@ -620,6 +660,8 @@ class FirebaseRepository @Inject constructor() {
             ).await()
             
             Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to comment on activity", e)
             Result.failure(e)
@@ -666,6 +708,8 @@ class FirebaseRepository @Inject constructor() {
             )
             
             Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to send recommendation", e)
             Result.failure(e)
@@ -701,6 +745,8 @@ class FirebaseRepository @Inject constructor() {
                 .update("isRead", true)
                 .await()
             Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Result.failure(e)
         }
@@ -724,6 +770,8 @@ class FirebaseRepository @Inject constructor() {
                 data = data
             )
             notificationsCollection.add(notification).await()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to send notification", e)
         }
@@ -759,6 +807,8 @@ class FirebaseRepository @Inject constructor() {
                 .update("isRead", true)
                 .await()
             Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Result.failure(e)
         }
@@ -773,6 +823,8 @@ class FirebaseRepository @Inject constructor() {
                 .get()
                 .await()
                 .size()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             0
         }
@@ -798,6 +850,8 @@ class FirebaseRepository @Inject constructor() {
                 )
             ).await()
             Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to sync user stats", e)
             Result.failure(e)

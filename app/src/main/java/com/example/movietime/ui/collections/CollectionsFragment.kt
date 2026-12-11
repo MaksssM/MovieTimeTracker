@@ -9,10 +9,9 @@ import android.widget.EditText
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.movietime.R
 import com.example.movietime.databinding.FragmentCollectionsBinding
-import com.example.movietime.utils.GridSpacingItemDecoration
 import androidx.navigation.fragment.findNavController
 import com.example.movietime.ui.universe.UniversesActivity
 import dagger.hilt.android.AndroidEntryPoint
@@ -60,9 +59,10 @@ class CollectionsFragment : Fragment() {
         )
         
         binding.rvCollections.apply {
-            layoutManager = GridLayoutManager(requireContext(), 2)
+            // item_collection is a horizontal row layout (cover left, texts
+            // right); a 2-column grid squeezed it so names were clipped off.
+            layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
             adapter = this@CollectionsFragment.adapter
-            addItemDecoration(GridSpacingItemDecoration(2, resources.getDimensionPixelSize(R.dimen.default_margin), true))
         }
     }
 

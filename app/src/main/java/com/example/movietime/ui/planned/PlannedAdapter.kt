@@ -49,11 +49,13 @@ class PlannedAdapter(
     }
 
     override fun onBindViewHolder(holder: PlannedViewHolder, position: Int) {
-        holder.bind(getItem(position))
+        val adapterPosition = holder.bindingAdapterPosition
+        if (adapterPosition == RecyclerView.NO_POSITION) return
+        holder.bind(getItem(adapterPosition))
 
-        if (position > lastAnimatedPosition) {
-            animateItem(holder.itemView, position)
-            lastAnimatedPosition = position
+        if (adapterPosition > lastAnimatedPosition) {
+            animateItem(holder.itemView, adapterPosition)
+            lastAnimatedPosition = adapterPosition
         }
     }
 

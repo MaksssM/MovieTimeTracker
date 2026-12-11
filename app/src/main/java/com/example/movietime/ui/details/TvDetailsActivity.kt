@@ -1,5 +1,7 @@
 package com.example.movietime.ui.details
 
+import kotlinx.coroutines.CancellationException
+
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.content.Context
@@ -17,6 +19,7 @@ import com.example.movietime.ui.base.BaseActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import coil.load
 import com.example.movietime.databinding.ActivityTvDetailsBinding
+import com.example.movietime.ui.person.PersonDetailsActivity
 import dagger.hilt.android.AndroidEntryPoint
 import com.example.movietime.data.db.WatchedItem
 import com.example.movietime.R
@@ -434,6 +437,8 @@ class TvDetailsActivity : BaseActivity() {
                     }
                 }
 
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Помилка при автоматичному додаванні: ${e.message}", e)
                 withContext(Dispatchers.Main) {
@@ -449,7 +454,14 @@ class TvDetailsActivity : BaseActivity() {
     }
 
     private fun setupCastRecyclerView() {
-        castAdapter = CastAdapter()
+        castAdapter = CastAdapter { cast ->
+            startActivity(
+                Intent(this, PersonDetailsActivity::class.java).apply {
+                    putExtra("PERSON_ID", cast.id)
+                    putExtra("PERSON_NAME", cast.name)
+                }
+            )
+        }
         binding.rvCast.apply {
             layoutManager = LinearLayoutManager(this@TvDetailsActivity, LinearLayoutManager.HORIZONTAL, false)
             adapter = castAdapter
@@ -772,6 +784,8 @@ class TvDetailsActivity : BaseActivity() {
             val outputFormat = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
             val date = inputFormat.parse(dateString)
             date?.let { outputFormat.format(it) } ?: dateString
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             dateString
         }

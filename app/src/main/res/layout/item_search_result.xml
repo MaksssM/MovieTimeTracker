@@ -121,7 +121,7 @@
                             android:textSize="12sp"
                             android:textColor="@color/text_primary"
                             android:fontFamily="@font/montserrat_semibold"
-                            android:tag="font_heading"
+                           
                             tools:text="8.5" />
 
                     </LinearLayout>
@@ -135,7 +135,7 @@
                         android:textSize="12sp"
                         android:textColor="#60A5FA"
                         android:fontFamily="@font/montserrat_semibold"
-                        android:tag="font_heading"
+                       
                         tools:text="Фільм" />
 
                 </LinearLayout>
@@ -199,7 +199,7 @@
                 android:textSize="10sp"
                 android:textColor="@android:color/white"
                 android:fontFamily="@font/montserrat_semibold"
-                android:tag="font_heading"
+               
                 android:textStyle="bold"
                 tools:text="Переглянуто" />
 

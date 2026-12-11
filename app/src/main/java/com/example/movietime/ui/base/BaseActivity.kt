@@ -1,5 +1,7 @@
 package com.example.movietime.ui.base
 
+import kotlinx.coroutines.CancellationException
+
 import android.content.Context
 import android.os.Bundle
 import android.view.View
@@ -49,6 +51,8 @@ abstract class BaseActivity : AppCompatActivity() {
     override fun onDestroy() {
         try {
             supportFragmentManager.unregisterFragmentLifecycleCallbacks(fragmentFontCallback)
+        } catch (ce: CancellationException) {
+            throw ce
         } catch (_: Exception) {
         }
         super.onDestroy()

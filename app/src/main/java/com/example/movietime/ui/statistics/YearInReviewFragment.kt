@@ -1,5 +1,7 @@
 package com.example.movietime.ui.statistics
 
+import kotlinx.coroutines.CancellationException
+
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -225,6 +227,8 @@ class YearInReviewFragment : Fragment() {
             binding.monthlyChart.isVisible = true
             binding.monthlyChartContainer.isVisible = true
 
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             chart.isVisible = false
             // Placeholder removed

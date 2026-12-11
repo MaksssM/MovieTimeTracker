@@ -79,6 +79,10 @@ interface TvShowProgressDao {
     // Весь прогрес для бекапа
     @Query("SELECT * FROM tv_show_progress ORDER BY tvShowId, seasonNumber, episodeNumber")
     suspend fun getAllSync(): List<TvShowProgress>
+
+    // Тільки переглянуті серії, реактивно (для підрахунку часу в статистиці)
+    @Query("SELECT * FROM tv_show_progress WHERE watched = 1")
+    fun getAllWatchedFlow(): kotlinx.coroutines.flow.Flow<List<TvShowProgress>>
     
     // Видалити прогрес сезону
     @Query("DELETE FROM tv_show_progress WHERE tvShowId = :tvShowId AND seasonNumber = :seasonNumber")

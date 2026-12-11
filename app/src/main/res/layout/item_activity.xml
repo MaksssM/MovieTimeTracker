@@ -62,7 +62,7 @@
                     android:layout_weight="1"
                     android:textSize="14sp"
                     android:fontFamily="@font/montserrat_semibold"
-                    android:tag="font_heading"
+                   
                     android:textColor="@color/primary"
                     android:textStyle="bold"
                     android:maxLines="1"
@@ -77,7 +77,7 @@
                     android:textSize="10sp"
                     android:textColor="@color/text_hint"
                     android:fontFamily="@font/montserrat_semibold"
-                    android:tag="font_heading"
+                   
                     tools:text="2 год тому" />
 
             </LinearLayout>
@@ -90,7 +90,7 @@
                 android:textSize="12sp"
                 android:textColor="@color/accent"
                 android:fontFamily="@font/montserrat_semibold"
-                android:tag="font_heading"
+               
                 tools:text="подивився фільм" />
 
             <TextView
@@ -134,7 +134,7 @@
                     android:textColor="@color/text_primary"
                     android:textStyle="bold"
                     android:fontFamily="@font/montserrat_semibold"
-                    android:tag="font_heading"
+                   
                     tools:text="8.5" />
 
             </LinearLayout>

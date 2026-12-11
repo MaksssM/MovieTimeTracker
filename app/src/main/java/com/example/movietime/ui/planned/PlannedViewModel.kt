@@ -1,5 +1,7 @@
 package com.example.movietime.ui.planned
 
+import kotlinx.coroutines.CancellationException
+
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -7,13 +9,17 @@ import androidx.lifecycle.viewModelScope
 import com.example.movietime.data.repository.AppRepository
 import com.example.movietime.data.db.WatchedItem
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
+import android.content.Context
+import com.example.movietime.R
 import kotlinx.coroutines.launch
 import android.util.Log
 import javax.inject.Inject
 
 @HiltViewModel
 class PlannedViewModel @Inject constructor(
-    private val repository: AppRepository
+    private val repository: AppRepository,
+    @ApplicationContext private val context: Context
 ) : ViewModel() {
 
     private val _plannedContent = MutableLiveData<List<WatchedItem>>()
@@ -33,10 +39,12 @@ class PlannedViewModel @Inject constructor(
                 _plannedContent.value = content
                 _errorMessage.value = null
                 Log.d("PlannedViewModel", "Loaded ${content.size} planned items")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("PlannedViewModel", "Error loading planned content", e)
                 _plannedContent.value = emptyList()
-                _errorMessage.value = "Помилка при завантаженні запланованого контенту: ${e.localizedMessage}"
+                _errorMessage.value = context.getString(R.string.error_loading_format, e.localizedMessage ?: "")
             } finally {
                 _isLoading.value = false
             }
@@ -49,9 +57,11 @@ class PlannedViewModel @Inject constructor(
                 repository.addToPlanned(item)
                 loadPlannedContent() // Reload to update the list
                 Log.d("PlannedViewModel", "Added item to planned: ${item.title}")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("PlannedViewModel", "Error adding to planned", e)
-                _errorMessage.value = "Помилка при додаванні до запланованих: ${e.localizedMessage}"
+                _errorMessage.value = context.getString(R.string.error_adding_format, e.localizedMessage ?: "")
             }
         }
     }
@@ -62,9 +72,11 @@ class PlannedViewModel @Inject constructor(
                 repository.removeFromPlanned(item.id, item.mediaType)
                 loadPlannedContent() // Reload to update the list
                 Log.d("PlannedViewModel", "Removed item from planned: ${item.title}")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("PlannedViewModel", "Error removing from planned", e)
-                _errorMessage.value = "Помилка при видаленні з запланованих: ${e.localizedMessage}"
+                _errorMessage.value = context.getString(R.string.error_removing_format, e.localizedMessage ?: "")
             }
         }
     }
@@ -75,12 +87,14 @@ class PlannedViewModel @Inject constructor(
                 // Remove from planned and watching, add to watched
                 repository.removeFromPlanned(item.id, item.mediaType)
                 repository.removeFromWatching(item.id, item.mediaType)
-                repository.addWatchedItem(item)
+                repository.addWatchedItem(item, activityType = "WATCHED")
                 loadPlannedContent() // Reload to update the list
                 Log.d("PlannedViewModel", "Moved item to watched: ${item.title}")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("PlannedViewModel", "Error moving to watched", e)
-                _errorMessage.value = "Помилка при переміщенні: ${e.localizedMessage}"
+                _errorMessage.value = context.getString(R.string.error_moving_format, e.localizedMessage ?: "")
             }
         }
     }
@@ -92,9 +106,11 @@ class PlannedViewModel @Inject constructor(
                 repository.addToWatching(item)
                 loadPlannedContent()
                 Log.d("PlannedViewModel", "Moved item to watching: ${item.title}")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("PlannedViewModel", "Error moving to watching", e)
-                _errorMessage.value = "Помилка при переміщенні: ${e.localizedMessage}"
+                _errorMessage.value = context.getString(R.string.error_moving_format, e.localizedMessage ?: "")
             }
         }
     }

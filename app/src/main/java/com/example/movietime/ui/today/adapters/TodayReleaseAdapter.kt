@@ -1,5 +1,7 @@
 package com.example.movietime.ui.today.adapters
 
+import kotlinx.coroutines.CancellationException
+
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -94,6 +96,8 @@ class TodayReleaseAdapter(
                         formatter.format(java.sql.Date.valueOf(dateStr))
                     }
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 dateStr
             }

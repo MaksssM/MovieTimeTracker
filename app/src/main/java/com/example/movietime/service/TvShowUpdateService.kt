@@ -1,5 +1,7 @@
 package com.example.movietime.service
 
+import kotlinx.coroutines.CancellationException
+
 import android.util.Log
 import com.example.movietime.data.db.WatchedItem
 import com.example.movietime.data.repository.AppRepository
@@ -47,6 +49,8 @@ class TvShowUpdateService @Inject constructor(
                             updatedCount++
                         }
                     }
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     Log.e(TAG, "Failed to update TV show ${tvShow.id}: ${e.message}")
                     errorCount++
@@ -56,6 +60,8 @@ class TvShowUpdateService @Inject constructor(
             Log.d(TAG, "Update completed: $updatedCount updated, $errorCount errors")
             return@withContext UpdateResult(updatedCount, errorCount)
 
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to update ongoing TV shows: ${e.message}", e)
             return@withContext UpdateResult(0, 1)
@@ -104,17 +110,19 @@ class TvShowUpdateService @Inject constructor(
                     }
                 )
 
-                repository.addWatchedItem(updatedItem) // Це оновить існуючий запис
+                repository.addWatchedItem(updatedItem, recordActivity = false) // Metadata refresh is not a user activity.
                 Log.d(TAG, "Successfully updated TV show: ${oldItem.title}")
                 return true
             } else {
                 // Просто оновлюємо час останнього оновлення
                 val updatedItem = oldItem.copy(lastUpdated = System.currentTimeMillis())
-                repository.addWatchedItem(updatedItem)
+                repository.addWatchedItem(updatedItem, recordActivity = false)
                 Log.d(TAG, "No changes for TV show: ${oldItem.title}")
                 return false
             }
 
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Error updating TV show ${oldItem.id}: ${e.message}", e)
             false

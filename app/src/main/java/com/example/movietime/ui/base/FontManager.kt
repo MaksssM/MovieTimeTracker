@@ -1,5 +1,7 @@
 package com.example.movietime.ui.base
 
+import kotlinx.coroutines.CancellationException
+
 import android.content.Context
 import android.graphics.Typeface
 import android.view.View
@@ -70,6 +72,8 @@ object FontManager {
         return typefaceCache.getOrPut(resId) {
             try {
                 ResourcesCompat.getFont(context, resId)
+            } catch (ce: CancellationException) {
+                throw ce
             } catch (_: Exception) {
                 null
             }

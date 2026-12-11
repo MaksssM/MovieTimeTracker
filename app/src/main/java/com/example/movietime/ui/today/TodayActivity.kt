@@ -133,8 +133,9 @@ class TodayActivity : BaseActivity() {
         }
 
         binding.btnSeeAllUpcoming.setOnClickListener {
-            // Navigate to full upcoming list
-            // Intent to UpcomingReleasesActivity
+            // No separate upcoming screen exists (yet); the section already
+            // lists everything upcoming this week, so jump straight to it.
+            scrollToSection(binding.sectionUpcoming)
         }
     }
 

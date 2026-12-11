@@ -63,7 +63,7 @@
                 android:textSize="12sp"
                 android:textColor="@color/text_hint"
                 android:fontFamily="@font/montserrat_semibold"
-                android:tag="font_heading"
+               
                 tools:text="3 релиза" />
 
         </LinearLayout>

@@ -32,12 +32,14 @@ class RecommendationsAdapter(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.bind(getItem(position))
-        
+        val adapterPosition = holder.bindingAdapterPosition
+        if (adapterPosition == RecyclerView.NO_POSITION) return
+        holder.bind(getItem(adapterPosition))
+
         // Animate horizontal items with stagger effect
-        if (position > lastAnimatedPosition) {
-            animateItem(holder.itemView, position)
-            lastAnimatedPosition = position
+        if (adapterPosition > lastAnimatedPosition) {
+            animateItem(holder.itemView, adapterPosition)
+            lastAnimatedPosition = adapterPosition
         }
     }
 

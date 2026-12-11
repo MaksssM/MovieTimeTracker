@@ -1,5 +1,7 @@
 package com.example.movietime.service
 
+import kotlinx.coroutines.CancellationException
+
 import android.util.Log
 import com.example.movietime.data.repository.AppRepository
 import com.example.movietime.util.Utils
@@ -44,6 +46,8 @@ class TvShowEpisodeService @Inject constructor(
 
             return@withContext ExactRuntimeResult.Success(exactInfo, seasonsDetails)
 
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to get exact runtime for TV show $tvId: ${e.message}", e)
             return@withContext ExactRuntimeResult.Error("Помилка завантаження: ${e.message}")
@@ -106,6 +110,8 @@ class TvShowEpisodeService @Inject constructor(
         } catch (e: retrofit2.HttpException) {
             Log.e(TAG, "HTTP error ${e.code()} getting quick estimate for TV show $tvId: ${e.message()}")
             return@withContext QuickEstimateResult.Error("HTTP ${e.code()}: ${e.message()}")
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to get quick estimate for TV show $tvId: ${e.message}", e)
             return@withContext QuickEstimateResult.Error(e.message ?: "Невідома помилка")

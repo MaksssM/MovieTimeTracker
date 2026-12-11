@@ -1,5 +1,7 @@
 package com.example.movietime.data.repository
 
+import kotlinx.coroutines.CancellationException
+
 import androidx.lifecycle.asFlow
 import com.example.movietime.data.api.TmdbApi
 import com.example.movietime.data.model.*
@@ -17,14 +19,27 @@ class SimpleEnhancedRepository @Inject constructor(
 
     // Real data from database using LiveData flow
     fun getDetailedStatistics(): Flow<BasicStatistics> =
-        appRepository.getWatchedItems().asFlow().map { watchedItems ->
+        combine(
+            appRepository.getWatchedItems().asFlow(),
+            appRepository.getWatchedEpisodeProgress()
+        ) { watchedItems, episodeProgress ->
             android.util.Log.d("SimpleEnhancedRepository", "getDetailedStatistics: got ${watchedItems.size} watched items")
             try {
                 val totalWatchedMovies = watchedItems.count { it.mediaType == "movie" }
                 val totalWatchedTvShows = watchedItems.count { it.mediaType == "tv" }
 
-                // Calculate watch time from runtime, multiplying by watchCount for rewatches
-                val totalWatchTimeMinutes = watchedItems.sumOf { (it.runtime ?: 0) * it.watchCount }
+                // Calculate watch time from runtime, multiplying by watchCount for rewatches.
+                // Plus minutes from ticked episodes of shows still in progress
+                // (not yet in the watched table — finished ones are excluded to avoid doubles).
+                val watchedTvIds = watchedItems
+                    .filter { it.mediaType == "tv" }
+                    .map { it.id }
+                    .toSet()
+                val progressMinutes = episodeProgress
+                    .filter { it.tvShowId !in watchedTvIds }
+                    .sumOf { it.episodeRuntime ?: 0 }
+                val totalWatchTimeMinutes =
+                    watchedItems.sumOf { (it.runtime ?: 0) * it.watchCount } + progressMinutes
 
 
                 // Calculate average user rating from items with ratings
@@ -72,6 +87,8 @@ class SimpleEnhancedRepository @Inject constructor(
                     thisMonthWatched = thisMonthWatched,
                     thisYearWatched = totalWatchedMovies + totalWatchedTvShows
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 // Fallback to empty stats if there's an error
                 BasicStatistics(
@@ -96,20 +113,16 @@ class SimpleEnhancedRepository @Inject constructor(
             )
         }
 
-    private fun getPlannedAndWatchingCounts(): Flow<ContentCounts> = flow {
-        while (true) {
-            try {
-                val plannedMovies = appRepository.getPlannedMoviesCount()
-                val plannedTvShows = appRepository.getPlannedTvShowsCount()
-                val watchingMovies = appRepository.getWatchingMoviesCount()
-                val watchingTvShows = appRepository.getWatchingTvShowsCount()
-
-                emit(ContentCounts(plannedMovies, plannedTvShows, watchingMovies, watchingTvShows))
-            } catch (e: Exception) {
-                emit(ContentCounts(0, 0, 0, 0))
-            }
-            kotlinx.coroutines.delay(2000) // Update every 2 seconds
-        }
+    private fun getPlannedAndWatchingCounts(): Flow<ContentCounts> = combine(
+        appRepository.getPlannedItems().asFlow(),
+        appRepository.getWatchingItems().asFlow()
+    ) { plannedItems, watchingItems ->
+        ContentCounts(
+            plannedMovies = plannedItems.count { it.mediaType == "movie" },
+            plannedTvShows = plannedItems.count { it.mediaType == "tv" },
+            watchingMovies = watchingItems.count { it.mediaType == "movie" },
+            watchingTvShows = watchingItems.count { it.mediaType == "tv" }
+        )
     }
 
     private data class ContentCounts(
@@ -119,25 +132,8 @@ class SimpleEnhancedRepository @Inject constructor(
         val watchingTvShows: Int
     )
 
-    // Real recent activities - polls every 3 seconds for updates
-    fun getRecentActivities(): Flow<List<RecentActivityItem>> = flow {
-        android.util.Log.d("SimpleEnhancedRepository", "getRecentActivities: Starting flow")
-        while (true) {
-            try {
-                android.util.Log.d("SimpleEnhancedRepository", "getRecentActivities: Fetching items...")
-                val items = appRepository.getRecentActivity(limit = 10)
-                android.util.Log.d("SimpleEnhancedRepository", "getRecentActivities: Got ${items.size} items")
-                items.forEach { item ->
-                    android.util.Log.d("SimpleEnhancedRepository", "  - ${item.title} (${item.type})")
-                }
-                emit(items)
-            } catch (e: Exception) {
-                android.util.Log.e("SimpleEnhancedRepository", "getRecentActivities: Error - ${e.message}", e)
-                emit(emptyList())
-            }
-            kotlinx.coroutines.delay(3000)
-        }
-    }.flowOn(kotlinx.coroutines.Dispatchers.IO)
+    fun getRecentActivities(): Flow<List<RecentActivityItem>> =
+        appRepository.observeRecentActivity(limit = 10)
 
     suspend fun getTrendingContent(timeWindow: String = "week"): Result<String?> {
         return try {
@@ -147,6 +143,8 @@ class SimpleEnhancedRepository @Inject constructor(
             val randomBackdrop = movies.filter { it.backdropPath != null }
                 .randomOrNull()?.backdropPath
             Result.success(randomBackdrop)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Result.failure(e)
         }
@@ -156,6 +154,8 @@ class SimpleEnhancedRepository @Inject constructor(
         return try {
             val response = api.getPopularMovies(apiKey)
             Result.success(response.results)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Result.failure(e)
         }

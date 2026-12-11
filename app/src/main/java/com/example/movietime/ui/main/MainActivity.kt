@@ -1,5 +1,7 @@
 package com.example.movietime.ui.main
 
+import kotlinx.coroutines.CancellationException
+
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Bundle
@@ -126,6 +128,8 @@ class MainActivity : BaseActivity() {
         lifecycleScope.launch {
             try {
                 appRepository.getPopularDiscoverContent()
+            } catch (ce: CancellationException) {
+                throw ce
             } catch (_: Exception) {
             }
         }
@@ -154,6 +158,8 @@ class MainActivity : BaseActivity() {
                     // Можна показати Toast або Snackbar про оновлення
                     // Snackbar.make(binding.root, "Оновлено ${result.updatedCount} серіалів", Snackbar.LENGTH_SHORT).show()
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to update TV shows: ${e.message}")
             }

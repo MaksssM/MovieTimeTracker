@@ -21,6 +21,8 @@ object NotificationHelper {
     private const val CHANNEL_ID_EPISODES = "new_episodes_channel"
     private const val CHANNEL_ID_RELEASES = "new_releases_channel"
     private const val WORK_TAG_EPISODES = "check_new_episodes"
+    private const val WORK_TAG_DIGEST = "weekly_digest"
+    private const val DIGEST_NOTIFICATION_ID = 7001
 
     fun scheduleEpisodeNotifications(context: Context, enableNotifications: Boolean) {
         val workManager = WorkManager.getInstance(context)
@@ -39,6 +41,49 @@ object NotificationHelper {
         } else {
             workManager.cancelAllWorkByTag(WORK_TAG_EPISODES)
         }
+    }
+
+    fun scheduleWeeklyDigest(context: Context, enableDigest: Boolean) {
+        val workManager = WorkManager.getInstance(context)
+
+        if (enableDigest) {
+            val digestWork = PeriodicWorkRequestBuilder<WeeklyDigestWorker>(
+                7, TimeUnit.DAYS
+            ).addTag(WORK_TAG_DIGEST).build()
+
+            workManager.enqueueUniquePeriodicWork(
+                WORK_TAG_DIGEST,
+                ExistingPeriodicWorkPolicy.UPDATE,
+                digestWork
+            )
+        } else {
+            workManager.cancelAllWorkByTag(WORK_TAG_DIGEST)
+        }
+    }
+
+    fun createDigestNotification(context: Context, text: String) {
+        createNotificationChannel(context, CHANNEL_ID_RELEASES, context.getString(R.string.notif_channel_releases))
+
+        val intent = Intent(context, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        }
+
+        val pendingIntent = PendingIntent.getActivity(
+            context, DIGEST_NOTIFICATION_ID, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID_RELEASES)
+            .setSmallIcon(R.drawable.ic_tv)
+            .setContentTitle(context.getString(R.string.notif_digest_title))
+            .setContentText(text)
+            .setContentIntent(pendingIntent)
+            .setAutoCancel(true)
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .build()
+
+        val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        notificationManager.notify(DIGEST_NOTIFICATION_ID, notification)
     }
 
     fun createEpisodeNotification(context: Context, showTitle: String, episodeTitle: String, seasonNumber: Int, episodeNumber: Int, posterPath: String?) {

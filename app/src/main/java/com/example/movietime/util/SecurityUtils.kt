@@ -1,5 +1,7 @@
 package com.example.movietime.util
 
+import kotlinx.coroutines.CancellationException
+
 import android.content.Context
 import android.content.SharedPreferences
 import android.os.Build
@@ -36,6 +38,8 @@ object SecurityUtils {
                 EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
                 EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
             )
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             // Fallback to regular prefs if encryption fails
             if (BuildConfig.DEBUG) {
@@ -99,6 +103,8 @@ object SecurityUtils {
         return try {
             Runtime.getRuntime().exec(arrayOf("/system/xbin/which", "su"))
             true
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             false
         }
@@ -156,6 +162,8 @@ object SecurityUtils {
             signatures?.any { signature ->
                 sha256(signature.toByteArray()) == expectedSignatureHash
             } ?: false
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             false
         }

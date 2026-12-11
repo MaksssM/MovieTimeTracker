@@ -169,7 +169,7 @@
                     android:text="@string/advanced_filters"
                     android:textColor="#C084FC"
                     android:textSize="13sp"
-                    android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+                    android:fontFamily="@font/montserrat_semibold" />
 
                 <TextView
                     android:id="@+id/tvActiveFilterCount"
@@ -202,13 +202,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@android:color/transparent"
-                    app:tabMode="fixed"
-                    app:tabGravity="fill"
+                    app:tabMode="scrollable"
+                    app:tabGravity="start"
                     app:tabIndicator="@drawable/bg_tab_indicator_gradient"
                     app:tabIndicatorHeight="3dp"
                     app:tabIndicatorFullWidth="false"
                     app:tabSelectedTextColor="@color/text_primary"
                     app:tabTextColor="@color/text_secondary"
+                    app:tabTextAppearance="@style/TextAppearance.MovieTime.Tab"
                     app:tabRippleColor="#2060A5FA">
 
                     <com.google.android.material.tabs.TabItem
@@ -246,29 +247,38 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
+                    android:orientation="vertical"
                     android:layout_marginBottom="16dp">
-                    
-                    <View
-                        android:layout_width="4dp"
-                        android:layout_height="20dp"
-                        android:background="@drawable/bg_section_title_underline"
-                        android:layout_marginEnd="12dp" />
 
-                    <TextView
-                        android:id="@+id/tvResultsHeader"
-                        android:layout_width="0dp"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/search_results"
-                        style="@style/TextAppearance.MovieTime.SectionTitle" android:tag="font_heading" />
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <View
+                            android:layout_width="4dp"
+                            android:layout_height="20dp"
+                            android:background="@drawable/bg_section_title_underline"
+                            android:layout_marginEnd="12dp" />
+
+                        <TextView
+                            android:id="@+id/tvResultsHeader"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:text="@string/search_results"
+                            style="@style/TextAppearance.MovieTime.SectionTitle" android:tag="font_heading" />
+
+                    </LinearLayout>
 
                     <!-- Sort Button -->
                     <LinearLayout
                         android:id="@+id/btnSort"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
                         android:orientation="horizontal"
                         android:background="@drawable/bg_filter_chip_normal"
                         android:paddingHorizontal="12dp"
@@ -292,7 +302,7 @@
                             android:text="@string/sort_by_popularity"
                             android:textColor="@color/text_primary"
                             android:textSize="12sp"
-                            android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+                            android:fontFamily="@font/montserrat_semibold" />
 
                     </LinearLayout>
                         

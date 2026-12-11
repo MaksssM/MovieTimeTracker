@@ -1,5 +1,7 @@
 package com.example.movietime.worker
 
+import kotlinx.coroutines.CancellationException
+
 import android.content.Context
 import android.util.Log
 import androidx.hilt.work.HiltWorker
@@ -55,6 +57,8 @@ class EpisodeNotificationWorker @AssistedInject constructor(
                                 }
                             }
                         }
+                    } catch (e: CancellationException) {
+                        throw e
                     } catch (e: Exception) {
                         Log.e(TAG, "Error checking details for ${show.title}", e)
                         // Continue to next show
@@ -63,6 +67,8 @@ class EpisodeNotificationWorker @AssistedInject constructor(
             }
 
             Result.success()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Critical error in EpisodeNotificationWorker", e)
             Result.retry()

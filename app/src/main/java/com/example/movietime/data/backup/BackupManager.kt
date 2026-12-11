@@ -1,5 +1,7 @@
 package com.example.movietime.data.backup
 
+import kotlinx.coroutines.CancellationException
+
 import android.content.Context
 import android.net.Uri
 import android.os.Build
@@ -188,7 +190,7 @@ class BackupManager(
             repository.deleteAllPlanned()
             repository.deleteAllWatching()
             repository.deleteAllEpisodeProgress()
-            backup.watched.forEach { repository.addWatchedItem(watchedItemFromData(it)) }
+            backup.watched.forEach { repository.addWatchedItem(watchedItemFromData(it), recordActivity = false) }
             backup.planned.forEach { repository.insertPlannedDirect(plannedItemFromData(it)) }
             backup.watching.forEach { repository.insertWatchingDirect(watchingItemFromData(it)) }
             backup.progress.forEach { repository.insertEpisodeProgressDirect(progressFromData(it)) }
@@ -199,7 +201,7 @@ class BackupManager(
             val existingProgress = repository.getEpisodeProgressKeys()
             backup.watched
                 .filter { (it.id to it.mediaType) !in existingWatched }
-                .forEach { repository.addWatchedItem(watchedItemFromData(it)) }
+                .forEach { repository.addWatchedItem(watchedItemFromData(it), recordActivity = false) }
             backup.planned
                 .filter { (it.id to it.mediaType) !in existingPlanned }
                 .forEach { repository.insertPlannedDirect(plannedItemFromData(it)) }
@@ -330,6 +332,8 @@ class BackupManager(
                         version = meta.version,
                         isAutoBackup = file.name.startsWith(AUTO_BACKUP_PREFIX)
                     )
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     // Legacy backup without metadata
                     BackupFile(

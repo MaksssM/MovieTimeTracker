@@ -1,5 +1,7 @@
 package com.example.movietime.ui.statistics
 
+import kotlinx.coroutines.CancellationException
+
 import android.content.Context
 import androidx.lifecycle.*
 import com.example.movietime.R
@@ -75,6 +77,8 @@ class StatisticsViewModel @Inject constructor(
                         refreshStatsOnly()
                     }
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _error.value = e.message
             } finally {
@@ -95,6 +99,8 @@ class StatisticsViewModel @Inject constructor(
                     stats
                 }
                 _statistics.value = enriched
+            } catch (ce: CancellationException) {
+                throw ce
             } catch (_: Exception) {
             }
         }
@@ -155,6 +161,8 @@ class StatisticsViewModel @Inject constructor(
                                                     .add(Pair(title, runtime))
                                             }
                                         }
+                                } catch (ce: CancellationException) {
+                                    throw ce
                                 } catch (_: Exception) {
                                     // Skip failed individual requests
                                 }
@@ -206,6 +214,8 @@ class StatisticsViewModel @Inject constructor(
                     favoriteActors = sortedActors
                 )
 
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 // Cast/crew loading failed, but we still have core stats
             } finally {
@@ -278,12 +288,16 @@ class StatisticsViewModel @Inject constructor(
                                 appRepository.updateWatchedItem(item.copy(genreIds = genres))
                                 fixedCount++
                             }
+                        } catch (ce: CancellationException) {
+                            throw ce
                         } catch (_: Exception) {
                         }
                     }
                 }.awaitAll()
             }
             onDone(fixedCount)
+        } catch (ce: CancellationException) {
+            throw ce
         } catch (_: Exception) {
             onDone(0)
         }

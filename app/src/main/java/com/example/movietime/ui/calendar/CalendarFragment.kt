@@ -1,5 +1,7 @@
 package com.example.movietime.ui.calendar
 
+import kotlinx.coroutines.CancellationException
+
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -86,6 +88,8 @@ class CalendarFragment : Fragment() {
                 R.anim.layout_animation_cascade
             )
             Log.d(TAG, "setupAdapters completed successfully")
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Error in setupAdapters: ${e.message}", e)
         }

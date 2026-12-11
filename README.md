@@ -68,7 +68,7 @@ Architecture: **MVVM + Repository + Hilt DI**
    TMDB_API_KEY=your_key_here
    ```
 
-3. _(Optional)_ For social features — add `google-services.json` to `app/` and uncomment `id("com.google.gms.google-services")` in `app/build.gradle.kts`.
+3. _(Optional)_ For social features — add `google-services.json` to `app/`; the `com.google.gms.google-services` plugin is applied automatically when the file is present, and skipped when it is not (offline features work either way).
 
 4. Build:
    ```bash

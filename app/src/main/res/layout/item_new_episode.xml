@@ -47,7 +47,7 @@
                     android:background="@drawable/bg_badge_new"
                     android:paddingHorizontal="6dp"
                     android:paddingVertical="2dp"
-                    android:text="NEW"
+                    android:text="@string/badge_new"
                     android:textColor="@android:color/white"
                     android:textSize="@dimen/tiny_text_size"
                     android:textStyle="bold" />

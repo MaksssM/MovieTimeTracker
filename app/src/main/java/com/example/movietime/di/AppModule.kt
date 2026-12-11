@@ -132,10 +132,13 @@ object AppModule {
                 AppDatabase.MIGRATION_7_8,
                 AppDatabase.MIGRATION_8_9,
                 AppDatabase.MIGRATION_9_10,
+                AppDatabase.MIGRATION_10_11,
                 AppDatabase.MIGRATION_11_12,
                 AppDatabase.MIGRATION_12_13,
                 AppDatabase.MIGRATION_13_14,
-                AppDatabase.MIGRATION_14_15
+                AppDatabase.MIGRATION_14_15,
+                AppDatabase.MIGRATION_15_16,
+                AppDatabase.MIGRATION_16_17
             )
             .fallbackToDestructiveMigrationOnDowngrade()
             .build()
@@ -180,12 +183,13 @@ object AppModule {
         watchingDao: WatchingDao,
         tvShowProgressDao: TvShowProgressDao,
         searchHistoryDao: SearchHistoryDao,
+        activityEventDao: ActivityEventDao,
         languageManager: LanguageManager
     ): AppRepository {
         if (BuildConfig.TMDB_API_KEY.isBlank() || BuildConfig.TMDB_API_KEY.contains("YOUR_DEFAULT_KEY")) {
             android.util.Log.e("AppModule", "WARNING: TMDB API key is not configured properly!")
         }
-        return AppRepository(api, dao, plannedDao, watchingDao, tvShowProgressDao, searchHistoryDao, languageManager, BuildConfig.TMDB_API_KEY)
+        return AppRepository(api, dao, plannedDao, watchingDao, tvShowProgressDao, searchHistoryDao, activityEventDao, languageManager, BuildConfig.TMDB_API_KEY)
     }
 
     @Provides
@@ -207,5 +211,11 @@ object AppModule {
     @Singleton
     fun provideUniverseDao(database: AppDatabase): UniverseDao {
         return database.universeDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideActivityEventDao(database: AppDatabase): ActivityEventDao {
+        return database.activityEventDao()
     }
 }

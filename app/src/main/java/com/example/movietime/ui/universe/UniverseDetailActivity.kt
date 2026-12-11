@@ -1,5 +1,7 @@
 package com.example.movietime.ui.universe
 
+import kotlinx.coroutines.CancellationException
+
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
@@ -54,7 +56,9 @@ class UniverseDetailActivity : BaseActivity() {
                     try {
                         val c = Color.parseColor(accentHex)
                         binding.headerFrame.setBackgroundColor(c)
-                    } catch (_: Exception) {}
+                    } catch (ce: CancellationException) {
+                        throw ce
+                    } catch (_: Exception) { }
                 }
 
                 // Init adapter with accent color; observe sagas after

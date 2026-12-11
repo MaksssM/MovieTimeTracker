@@ -11,19 +11,36 @@ import com.example.movietime.R
 import com.example.movietime.data.model.CastMember
 import com.example.movietime.databinding.ItemCastBinding
 
-class CastAdapter : ListAdapter<CastMember, CastAdapter.CastViewHolder>(CastDiffCallback()) {
+class CastAdapter(
+    private val onCastClick: (CastMember) -> Unit = {}
+) : ListAdapter<CastMember, CastAdapter.CastViewHolder>(CastDiffCallback()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CastViewHolder {
         val binding = ItemCastBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-        return CastViewHolder(binding)
+        return CastViewHolder(binding, onCastClick)
     }
 
     override fun onBindViewHolder(holder: CastViewHolder, position: Int) {
         holder.bind(getItem(position))
     }
 
-    class CastViewHolder(private val binding: ItemCastBinding) : RecyclerView.ViewHolder(binding.root) {
+    class CastViewHolder(
+        private val binding: ItemCastBinding,
+        private val onCastClick: (CastMember) -> Unit
+    ) : RecyclerView.ViewHolder(binding.root) {
+
+        private var boundCast: CastMember? = null
+
+        init {
+            binding.root.setOnClickListener {
+                if (bindingAdapterPosition != RecyclerView.NO_POSITION) {
+                    boundCast?.let(onCastClick)
+                }
+            }
+        }
+
         fun bind(cast: CastMember) {
+            boundCast = cast
             binding.tvName.text = cast.name
             binding.tvCharacter.text = cast.character ?: ""
 

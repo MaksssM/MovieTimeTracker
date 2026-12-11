@@ -1,5 +1,7 @@
 package com.example.movietime.data.repository
 
+import kotlinx.coroutines.CancellationException
+
 import android.content.Context
 import android.util.Log
 import com.example.movietime.R
@@ -122,39 +124,43 @@ class TodayRepository @Inject constructor(
                                 
                                 // Find episodes that aired recently
                                 seasonDetails.episodes?.forEach { episode ->
-                            val airDate = episode.airDate
-                            if (airDate != null && airDate >= weekAgo && airDate <= today) {
-                                // Check if user already watched this episode
-                                val episodeNum = episode.episodeNumber ?: 0
-                                val isWatched = tvShowProgressDao.isEpisodeWatched(
-                                    show.id, 
-                                    seasonNum, 
-                                    episodeNum
-                                ) ?: false
-                                
-                                    episodes.add(
-                                        NewEpisodeItem(
-                                            tvShowId = show.id,
-                                            tvShowName = show.title,
-                                            posterPath = show.posterPath,
-                                            backdropPath = details.backdropPath,
-                                            seasonNumber = seasonNum,
-                                            episodeNumber = episodeNum,
-                                            episodeName = episode.name,
-                                            airDate = airDate,
-                                            overview = episode.overview,
-                                            runtime = episode.runtime,
-                                            voteAverage = episode.voteAverage ?: 0f,
-                                            isWatched = isWatched
+                                    val airDate = episode.airDate
+                                    if (airDate != null && airDate >= weekAgo && airDate <= today) {
+                                        // Check if user already watched this episode
+                                        val episodeNum = episode.episodeNumber ?: 0
+                                        val isWatched = tvShowProgressDao.isEpisodeWatched(
+                                            show.id,
+                                            seasonNum,
+                                            episodeNum
+                                        ) ?: false
+
+                                        episodes.add(
+                                            NewEpisodeItem(
+                                                tvShowId = show.id,
+                                                tvShowName = show.title,
+                                                posterPath = show.posterPath,
+                                                backdropPath = details.backdropPath,
+                                                seasonNumber = seasonNum,
+                                                episodeNumber = episodeNum,
+                                                episodeName = episode.name,
+                                                airDate = airDate,
+                                                overview = episode.overview,
+                                                runtime = episode.runtime,
+                                                voteAverage = episode.voteAverage ?: 0f,
+                                                isWatched = isWatched
+                                            )
                                         )
-                                    )
                                 }
                             }
+                        } catch (e: CancellationException) {
+                            throw e
                         } catch (e: Exception) {
                             Log.w(TAG, "Error fetching season $seasonNum for ${show.title}: ${e.message}")
                         }
                     }
                     }
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     Log.e(TAG, "Error fetching episodes for ${show.title}: ${e.message}")
                 }
@@ -162,6 +168,8 @@ class TodayRepository @Inject constructor(
             
             // Sort by air date (newest first) and limit
             episodes.sortByDescending { it.airDate }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Error getting new episodes: ${e.message}")
         }
@@ -227,6 +235,8 @@ class TodayRepository @Inject constructor(
                         )
                     )
                 }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Error getting today releases: ${e.message}")
         }
@@ -274,6 +284,8 @@ class TodayRepository @Inject constructor(
                         )
                     )
                 }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Error getting upcoming releases: ${e.message}")
         }
@@ -332,6 +344,8 @@ class TodayRepository @Inject constructor(
                     }
                 }
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Error getting continue watching: ${e.message}")
         }
@@ -376,6 +390,8 @@ class TodayRepository @Inject constructor(
                     )
                 )
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Error generating tips: ${e.message}")
         }

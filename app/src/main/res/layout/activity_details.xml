@@ -110,7 +110,7 @@
                         android:textColor="@color/text_on_dark"
                         android:textSize="13sp"
                         android:textStyle="bold"
-                        android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+                        android:fontFamily="@font/montserrat_semibold" />
 
                 </LinearLayout>
 
@@ -154,7 +154,7 @@
                         android:textColor="@color/text_on_dark"
                         android:textSize="13sp"
                         android:textStyle="bold"
-                        android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+                        android:fontFamily="@font/montserrat_semibold" />
 
                 </LinearLayout>
 
@@ -198,7 +198,7 @@
                         android:textColor="@color/text_on_dark"
                         android:textSize="13sp"
                         android:textStyle="bold"
-                        android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+                        android:fontFamily="@font/montserrat_semibold" />
 
                 </LinearLayout>
 
@@ -274,7 +274,7 @@
                                 android:textSize="14sp"
                                 android:textStyle="bold"
                                 android:fontFamily="@font/montserrat_semibold"
-                                android:tag="font_heading"
+                               
                                 tools:text="8.5" />
                         </LinearLayout>
 
@@ -446,7 +446,7 @@
                                 android:text="@string/planned"
                                 android:textColor="@color/action_planned"
                                 android:textSize="14sp"
-                                android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+                                android:fontFamily="@font/montserrat_semibold" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
@@ -489,7 +489,7 @@
                                 android:text="@string/watched"
                                 android:textColor="@color/action_watched"
                                 android:textSize="14sp"
-                                android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+                                android:fontFamily="@font/montserrat_semibold" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
@@ -532,7 +532,7 @@
                                 android:text="@string/watching"
                                 android:textColor="@color/action_watching"
                                 android:textSize="14sp"
-                                android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+                                android:fontFamily="@font/montserrat_semibold" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
@@ -573,7 +573,7 @@
                                 android:text="@string/rate"
                                 android:textColor="@color/badge_rating"
                                 android:textSize="14sp"
-                                android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+                                android:fontFamily="@font/montserrat_semibold" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
@@ -616,7 +616,7 @@
                                 android:text="@string/add_to_collection"
                                 android:textColor="@color/action_collection"
                                 android:textSize="14sp"
-                                android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+                                android:fontFamily="@font/montserrat_semibold" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
@@ -656,7 +656,7 @@
                                 android:text="@string/share"
                                 android:textColor="@color/action_share"
                                 android:textSize="14sp"
-                                android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+                                android:fontFamily="@font/montserrat_semibold" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
@@ -714,7 +714,7 @@
                                 android:textSize="12sp"
                                 android:textStyle="bold"
                                 android:fontFamily="@font/montserrat_semibold"
-                                android:tag="font_heading"
+                               
                                 tools:text="85%" />
                         </FrameLayout>
 

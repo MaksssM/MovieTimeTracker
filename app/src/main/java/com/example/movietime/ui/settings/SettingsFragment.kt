@@ -1,8 +1,13 @@
 package com.example.movietime.ui.settings
 
+import kotlinx.coroutines.CancellationException
+
+import android.Manifest
 import android.content.Context
 import android.content.SharedPreferences
+import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -13,6 +18,7 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -44,7 +50,7 @@ class SettingsFragment : Fragment() {
                 if (result.isSuccess) {
                     Toast.makeText(requireContext(), getString(R.string.backup_created_success), Toast.LENGTH_SHORT).show()
                 } else {
-                    Toast.makeText(requireContext(), "Error: ${result.exceptionOrNull()?.message}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), getString(R.string.error_generic_format, result.exceptionOrNull()?.message ?: ""), Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -52,6 +58,55 @@ class SettingsFragment : Fragment() {
 
     private val importBackupLauncher = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri?.let { showImportModeDialog(it) }
+    }
+
+    private var suppressEpisodesToggleListener = false
+    private var pendingDigestAfterPermission = false
+
+    // Android 13+ requires the POST_NOTIFICATIONS runtime permission before
+    // notifications can actually be shown; without this request the
+    // scheduled workers run but the system silently drops every notification.
+    private val notificationsPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        val switchId = if (pendingDigestAfterPermission) R.id.switchNotifyDigest else R.id.switchNewEpisodes
+        val switch = view?.findViewById<SwitchMaterial>(switchId)
+            ?: return@registerForActivityResult
+        if (granted) {
+            if (pendingDigestAfterPermission) {
+                prefs.edit { putBoolean("pref_notify_digest", true) }
+                NotificationHelper.scheduleWeeklyDigest(requireContext(), true)
+                Toast.makeText(
+                    requireContext(),
+                    getString(R.string.notify_weekly_digest) + ": " + getString(R.string.on),
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else {
+                prefs.edit { putBoolean("pref_notify_episodes", true) }
+                NotificationHelper.scheduleEpisodeNotifications(requireContext(), true)
+                Toast.makeText(
+                    requireContext(),
+                    getString(R.string.notify_new_episodes) + ": " + getString(R.string.on),
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        } else {
+            suppressEpisodesToggleListener = true
+            switch.isChecked = false
+            if (pendingDigestAfterPermission) {
+                prefs.edit { putBoolean("pref_notify_digest", false) }
+                NotificationHelper.scheduleWeeklyDigest(requireContext(), false)
+            } else {
+                prefs.edit { putBoolean("pref_notify_episodes", false) }
+                NotificationHelper.scheduleEpisodeNotifications(requireContext(), false)
+            }
+            Toast.makeText(
+                requireContext(),
+                getString(R.string.notifications_permission_denied),
+                Toast.LENGTH_LONG
+            ).show()
+        }
+        pendingDigestAfterPermission = false
     }
 
     private lateinit var tvCurrentLanguage: TextView
@@ -123,6 +178,22 @@ class SettingsFragment : Fragment() {
         }
         
         switchNewEpisodes?.setOnCheckedChangeListener { _, isChecked ->
+            if (suppressEpisodesToggleListener) {
+                suppressEpisodesToggleListener = false
+                return@setOnCheckedChangeListener
+            }
+            if (isChecked &&
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                ContextCompat.checkSelfPermission(
+                    requireContext(),
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+                // Defer saving/scheduling until the permission result arrives.
+                pendingDigestAfterPermission = false
+                notificationsPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                return@setOnCheckedChangeListener
+            }
             prefs.edit { putBoolean("pref_notify_episodes", isChecked) }
             NotificationHelper.scheduleEpisodeNotifications(requireContext(), isChecked)
             Toast.makeText(
@@ -133,7 +204,23 @@ class SettingsFragment : Fragment() {
         }
 
         switchNotifyDigest?.setOnCheckedChangeListener { _, isChecked ->
-             prefs.edit { putBoolean("pref_notify_digest", isChecked) }
+            if (suppressEpisodesToggleListener) {
+                suppressEpisodesToggleListener = false
+                return@setOnCheckedChangeListener
+            }
+            if (isChecked &&
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                ContextCompat.checkSelfPermission(
+                    requireContext(),
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+                pendingDigestAfterPermission = true
+                notificationsPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                return@setOnCheckedChangeListener
+            }
+            prefs.edit { putBoolean("pref_notify_digest", isChecked) }
+            NotificationHelper.scheduleWeeklyDigest(requireContext(), isChecked)
         }
     }
 
@@ -435,6 +522,8 @@ class SettingsFragment : Fragment() {
             val size = getFolderSize(cacheDir)
             val formattedSize = formatFileSize(size)
             tvCacheSize.text = getString(R.string.cache_size_format, formattedSize)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             tvCacheSize.text = getString(R.string.cache_size_format, "0 KB")
         }

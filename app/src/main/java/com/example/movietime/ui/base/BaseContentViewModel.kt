@@ -1,9 +1,12 @@
 package com.example.movietime.ui.base
 
+import kotlinx.coroutines.CancellationException
+
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.movietime.R
 import com.example.movietime.data.db.WatchedItem
 import com.example.movietime.data.repository.AppRepository
 import kotlinx.coroutines.launch
@@ -14,7 +17,8 @@ import android.util.Log
  * Reduces code duplication and provides common functionality
  */
 abstract class BaseContentViewModel(
-    protected val repository: AppRepository
+    protected val repository: AppRepository,
+    protected val context: android.content.Context
 ) : ViewModel() {
 
     private val _content = MutableLiveData<List<WatchedItem>>()
@@ -40,10 +44,12 @@ abstract class BaseContentViewModel(
                 _content.value = items
                 _errorMessage.value = null
                 Log.d(logTag, "Loaded ${items.size} items")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e(logTag, "Error loading content", e)
                 _content.value = emptyList()
-                _errorMessage.value = "Помилка при завантаженні: ${e.localizedMessage}"
+                _errorMessage.value = context.getString(R.string.error_loading_format, e.localizedMessage ?: "")
             } finally {
                 _isLoading.value = false
             }
@@ -56,9 +62,11 @@ abstract class BaseContentViewModel(
                 addItem(item)
                 loadContent()
                 Log.d(logTag, "Added item: ${item.title}")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e(logTag, "Error adding item", e)
-                _errorMessage.value = "Помилка при додаванні: ${e.localizedMessage}"
+                _errorMessage.value = context.getString(R.string.error_adding_format, e.localizedMessage ?: "")
             }
         }
     }
@@ -69,9 +77,11 @@ abstract class BaseContentViewModel(
                 removeItem(item.id, item.mediaType)
                 loadContent()
                 Log.d(logTag, "Removed item: ${item.title}")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e(logTag, "Error removing item", e)
-                _errorMessage.value = "Помилка при видаленні: ${e.localizedMessage}"
+                _errorMessage.value = context.getString(R.string.error_removing_format, e.localizedMessage ?: "")
             }
         }
     }

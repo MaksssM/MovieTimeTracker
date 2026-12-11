@@ -1,5 +1,7 @@
 package com.example.movietime.ui.collections
 
+import kotlinx.coroutines.CancellationException
+
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -68,6 +70,8 @@ class CollectionItemsAdapter(
                     val ratingView = binding.root.findViewById<android.widget.TextView>(com.example.movietime.R.id.tvRating)
                     ratingView?.text = "" 
                     
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     // Fallback
                 }

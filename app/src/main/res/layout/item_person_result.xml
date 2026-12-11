@@ -84,7 +84,7 @@
                     android:textSize="12sp"
                     android:textColor="#60A5FA"
                     android:fontFamily="@font/montserrat_semibold"
-                    android:tag="font_heading"
+                   
                     tools:text="Актор" />
 
                 <!-- Known For -->

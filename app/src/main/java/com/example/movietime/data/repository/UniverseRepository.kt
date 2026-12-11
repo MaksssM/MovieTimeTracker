@@ -1,9 +1,12 @@
 package com.example.movietime.data.repository
 
+import android.content.Context
+import com.example.movietime.R
 import com.example.movietime.data.db.CinematicUniverse
 import com.example.movietime.data.db.FranchiseEntry
 import com.example.movietime.data.db.FranchiseSaga
 import com.example.movietime.data.db.UniverseDao
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -41,11 +44,15 @@ data class UniverseWithProgress(
 
 @Singleton
 class UniverseRepository @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val dao: UniverseDao
 ) {
 
     /**
-     * Inserts seed data if not yet seeded.
+     * Inserts seed data if not yet seeded, then syncs localized texts.
+     * Seed rows are identified by stable ids; names/descriptions come from
+     * string-array resources in the current locale, so existing installs
+     * also pick up the correct language (and locale switches re-sync).
      * Call once on app start (e.g. from ViewModel init).
      */
     suspend fun ensureSeedData() {
@@ -53,6 +60,36 @@ class UniverseRepository @Inject constructor(
             dao.insertUniverses(FranchiseSeedData.universes)
             dao.insertSagas(FranchiseSeedData.sagas)
             dao.insertEntries(FranchiseSeedData.entries)
+        }
+        syncLocalizedTexts()
+    }
+
+    private suspend fun syncLocalizedTexts() {
+        val res = context.resources
+
+        val universeNames = res.getStringArray(R.array.seed_universe_names)
+        val universeDescriptions = res.getStringArray(R.array.seed_universe_descriptions)
+        FranchiseSeedData.universes.forEachIndexed { index, universe ->
+            if (index < universeNames.size && index < universeDescriptions.size) {
+                dao.updateUniverseTexts(universe.id, universeNames[index], universeDescriptions[index])
+            }
+        }
+
+        val sagaNames = res.getStringArray(R.array.seed_saga_names)
+        val sagaDescriptions = res.getStringArray(R.array.seed_saga_descriptions)
+        FranchiseSeedData.sagas.forEachIndexed { index, saga ->
+            if (index < sagaNames.size && index < sagaDescriptions.size) {
+                dao.updateSagaTexts(saga.id, sagaNames[index], sagaDescriptions[index])
+            }
+        }
+
+        val entryNames = res.getStringArray(R.array.seed_entry_names)
+        val entryNotes = res.getStringArray(R.array.seed_entry_notes)
+        FranchiseSeedData.entries.forEachIndexed { index, entry ->
+            if (index < entryNames.size) {
+                val note = entryNotes.getOrNull(index)?.takeIf { it.isNotEmpty() }
+                dao.updateEntryTexts(entry.id, entryNames[index], note)
+            }
         }
     }
 

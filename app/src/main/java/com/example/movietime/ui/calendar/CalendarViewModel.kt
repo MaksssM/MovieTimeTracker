@@ -1,5 +1,7 @@
 package com.example.movietime.ui.calendar
 
+import kotlinx.coroutines.CancellationException
+
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -113,6 +115,8 @@ class CalendarViewModel @Inject constructor(
                     val dateString = movie.releaseDate ?: continue
                     val releaseDate = try {
                         LocalDate.parse(dateString)
+                    } catch (e: CancellationException) {
+                        throw e
                     } catch (e: Exception) {
                         continue
                     }
@@ -139,6 +143,8 @@ class CalendarViewModel @Inject constructor(
                     val dateString = show.firstAirDate ?: continue
                     val releaseDate = try {
                         LocalDate.parse(dateString)
+                    } catch (e: CancellationException) {
+                        throw e
                     } catch (e: Exception) {
                         continue
                     }
@@ -175,6 +181,8 @@ class CalendarViewModel @Inject constructor(
                 }
 
                 _isLoading.value = false
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _error.value = e.message ?: "Unknown error"
                 _isLoading.value = false

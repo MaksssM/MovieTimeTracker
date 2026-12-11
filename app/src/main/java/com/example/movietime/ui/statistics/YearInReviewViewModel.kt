@@ -1,5 +1,7 @@
 package com.example.movietime.ui.statistics
 
+import kotlinx.coroutines.CancellationException
+
 import android.content.Context
 import androidx.lifecycle.*
 import com.example.movietime.data.db.YearlyStats
@@ -50,6 +52,8 @@ class YearInReviewViewModel @Inject constructor(
             try {
                 val stats = statisticsRepository.getYearlyStats(year)
                 _yearlyStats.value = stats
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _yearlyStats.value = null
             } finally {
@@ -64,6 +68,8 @@ class YearInReviewViewModel @Inject constructor(
             try {
                 val stats = statisticsRepository.calculateYearlyStats(year)
                 _yearlyStats.value = stats
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 // Handle error
             } finally {
@@ -92,6 +98,8 @@ class YearInReviewViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 _yearlyTrend.value = statisticsRepository.getAllYearlyStats().sortedBy { it.year }
+            } catch (ce: CancellationException) {
+                throw ce
             } catch (_: Exception) {
                 _yearlyTrend.value = emptyList()
             }

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <item name="tag_rest_elevation" type="id" />
+    <item name="tag_hero_gradient" type="id" />
 </resources>

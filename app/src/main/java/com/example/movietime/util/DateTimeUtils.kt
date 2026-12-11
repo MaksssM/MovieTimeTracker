@@ -1,5 +1,7 @@
 package com.example.movietime.util
 
+import kotlinx.coroutines.CancellationException
+
 import android.content.Context
 import com.example.movietime.R
 import java.text.SimpleDateFormat
@@ -27,6 +29,8 @@ object DateTimeUtils {
     fun parseDateTime(dateTimeString: String): Date? {
         return try {
             getDateTimeFormat().parse(dateTimeString)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             null
         }

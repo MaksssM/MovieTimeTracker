@@ -1,5 +1,6 @@
 package com.example.movietime.ui.watching
 
+import android.content.Context
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.example.movietime.data.db.WatchedItem
 import com.example.movietime.data.repository.AppRepository
@@ -17,6 +18,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import org.mockito.kotlin.any
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
@@ -29,6 +31,7 @@ class WatchingViewModelTest {
 
     private val testDispatcher = StandardTestDispatcher()
     private val repository: AppRepository = mock()
+    private val context: Context = mock()
 
     private lateinit var viewModel: WatchingViewModel
 
@@ -46,7 +49,8 @@ class WatchingViewModelTest {
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        viewModel = WatchingViewModel(repository)
+        whenever(context.getString(any<Int>(), any<String>())).thenAnswer { it.arguments[1].toString() }
+        viewModel = WatchingViewModel(repository, context)
     }
 
     @After
@@ -118,7 +122,7 @@ class WatchingViewModelTest {
         testDispatcher.scheduler.advanceUntilIdle()
 
         verify(repository).removeFromWatching(30, "tv")
-        verify(repository).addWatchedItem(item)
+        verify(repository).addWatchedItem(item, activityType = "WATCHED")
     }
 
     @Test

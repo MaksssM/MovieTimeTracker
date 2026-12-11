@@ -19,8 +19,7 @@
             android:layout_height="match_parent"
             app:layout_scrollFlags="scroll|exitUntilCollapsed"
             app:contentScrim="?attr/colorSurface"
-            app:titleEnabled="true"
-            app:title="MCU">
+            app:titleEnabled="false">
 
             <!-- Header background / gradient -->
             <FrameLayout

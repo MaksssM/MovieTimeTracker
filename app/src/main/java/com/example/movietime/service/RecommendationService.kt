@@ -1,5 +1,7 @@
 package com.example.movietime.service
 
+import kotlinx.coroutines.CancellationException
+
 import com.example.movietime.data.model.MovieResult
 import com.example.movietime.data.model.TvShowResult
 import com.example.movietime.data.repository.AppRepository
@@ -110,6 +112,8 @@ class RecommendationService @Inject constructor(
                             repository.getTvShowRecommendations(item.id)
                                 .also { recs -> synchronized(recommendedTvShows) { recommendedTvShows.addAll(recs) } }
                         }
+                    } catch (ce: CancellationException) {
+                        throw ce
                     } catch (_: Exception) { /* ігноруємо окремі помилки */ }
                 }
             }.forEach { it.await() }
@@ -156,6 +160,8 @@ class RecommendationService @Inject constructor(
                                     minRating = MIN_VOTE_AVERAGE.toFloat(),
                                     sortBy = "vote_average.desc"
                                 )
+                            } catch (ce: CancellationException) {
+                                throw ce
                             } catch (_: Exception) { emptyList<com.example.movietime.data.model.MovieResult>() }
                         }
                     } else null
@@ -169,6 +175,8 @@ class RecommendationService @Inject constructor(
                                     minRating = MIN_VOTE_AVERAGE.toFloat(),
                                     sortBy = "vote_average.desc"
                                 )
+                            } catch (ce: CancellationException) {
+                                throw ce
                             } catch (_: Exception) { emptyList<com.example.movietime.data.model.TvShowResult>() }
                         }
                     } else null
@@ -227,6 +235,8 @@ class RecommendationService @Inject constructor(
                 .sortedByDescending { it.popularity }
                 .take(MAX_RESULTS_PER_TYPE)
             PersonalizedRecommendations(movies, tv)
+        } catch (ce: CancellationException) {
+            throw ce
         } catch (_: Exception) {
             PersonalizedRecommendations(emptyList(), emptyList())
         }

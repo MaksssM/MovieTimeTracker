@@ -46,7 +46,7 @@ class CollectionsAdapter(
                 tvCollectionDescription.text = item.collection.description
                 tvCollectionDescription.isVisible = !item.collection.description.isNullOrEmpty()
                 
-                tvItemCount.text = itemView.context.getString(R.string.items_count, item.itemCount)
+                tvItemCount.text = itemView.context.resources.getQuantityString(R.plurals.items_count, item.itemCount, item.itemCount)
                 
                 // Emoji / Icon
                 tvEmoji.text = item.collection.emoji ?: "📂"

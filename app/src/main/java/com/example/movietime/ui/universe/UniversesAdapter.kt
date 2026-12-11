@@ -1,5 +1,7 @@
 package com.example.movietime.ui.universe
 
+import kotlinx.coroutines.CancellationException
+
 import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -44,6 +46,8 @@ class UniversesAdapter(
                     val color = Color.parseColor(accentHex)
                     b.headerStrip.setBackgroundColor(color)
                     b.progressUniverse.setIndicatorColor(color)
+                } catch (ce: CancellationException) {
+                    throw ce
                 } catch (_: Exception) { /* ignore invalid color */ }
             }
         }

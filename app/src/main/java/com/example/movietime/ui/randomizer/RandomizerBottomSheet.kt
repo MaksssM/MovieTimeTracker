@@ -23,6 +23,11 @@ import com.example.movietime.ui.details.TvDetailsActivity
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
@@ -53,12 +58,27 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
     private var currentCandidates: List<RandomMovieCandidate> = emptyList()
     private var selectedCandidate: RandomMovieCandidate? = null
     private var candidateLoadVersion = 0
+    private var candidateLoadJob: Job? = null
     private var isSpinning = false
 
     private enum class CandidateSource {
         PLANNED,
         RECOMMENDATIONS,
         TOP_RATED
+    }
+
+    private data class GenreSelection(
+        val movieIds: List<Int>,
+        val tvIds: List<Int>
+    ) {
+        fun idsFor(mediaType: String): List<Int> = when (mediaType) {
+            "movie" -> movieIds
+            "tv" -> tvIds
+            else -> emptyList()
+        }
+
+        fun matches(candidate: RandomMovieCandidate): Boolean =
+            candidate.genreIds.any { it in idsFor(candidate.mediaType) }
     }
 
     override fun onCreateView(
@@ -137,19 +157,19 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
         }
     }
 
-    private fun getSelectedGenreIds(): List<Int>? {
+    private fun getSelectedGenreSelection(): GenreSelection? {
         val safeBinding = _binding ?: return null
         return when {
-            safeBinding.chipGenreAction.isChecked -> listOf(28, 12, 10759)
-            safeBinding.chipGenreComedy.isChecked -> listOf(35)
-            safeBinding.chipGenreDrama.isChecked -> listOf(18)
-            safeBinding.chipGenreScifi.isChecked -> listOf(878, 14, 10765)
-            safeBinding.chipGenreHorror.isChecked -> listOf(27)
-            safeBinding.chipGenreThriller.isChecked -> listOf(53, 9648)
-            safeBinding.chipGenreAnimation.isChecked -> listOf(16)
-            safeBinding.chipGenreRomance.isChecked -> listOf(10749, 10766)
-            safeBinding.chipGenreCrime.isChecked -> listOf(80)
-            safeBinding.chipGenreFamily.isChecked -> listOf(10751)
+            safeBinding.chipGenreAction.isChecked -> GenreSelection(movieIds = listOf(28, 12), tvIds = listOf(10759))
+            safeBinding.chipGenreComedy.isChecked -> GenreSelection(movieIds = listOf(35), tvIds = listOf(35))
+            safeBinding.chipGenreDrama.isChecked -> GenreSelection(movieIds = listOf(18), tvIds = listOf(18))
+            safeBinding.chipGenreScifi.isChecked -> GenreSelection(movieIds = listOf(878, 14), tvIds = listOf(10765))
+            safeBinding.chipGenreHorror.isChecked -> GenreSelection(movieIds = listOf(27), tvIds = emptyList())
+            safeBinding.chipGenreThriller.isChecked -> GenreSelection(movieIds = listOf(53, 9648), tvIds = listOf(9648))
+            safeBinding.chipGenreAnimation.isChecked -> GenreSelection(movieIds = listOf(16), tvIds = listOf(16))
+            safeBinding.chipGenreRomance.isChecked -> GenreSelection(movieIds = listOf(10749), tvIds = emptyList())
+            safeBinding.chipGenreCrime.isChecked -> GenreSelection(movieIds = listOf(80), tvIds = listOf(80))
+            safeBinding.chipGenreFamily.isChecked -> GenreSelection(movieIds = listOf(10751), tvIds = listOf(10751))
             else -> null // All
         }
     }
@@ -165,13 +185,14 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
 
     private fun loadCandidatesForCurrentFilters() {
         val safeBinding = _binding ?: return
+        candidateLoadJob?.cancel()
         val source = when {
             safeBinding.chipRecommendations.isChecked -> CandidateSource.RECOMMENDATIONS
             safeBinding.chipTopRated.isChecked -> CandidateSource.TOP_RATED
             else -> CandidateSource.PLANNED
         }
         val mediaType = getSelectedMediaType()
-        val genreIds = getSelectedGenreIds()
+        val genreSelection = getSelectedGenreSelection()
         val loadVersion = ++candidateLoadVersion
 
         selectedCandidate = null
@@ -182,18 +203,36 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
         safeBinding.btnSpin.isEnabled = false
         safeBinding.btnSpin.text = getString(R.string.loading)
 
-        viewLifecycleOwner.lifecycleScope.launch {
-            val candidates = withContext(Dispatchers.IO) {
-                loadCandidates(source, mediaType, genreIds)
-            }
-            val currentBinding = _binding ?: return@launch
-            if (loadVersion != candidateLoadVersion) return@launch
+        candidateLoadJob = viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val candidates = withContext(Dispatchers.IO) {
+                    loadCandidates(source, mediaType, genreSelection)
+                }
+                val currentBinding = _binding ?: return@launch
+                if (loadVersion != candidateLoadVersion) return@launch
 
-            currentCandidates = candidates
-            currentBinding.btnSpin.isEnabled = true
-            currentBinding.btnSpin.text = getString(R.string.spin_wheel)
+                currentCandidates = avoidRecentlyPicked(candidates)
+                currentBinding.btnSpin.isEnabled = true
+                currentBinding.btnSpin.text = getString(R.string.spin_wheel)
 
-            if (candidates.isEmpty()) {
+                if (currentCandidates.isEmpty()) {
+                    val message = if (
+                        mediaType == "tv" && genreSelection != null && genreSelection.idsFor("tv").isEmpty()
+                    ) {
+                        R.string.genre_not_available_for_tv
+                    } else {
+                        R.string.no_random_items
+                    }
+                    Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                val currentBinding = _binding ?: return@launch
+                if (loadVersion != candidateLoadVersion) return@launch
+                currentCandidates = emptyList()
+                currentBinding.btnSpin.isEnabled = true
+                currentBinding.btnSpin.text = getString(R.string.spin_wheel)
                 Toast.makeText(requireContext(), R.string.no_random_items, Toast.LENGTH_SHORT).show()
             }
         }
@@ -202,13 +241,13 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
     private suspend fun loadCandidates(
         source: CandidateSource,
         targetMediaType: String,
-        genreIds: List<Int>?
+        genreSelection: GenreSelection?
     ): List<RandomMovieCandidate> = try {
         val rawCandidates: List<RandomMovieCandidate> = when (source) {
             CandidateSource.PLANNED -> {
                 val planned = repository.getPlannedItemsSync().map { it.toRandomCandidate() }
                 if (planned.isEmpty()) {
-                    loadFromDiscover(targetMediaType, genreIds)
+                    loadFromDiscover(targetMediaType, genreSelection)
                 } else {
                     planned
                 }
@@ -218,11 +257,13 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
                 val recommendations = recommendationService.getPersonalizedRecommendations()
                 val list = (recommendations.movies.map { it.toRandomCandidate() } +
                         recommendations.tvShows.map { it.toRandomCandidate() }).shuffled()
-                list.ifEmpty { loadFromDiscover(targetMediaType, genreIds) }
+                list.ifEmpty { loadFromDiscover(targetMediaType, genreSelection) }
             }
 
-            CandidateSource.TOP_RATED -> {
+            CandidateSource.TOP_RATED -> if (genreSelection == null) {
                 loadTopRatedCandidates(targetMediaType)
+            } else {
+                loadFromDiscover(targetMediaType, genreSelection, sortBy = "vote_average.desc")
             }
         }
 
@@ -234,10 +275,8 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
         }
 
         // 2. Фільтрація за жанром, якщо вибрано
-        if (!genreIds.isNullOrEmpty()) {
-            val genreFiltered = filtered.filter { candidate ->
-                candidate.genreIds.any { it in genreIds }
-            }
+        if (genreSelection != null) {
+            val genreFiltered = filtered.filter(genreSelection::matches)
 
             if (genreFiltered.isNotEmpty()) {
                 filtered = genreFiltered
@@ -245,17 +284,16 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
                 filtered = emptyList()
             } else {
                 // Якщо в локальних списках немає цього жанру, підвантажуємо з онлайн discover
-                val discoverMatches = loadFromDiscover(targetMediaType, genreIds)
-                if (discoverMatches.isNotEmpty()) {
-                    filtered = discoverMatches
-                }
+                filtered = loadFromDiscover(targetMediaType, genreSelection)
             }
         }
 
         filtered.shuffled()
+    } catch (cancelled: CancellationException) {
+        throw cancelled
     } catch (_: Exception) {
         if (source == CandidateSource.TOP_RATED) emptyList()
-        else loadFromDiscover(targetMediaType, genreIds)
+        else loadFromDiscover(targetMediaType, genreSelection)
     }
 
     private suspend fun loadTopRatedCandidates(targetMediaType: String): List<RandomMovieCandidate> {
@@ -283,14 +321,42 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
 
     private suspend fun loadFromDiscover(
         targetMediaType: String,
-        genreIds: List<Int>?
+        genreSelection: GenreSelection?,
+        sortBy: String = "popularity.desc"
     ): List<RandomMovieCandidate> {
         return try {
-            val results = repository.discoverByFilters(
-                mediaType = targetMediaType,
-                genreIds = genreIds,
-                sortBy = "popularity.desc"
-            )
+            val results = if (genreSelection == null) {
+                repository.discoverByFilters(
+                    mediaType = targetMediaType,
+                    sortBy = sortBy
+                )
+            } else {
+                val genreQueries = when (targetMediaType) {
+                    "movie" -> genreSelection.idsFor("movie").map { "movie" to it }
+                    "tv" -> genreSelection.idsFor("tv").map { "tv" to it }
+                    else -> genreSelection.idsFor("movie").map { "movie" to it } +
+                            genreSelection.idsFor("tv").map { "tv" to it }
+                }
+                if (genreQueries.isEmpty()) return emptyList()
+
+                coroutineScope {
+                    genreQueries.map { (mediaType, genreId) ->
+                        async {
+                            try {
+                                repository.discoverByFilters(
+                                    mediaType = mediaType,
+                                    genreIds = listOf(genreId),
+                                    sortBy = sortBy
+                                )
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (_: Exception) {
+                                emptyList()
+                            }
+                        }
+                    }.awaitAll().flatten()
+                }
+            }
             val seenIds = repository.getAllSeenItemIds()
                 .map { "${it.id}_${it.mediaType}" }
                 .toSet()
@@ -303,17 +369,9 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
                 }
             }
 
-            if (candidates.isEmpty()) {
-                results.mapNotNull { item ->
-                    when (item) {
-                        is MovieResult -> item.toRandomCandidate()
-                        is TvShowResult -> item.toRandomCandidate()
-                        else -> null
-                    }
-                }
-            } else {
-                candidates
-            }.take(50).shuffled()
+            candidates.distinctBy(::candidateKey).take(50).shuffled()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (_: Exception) {
             emptyList()
         }
@@ -377,28 +435,33 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
         if (isSpinning) return
 
         if (currentCandidates.isEmpty()) {
-            Toast.makeText(requireContext(), R.string.no_random_items, Toast.LENGTH_SHORT).show()
             loadCandidatesForCurrentFilters()
             return
         }
 
         isSpinning = true
         safeBinding.btnSpin.isEnabled = false
+        setFilterGroupsEnabled(false)
+        val spinCandidates = currentCandidates.toList()
 
         // Slot-machine roulette effect
         viewLifecycleOwner.lifecycleScope.launch {
             try {
-                val shuffleCount = if (currentCandidates.size > 3) 5 else 2
+                val shuffleCount = if (spinCandidates.size > 3) 5 else 2
                 for (i in 0 until shuffleCount) {
-                    val temp = currentCandidates.random()
+                    val temp = spinCandidates.random()
                     _binding?.let { b ->
                         displayCandidate(temp, isFinal = false)
                     }
                     kotlinx.coroutines.delay(80L + (i * 30L))
                 }
 
-                val finalChoice = currentCandidates.random()
+                val finalChoice = spinCandidates.random()
                 selectedCandidate = finalChoice
+                currentCandidates = currentCandidates.filterNot {
+                    candidateKey(it) == candidateKey(finalChoice)
+                }
+                rememberPicked(finalChoice)
 
                 _binding?.let { b ->
                     b.cardResult.animate()
@@ -421,9 +484,60 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
                 }
             } finally {
                 isSpinning = false
-                _binding?.btnSpin?.isEnabled = true
+                _binding?.let { currentBinding ->
+                    currentBinding.btnSpin.isEnabled = true
+                    setFilterGroupsEnabled(true)
+                }
             }
         }
+    }
+
+    private fun setFilterGroupsEnabled(enabled: Boolean) {
+        val currentBinding = _binding ?: return
+        listOf(
+            currentBinding.chipGroupSource,
+            currentBinding.chipGroupType,
+            currentBinding.chipGroupGenre
+        ).forEach { group ->
+            for (index in 0 until group.childCount) {
+                group.getChildAt(index).isEnabled = enabled
+            }
+        }
+    }
+
+    private fun candidateKey(candidate: RandomMovieCandidate): String =
+        "${candidate.mediaType}:${candidate.id}"
+
+    private fun avoidRecentlyPicked(candidates: List<RandomMovieCandidate>): List<RandomMovieCandidate> {
+        val uniqueCandidates = candidates.distinctBy(::candidateKey)
+        if (uniqueCandidates.isEmpty()) return emptyList()
+
+        val recentKeys = getRecentPickKeys()
+        val unseen = uniqueCandidates.filterNot { candidateKey(it) in recentKeys }
+        if (unseen.isNotEmpty()) return unseen
+
+        // If the pool is exhausted, allow older picks again while avoiding an immediate repeat.
+        val mostRecentKey = recentKeys.firstOrNull() ?: return uniqueCandidates
+        return uniqueCandidates.filterNot { candidateKey(it) == mostRecentKey }
+            .ifEmpty { uniqueCandidates }
+    }
+
+    private fun getRecentPickKeys(): List<String> = requireContext()
+        .getSharedPreferences(PREFS_RANDOMIZER, android.content.Context.MODE_PRIVATE)
+        .getString(KEY_RECENT_PICKS, null)
+        ?.split(',')
+        ?.filter { it.isNotBlank() }
+        .orEmpty()
+
+    private fun rememberPicked(candidate: RandomMovieCandidate) {
+        val recentKeys = (listOf(candidateKey(candidate)) + getRecentPickKeys())
+            .distinct()
+            .take(MAX_RECENT_PICKS)
+        requireContext()
+            .getSharedPreferences(PREFS_RANDOMIZER, android.content.Context.MODE_PRIVATE)
+            .edit()
+            .putString(KEY_RECENT_PICKS, recentKeys.joinToString(","))
+            .apply()
     }
 
     private fun displayCandidate(candidate: RandomMovieCandidate, isFinal: Boolean = true) {
@@ -468,12 +582,18 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
     }
 
     override fun onDestroyView() {
+        candidateLoadJob?.cancel()
+        candidateLoadJob = null
         super.onDestroyView()
         _binding = null
     }
 
     companion object {
         const val TAG = "RandomizerBottomSheet"
+        private const val PREFS_RANDOMIZER = "randomizer_preferences"
+        private const val KEY_RECENT_PICKS = "recent_picked_candidates"
+        private const val MAX_RECENT_PICKS = 25
+
         fun newInstance() = RandomizerBottomSheet()
     }
 }

@@ -1,5 +1,7 @@
 package com.example.movietime.ui.friends
 
+import kotlinx.coroutines.CancellationException
+
 import android.content.Context
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -123,6 +125,8 @@ class FriendsViewModel @Inject constructor(
                 // Get unread count
                 _unreadNotificationsCount.value = firebaseRepository.getUnreadNotificationsCount()
                 
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _error.postValue(e.message)
             } finally {
@@ -147,6 +151,8 @@ class FriendsViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 _friends.value = firebaseRepository.getFriends()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _error.postValue(appContext.getString(R.string.friends_load_error_format, e.message))
             }
@@ -224,6 +230,8 @@ class FriendsViewModel @Inject constructor(
             try {
                 val results = firebaseRepository.searchUsers(query)
                 _searchResults.value = results
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _error.postValue(appContext.getString(R.string.friends_search_error_format, e.message))
             } finally {

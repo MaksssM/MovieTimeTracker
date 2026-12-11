@@ -1,5 +1,7 @@
 package com.example.movietime.ui.universe
 
+import kotlinx.coroutines.CancellationException
+
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -31,6 +33,8 @@ class UniversesViewModel @Inject constructor(
             try {
                 repository.ensureSeedData()
                 _universes.value = repository.getUniversesWithProgress()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _universes.value = emptyList()
             } finally {

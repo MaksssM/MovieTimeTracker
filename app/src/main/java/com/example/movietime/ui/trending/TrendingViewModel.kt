@@ -1,5 +1,7 @@
 package com.example.movietime.ui.trending
 
+import kotlinx.coroutines.CancellationException
+
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -37,6 +39,8 @@ class TrendingViewModel @Inject constructor(
                     repository.getAllSeenItemIds()
                 }
                 seenItemIds = ids.map { "${it.mediaType}:${it.id}" }.toSet()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("TrendingViewModel", "Error refreshing seen items", e)
             }
@@ -78,6 +82,8 @@ class TrendingViewModel @Inject constructor(
                 }
                 
                 _trendingMovies.value = sortedContent
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("TrendingViewModel", "Error loading trending content", e)
                 _trendingMovies.value = emptyList()

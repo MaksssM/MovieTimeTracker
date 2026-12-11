@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tracker badge: translucent accent pill with accent border -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#267C5CE7" />
+    <stroke
+        android:width="1dp"
+        android:color="#4D7C5CE7" />
+    <corners android:radius="12dp" />
+</shape>

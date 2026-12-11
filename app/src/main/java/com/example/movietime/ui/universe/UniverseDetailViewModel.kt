@@ -1,5 +1,7 @@
 package com.example.movietime.ui.universe
 
+import kotlinx.coroutines.CancellationException
+
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.SavedStateHandle
@@ -45,6 +47,8 @@ class UniverseDetailViewModel @Inject constructor(
                 _universe.value = universes.firstOrNull { it.universe.id == universeId }
                 _sagas.value = repository.getSagasWithEntries(universeId)
                 _uncategorized.value = repository.getUncategorizedEntries(universeId)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _sagas.value = emptyList()
                 _uncategorized.value = emptyList()

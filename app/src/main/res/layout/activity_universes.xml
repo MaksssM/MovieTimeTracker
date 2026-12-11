@@ -16,7 +16,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            app:title="Кіновсесвіти"
+            app:title="@string/universes_title"
             app:titleCentered="true"
             app:titleTextAppearance="@style/TextAppearance.App.Headline2"
             app:navigationIcon="@drawable/ic_arrow_back_24" />

@@ -2,6 +2,7 @@ package com.example.movietime.ui.main
 
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
+import android.animation.ValueAnimator
 import android.content.Intent
 import android.os.Bundle
 import android.view.*
@@ -334,21 +335,12 @@ class EnhancedMainFragment : Fragment() {
             // Update header stats
             val formattedTime = formatTotalTime(stats.totalWatchTimeMinutes)
             android.util.Log.d("EnhancedMainFragment", "Formatted time: $formattedTime for ${stats.totalWatchTimeMinutes} minutes")
-            tvTotalTime.text = formattedTime
-            tvThisMonthCount.text = stats.thisMonthWatched.toString()
+            tvTotalTime.text = buildHeroTimeSpannable(formattedTime)
+            applyHeroTextGradient(tvTotalTime)
             
-            // Update widget stats
-            tvMoviesCountWidget.text = stats.totalWatchedMovies.toString()
-            tvTvShowsCountWidget.text = stats.totalWatchedTvShows.toString()
-
             // Update quick stats
             tvWatchedMoviesCount.text = stats.totalWatchedMovies.toString()
             tvWatchedTvShowsCount.text = stats.totalWatchedTvShows.toString()
-            tvAverageRating.text = if (stats.averageUserRating > 0) {
-                String.format("%.1f", stats.averageUserRating)
-            } else {
-                "—"
-            }
 
             // Update unified category cards
             val totalWatched = stats.totalWatchedMovies + stats.totalWatchedTvShows
@@ -358,6 +350,22 @@ class EnhancedMainFragment : Fragment() {
             tvWatchedCount.text = totalWatched.toString()
             tvPlannedCount.text = totalPlanned.toString()
             tvWatchingCount.text = totalWatching.toString()
+
+            tvWatchedSubtext.text = getString(
+                R.string.category_breakdown_format,
+                stats.totalWatchedMovies,
+                stats.totalWatchedTvShows
+            )
+            tvPlannedSubtext.text = getString(
+                R.string.category_breakdown_format,
+                stats.totalPlannedMovies,
+                stats.totalPlannedTvShows
+            )
+            tvWatchingSubtext.text = getString(
+                R.string.category_breakdown_format,
+                stats.totalWatchingMovies,
+                stats.totalWatchingTvShows
+            )
 
             // Animate counters only when the value actually changed —
             // otherwise every stats emission makes them bounce/flash
@@ -559,10 +567,15 @@ class EnhancedMainFragment : Fragment() {
             .setInterpolator(AccelerateDecelerateInterpolator())
             .start()
             
-        // For MaterialCardViews, also animate elevation
+        // For MaterialCardViews, also animate elevation (via ValueAnimator
+        // instead of property-name reflection on "cardElevation")
         if (view is com.google.android.material.card.MaterialCardView) {
-            ObjectAnimator.ofFloat(view, "cardElevation", view.cardElevation, elevation).apply {
+            val cardView: com.google.android.material.card.MaterialCardView = view
+            ValueAnimator.ofFloat(cardView.cardElevation, elevation).apply {
                 duration = 100
+                addUpdateListener { animator ->
+                    cardView.cardElevation = animator.animatedValue as Float
+                }
                 start()
             }
         }
@@ -575,6 +588,62 @@ class EnhancedMainFragment : Fragment() {
             hours == 0 -> getString(R.string.time_format_minutes, minutes)
             minutes == 0 -> getString(R.string.time_format_hours, hours)
             else -> getString(R.string.time_format_hours_minutes, hours, minutes)
+        }
+    }
+
+    /**
+     * Hero number styling: the leading amount ("2402") stays very large and
+     * bold, the units ("ч 1 мин") shrink to ~55% in a muted tone.
+     * Locale-independent: splits off the first number token.
+     */
+    private fun buildHeroTimeSpannable(formatted: String): android.text.SpannableString {
+        val spannable = android.text.SpannableString(formatted)
+        val matcher = Regex("^(\\d[\\d\\s]*)(.*)$").find(formatted)
+        if (matcher != null) {
+            val numberEnd = matcher.groups[1]?.range?.last?.plus(1) ?: formatted.length
+            spannable.setSpan(
+                android.text.style.StyleSpan(android.graphics.Typeface.BOLD),
+                0, numberEnd,
+                android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            )
+            if (numberEnd < formatted.length) {
+                spannable.setSpan(
+                    android.text.style.RelativeSizeSpan(0.55f),
+                    numberEnd, formatted.length,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+                spannable.setSpan(
+                    android.text.style.ForegroundColorSpan(
+                        androidx.core.content.ContextCompat.getColor(requireContext(), R.color.hero_value_suffix)
+                    ),
+                    numberEnd, formatted.length,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+            }
+        }
+        return spannable
+    }
+
+    /**
+     * Light vertical gradient (white → soft lavender) over the hero number.
+     * Recomputed on every layout pass so auto-size changes stay correct.
+     * Cheap: one LinearGradient object per pass, no blur/shadows.
+     * Listener is attached once (tagged on the view).
+     */
+    private fun applyHeroTextGradient(textView: android.widget.TextView) {
+        if (textView.getTag(R.id.tag_hero_gradient) == true) return
+        textView.setTag(R.id.tag_hero_gradient, true)
+        textView.addOnLayoutChangeListener { view, _, top, _, bottom, _, _, _, _ ->
+            val height = bottom - top
+            if (height > 0) {
+                val paint = (view as android.widget.TextView).paint
+                paint.shader = android.graphics.LinearGradient(
+                    0f, 0f, 0f, height.toFloat(),
+                    androidx.core.content.ContextCompat.getColor(view.context, R.color.white),
+                    androidx.core.content.ContextCompat.getColor(view.context, R.color.hero_value_suffix),
+                    android.graphics.Shader.TileMode.CLAMP
+                )
+            }
         }
     }
 
@@ -772,7 +841,12 @@ class EnhancedMainFragment : Fragment() {
             totalEpisodes = episodes.size,
             lastUpdated = now
         )
-        appRepository.addWatchedItem(updatedItem)
+        appRepository.addWatchedItem(updatedItem, recordActivity = false)
+        appRepository.recordTvProgressActivity(
+            id = updatedItem.id,
+            title = updatedItem.title,
+            posterPath = updatedItem.posterPath
+        )
     }
 
     private suspend fun seedEpisodeProgress(

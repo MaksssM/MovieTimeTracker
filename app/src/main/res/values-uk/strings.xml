@@ -96,12 +96,12 @@
     <string name="avg_rating">Середній рейтинг</string>
     <string name="rating_short">Рейтинг</string>
     <string name="categories">Категорії</string>
-    <string name="categories_subtitle">Ваші персональні списки та медіатека</string>
+    <string name="categories_subtitle">Лічильники розділені за типами; списки можуть перетинатися</string>
     <string name="recommendations_subtitle">Підібрано на основі ваших вподобань</string>
     <string name="recent_activity_subtitle">Останні переглянуті та додані фільми</string>
     <string name="watched_content_desc">Переглянутий контент</string>
     <string name="planned_content_desc">У списку очікування</string>
-    <string name="category_breakdown_format">%1$d фільм. • %2$d сер.</string>
+    <string name="category_breakdown_format">Фільми: %1$d · серіали: %2$d</string>
     <string name="this_year_streak_format">✨ %d цього року</string>
     <string name="streak_days_format">🔥 %d дн. поспіль</string>
     <string name="tracker_badge">🎬 ТРЕКЕР</string>
@@ -345,11 +345,11 @@
     <string name="add_movie">Додати фільм</string>
     <string name="activity_added_planned">Додано до запланованих</string>
     <string name="activity_started_series">Почали дивитись серіал</string>
+    <string name="activity_started_movie">Почали дивитися фільм</string>
+    <string name="activity_progress_updated">Оновлено прогрес перегляду</string>
     <string name="two_hours_ago">2 години тому</string>
     <string name="yesterday">Вчора</string>
     <string name="three_days_ago">3 дні тому</string>
-    <string name="text_on_dark">@android:color/white</string>
-
     <!-- TV Show Status -->
     <string name="status_ongoing"> • Серіал виходить</string>
     <string name="status_ended">Завершено</string>
@@ -438,6 +438,7 @@
     <string name="find_friends_hint">Знайдіть друзів за їхнім ім\'ям користувача</string>
     <string name="no_activity">Немає активності</string>
     <string name="activity_hint">Ваші друзі поки що не ділилися активністю</string>
+    <string name="activity_progress">Оновлення прогресу</string>
     <string name="no_requests">Немає запитів</string>
     <string name="incoming_requests">Вхідні запити</string>
     <string name="recommendations">Рекомендації від друзів</string>
@@ -725,7 +726,12 @@
     <string name="delete_collection">Видалити колекцію</string>
     <string name="no_collections">У вас ще немає колекцій.\nСтворіть першу!</string>
     <string name="collection_tab_empty">Ця колекція порожня.\nДодайте сюди фільми або серіали!</string>
-    <string name="items_count">%d елементів</string>
+    <plurals name="items_count">
+        <item quantity="one">%d елемент</item>
+        <item quantity="few">%d елементи</item>
+        <item quantity="many">%d елементів</item>
+        <item quantity="other">%d елемента</item>
+    </plurals>
     <string name="your_progress">Ваш прогрес</string>
     <string name="create_new_collection">Створити нову колекцію</string>
     <string name="delete_collection_title">Видалити колекцію?</string>
@@ -748,6 +754,23 @@
     <string name="wrapped_share_results">📤 Поділитися результатами</string>
     <string name="your_rating_label">Ваша оцінка:</string>
     <string name="wrapped_year_title">%d Підсумки</string>
+    <string name="wrapped_title">Підсумки року</string>
+    <string name="error_loading_format">Помилка при завантаженні: %1$s</string>
+    <string name="error_adding_format">Помилка при додаванні: %1$s</string>
+    <string name="error_removing_format">Помилка при видаленні: %1$s</string>
+    <string name="error_moving_format">Помилка при переміщенні: %1$s</string>
+    <string name="error_search_format">Помилка при пошуку: %1$s</string>
+    <string name="error_backup_loading_format">Помилка при завантаженні резервних копій: %1$s</string>
+    <string name="error_generic_format">Помилка: %1$s</string>
+    <string name="collection_name_hint">Назва колекції</string>
+    <string name="collection_description_hint">Опис (необов\'язково)</string>
+    <string name="badge_new">НОВЕ</string>
+    <string name="wrapped_card_title">Підсумки MovieTime</string>
+    <string name="collections_discover_title">Популярне у фантастиці</string>
+    <string name="collections_chip_action">Бойовик</string>
+    <string name="collections_chip_universes">🌌 Кіновсесвіти</string>
+    <string name="collections_chip_neo_noir">Нео-нуар</string>
+    <string name="notifications_permission_denied">Дозвіл на сповіщення не видано. Увімкніть його в налаштуваннях системи, щоб отримувати сповіщення про нові серії.</string>
     <string name="wrapped_rewatch_count_format">%d разів</string>
     <string name="wrapped_days_equivalent">Це %.1f днів без зупинки!</string>
     <string name="wrapped_hours_equivalent">Це %.1f годин без зупинки!</string>
@@ -796,6 +819,7 @@
     <string name="source_recommendations">Розумні AI-підбірки</string>
     <string name="source_top_rated">Топ рейтинг</string>
     <string name="no_random_items">Не знайдено контенту за обраними фільтрами</string>
+    <string name="genre_not_available_for_tv">Для серіалів немає відповідника цьому жанру</string>
     <string name="type_all">Всі</string>
     <string name="type_movies">Фільми</string>
     <string name="type_tv">Серіали</string>
@@ -827,4 +851,153 @@
     <string name="person_talk_shows">Ток-шоу та реаліті</string>
     <string name="total_rewatches">Повторні перегляди</string>
     <string name="watch_time_breakdown">Розбивка часу перегляду</string>
+
+    <plurals name="episodes_count">
+        <item quantity="one">%d епізод</item>
+        <item quantity="few">%d епізоди</item>
+        <item quantity="many">%d епізодів</item>
+        <item quantity="other">%d епізода</item>
+    </plurals>
+
+    <string name="universes_title">Кіновсесвіти</string>
+    <string-array name="seed_universe_names">
+        <item>Marvel Cinematic Universe</item>
+        <item>DC Extended Universe</item>
+        <item>Star Wars</item>
+        <item>Wizarding World</item>
+        <item>Середзем\'я</item>
+    </string-array>
+    <string-array name="seed_universe_descriptions">
+        <item>Взаємопов\'язаний кіновсесвіт Marvel Studios, що охоплює понад 30 фільмів та серіалів.</item>
+        <item>Кіновсесвіт DC Films, заснований Зеком Снайдером у 2013 році.</item>
+        <item>Всесвіт далеко-далекої галактики від Lucasfilm та Disney.</item>
+        <item>Чарівний світ Гаррі Поттера та Фантастичних звірів.</item>
+        <item>Кіноадаптації Толкіна від Peter Jackson — Володар Кілець та Гобіт.</item>
+    </string-array>
+    <string-array name="seed_saga_names">
+        <item>Сага Нескінченності</item>
+        <item>Сага Мультивсесвіту</item>
+        <item>Основний всесвіт</item>
+        <item>Приквел-трилогія</item>
+        <item>Оригінальна трилогія</item>
+        <item>Сиквел-трилогія</item>
+        <item>Антологія</item>
+        <item>Гаррі Поттер</item>
+        <item>Фантастичні звірі</item>
+        <item>Володар Кілець</item>
+        <item>Гобіт</item>
+    </string-array>
+    <string-array name="seed_saga_descriptions">
+        <item>Фази 1–3 MCU, кульмінація — Месники: Завершення.</item>
+        <item>Фази 4–6, дослідження мультивсесвіту.</item>
+        <item>Фільми DCEU від Людини зі сталі до Аквамена.</item>
+        <item>Епізоди I–III: Піднесення та падіння Анакіна Скайвокера.</item>
+        <item>Епізоди IV–VI: Люк Скайвокер і повалення Імперії.</item>
+        <item>Епізоди VII–IX: Нове покоління.</item>
+        <item>Самостійні фільми всесвіту Star Wars.</item>
+        <item>Вісім фільмів про учня Гоґвортсу.</item>
+        <item>Пригоди Ньюта Саламандера.</item>
+        <item>Трилогія про знищення Персня Всевладдя.</item>
+        <item>Трилогія про пригоди Більбо Торбинса.</item>
+    </string-array>
+    <string-array name="seed_entry_names">
+        <item>Залізна Людина</item>
+        <item>Неймовірний Халк</item>
+        <item>Тор</item>
+        <item>Капітан Америка</item>
+        <item>Месники</item>
+        <item>Вартові Галактики</item>
+        <item>Людина-Павук (MCU)</item>
+        <item>Доктор Стренж</item>
+        <item>Чорна Пантера</item>
+        <item>Мурашник</item>
+        <item>Капітан Марвел</item>
+        <item>Вічні</item>
+        <item>Шан-Чі</item>
+        <item>Чорна Вдова</item>
+        <item>Локі</item>
+        <item>Ванда/Візіон</item>
+        <item>Сокіл і Зимовий Солдат</item>
+        <item>Людина-Павук: Немає шляху додому</item>
+        <item>Тор: Любов і Грім</item>
+        <item>Люди Ікс (Fox)</item>
+        <item>Людина-Павук (Sony)</item>
+        <item>Людина зі сталі</item>
+        <item>Бетмен проти Супермена</item>
+        <item>Загін самогубців</item>
+        <item>Диво-жінка</item>
+        <item>Ліга Справедливості</item>
+        <item>Аквамен</item>
+        <item>Шазам!</item>
+        <item>Джокер</item>
+        <item>Епізод I — Прихована загроза</item>
+        <item>Епізод II — Атака клонів</item>
+        <item>Епізод III — Помста ситхів</item>
+        <item>Епізод IV — Нова надія</item>
+        <item>Епізод V — Імперія завдає удару у відповідь</item>
+        <item>Епізод VI — Повернення Джедая</item>
+        <item>Епізод VII — Пробудження Сили</item>
+        <item>Епізод VIII — Останні Джедаї</item>
+        <item>Епізод IX — Підйом Скайвокера</item>
+        <item>Вигнанець: Зоряні Війни</item>
+        <item>Соло: Зоряні Війни</item>
+        <item>Гаррі Поттер (серія 8 фільмів)</item>
+        <item>Фантастичні звірі</item>
+        <item>Володар Кілець (трилогія)</item>
+        <item>Гобіт (трилогія)</item>
+    </string-array>
+    <string-array name="seed_entry_notes">
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item>Не входять до офіційного MCU, але є частиною спадщини Marvel</item>
+        <item>Оригінальна та Amazing Spider-Man серії Sony</item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item>Snyder Cut (2021)</item>
+        <item></item>
+        <item></item>
+        <item>Не пов\'язаний з основним DCEU</item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+    </string-array>
+    <string name="notif_digest_title">Ваш тиждень у MovieTime</string>
+    <string name="notif_digest_text">%1$s за тиждень · Зараз дивитеся: %2$d серіалів</string>
+    <plurals name="notif_digest_episodes">
+        <item quantity="one">%d серія</item>
+        <item quantity="few">%d серії</item>
+        <item quantity="many">%d серій</item>
+        <item quantity="other">%d серії</item>
+    </plurals>
 </resources>

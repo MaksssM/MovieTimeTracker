@@ -1,5 +1,7 @@
 package com.example.movietime.ui.universe
 
+import kotlinx.coroutines.CancellationException
+
 import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -62,6 +64,8 @@ class UniverseDetailAdapter(
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         val accentColor = try {
             if (!accentColorHex.isNullOrBlank()) Color.parseColor(accentColorHex) else null
+        } catch (ce: CancellationException) {
+            throw ce
         } catch (_: Exception) { null }
 
         when (val item = getItem(position)) {

@@ -78,12 +78,12 @@
     <string name="watched">Просмотрено</string>
     <string name="watching">Смотрю</string>
     <string name="categories">Категории</string>
-    <string name="categories_subtitle">Ваши личные списки и медиатека</string>
+    <string name="categories_subtitle">Счётчики разделены по типам; списки могут пересекаться</string>
     <string name="recommendations_subtitle">Подобрано на основе ваших предпочтений</string>
     <string name="recent_activity_subtitle">Недавно просмотренные и добавленные фильмы</string>
     <string name="watched_content_desc">Просмотренный контент</string>
     <string name="planned_content_desc">В списке ожидания</string>
-    <string name="category_breakdown_format">%1$d фильм. • %2$d сер.</string>
+    <string name="category_breakdown_format">Фильмы: %1$d · сериалы: %2$d</string>
     <string name="this_year_streak_format">✨ %d в этом году</string>
     <string name="streak_days_format">🔥 %d дн. подряд</string>
     <string name="tracker_badge">🎬 ТРЕКЕР</string>
@@ -284,11 +284,11 @@
     <string name="new_releases">Новинки</string>
     <string name="activity_added_planned">Добавлено в запланированные</string>
     <string name="activity_started_series">Начали смотреть сериал</string>
+    <string name="activity_started_movie">Начали смотреть фильм</string>
+    <string name="activity_progress_updated">Обновлён прогресс просмотра</string>
     <string name="two_hours_ago">2 часа назад</string>
     <string name="yesterday">Вчера</string>
     <string name="three_days_ago">3 дня назад</string>
-    <string name="text_on_dark">@android:color/white</string>
-
     <!-- Time formats -->
     <string name="time_just_now">Только что</string>
     <string name="time_min_ago">%d мин назад</string>
@@ -376,6 +376,7 @@
     <string name="find_friends_hint">Найдите друзей по имени пользователя</string>
     <string name="no_activity">Нет активности</string>
     <string name="activity_hint">Ваши друзья пока не делились активностью</string>
+    <string name="activity_progress">Обновление прогресса</string>
     <string name="no_requests">Нет запросов</string>
     <string name="incoming_requests">Входящие запросы</string>
     <string name="recommendations">Рекомендации от друзей</string>
@@ -728,7 +729,12 @@
     <string name="delete_collection">Удалить коллекцию</string>
     <string name="no_collections">У вас ещё нет коллекций.\nСоздайте первую!</string>
     <string name="collection_tab_empty">Эта коллекция пуста.\nДобавьте сюда фильмы или сериалы!</string>
-    <string name="items_count">%d элементов</string>
+    <plurals name="items_count">
+        <item quantity="one">%d элемент</item>
+        <item quantity="few">%d элемента</item>
+        <item quantity="many">%d элементов</item>
+        <item quantity="other">%d элемента</item>
+    </plurals>
     <string name="your_progress">Ваш прогресс</string>
     <string name="create_new_collection">Создать новую коллекцию</string>
     <string name="delete_collection_title">Удалить коллекцию?</string>
@@ -751,6 +757,23 @@
     <string name="wrapped_share_results">📤 Поделиться результатами</string>
     <string name="your_rating_label">Ваша оценка:</string>
     <string name="wrapped_year_title">%d Итоги</string>
+    <string name="wrapped_title">Итоги года</string>
+    <string name="error_loading_format">Ошибка при загрузке: %1$s</string>
+    <string name="error_adding_format">Ошибка при добавлении: %1$s</string>
+    <string name="error_removing_format">Ошибка при удалении: %1$s</string>
+    <string name="error_moving_format">Ошибка при перемещении: %1$s</string>
+    <string name="error_search_format">Ошибка при поиске: %1$s</string>
+    <string name="error_backup_loading_format">Ошибка при загрузке резервных копий: %1$s</string>
+    <string name="error_generic_format">Ошибка: %1$s</string>
+    <string name="collection_name_hint">Название коллекции</string>
+    <string name="collection_description_hint">Описание (необязательно)</string>
+    <string name="badge_new">НОВОЕ</string>
+    <string name="wrapped_card_title">Итоги MovieTime</string>
+    <string name="collections_discover_title">Популярно в фантастике</string>
+    <string name="collections_chip_action">Боевик</string>
+    <string name="collections_chip_universes">🌌 Киновселенные</string>
+    <string name="collections_chip_neo_noir">Нео-нуар</string>
+    <string name="notifications_permission_denied">Разрешение на уведомления не выдано. Включите его в настройках системы, чтобы получать уведомления о новых сериях.</string>
     <string name="wrapped_rewatch_count_format">%d раз</string>
     <string name="wrapped_days_equivalent">Это %.1f дней без остановки!</string>
     <string name="wrapped_hours_equivalent">Это %.1f часов без остановки!</string>
@@ -805,6 +828,7 @@
     <string name="source_recommendations">Умные AI-подборки</string>
     <string name="source_top_rated">Топ рейтинг</string>
     <string name="no_random_items">Не найдено контента по выбранным фильтрам</string>
+    <string name="genre_not_available_for_tv">У сериалов нет соответствия этому жанру</string>
     <string name="type_all">Все</string>
     <string name="type_movies">Фильмы</string>
     <string name="type_tv">Сериалы</string>
@@ -845,4 +869,146 @@
     <string name="this_month">В этом месяце</string>
     <string name="total_watch_time">Общее время просмотра</string>
     <string name="watch_time_desc">с начала отслеживания</string>
+
+    <string name="universes_title">Киновселенные</string>
+    <string-array name="seed_universe_names">
+        <item>Киновселенная Marvel</item>
+        <item>Расширенная вселенная DC</item>
+        <item>Звёздные войны</item>
+        <item>Волшебный мир</item>
+        <item>Средиземье</item>
+    </string-array>
+    <string-array name="seed_universe_descriptions">
+        <item>Взаимосвязанная кинематографическая вселенная Marvel Studios, охватывающая более 30 фильмов и сериалов.</item>
+        <item>Кинематографическая вселенная DC Films, основанная Заком Снайдером в 2013 году.</item>
+        <item>Вселенная далёкой-далёкой галактики от Lucasfilm и Disney.</item>
+        <item>Волшебный мир Гарри Поттера и Фантастических зверей.</item>
+        <item>Экранизации Толкина от Питера Джексона — Властелин колец и Хоббит.</item>
+    </string-array>
+    <string-array name="seed_saga_names">
+        <item>Сага Бесконечности</item>
+        <item>Сага Мультивселенной</item>
+        <item>Основная вселенная</item>
+        <item>Трилогия приквелов</item>
+        <item>Оригинальная трилогия</item>
+        <item>Трилогия сиквелов</item>
+        <item>Антология</item>
+        <item>Гарри Поттер</item>
+        <item>Фантастические твари</item>
+        <item>Властелин колец</item>
+        <item>Хоббит</item>
+    </string-array>
+    <string-array name="seed_saga_descriptions">
+        <item>Фазы 1–3 MCU, кульминация — Мстители: Финал.</item>
+        <item>Фазы 4–6, исследование мультивселенной.</item>
+        <item>Фильмы DCEU от Человека из стали до Аквамена.</item>
+        <item>Эпизоды I–III: взлёт и падение Энакина Скайуокера.</item>
+        <item>Эпизоды IV–VI: Люк Скайуокер и падение Империи.</item>
+        <item>Эпизоды VII–IX: новое поколение.</item>
+        <item>Отдельные фильмы вселенной «Звёздных войн».</item>
+        <item>Восемь фильмов об ученике Хогвартса.</item>
+        <item>Приключения Ньюта Саламандера.</item>
+        <item>Трилогия о уничтожении Кольца Всевластия.</item>
+        <item>Трилогия о приключениях Бильбо Бэггинса.</item>
+    </string-array>
+    <string-array name="seed_entry_names">
+        <item>Железный человек</item>
+        <item>Невероятный Халк</item>
+        <item>Тор</item>
+        <item>Капитан Америка</item>
+        <item>Мстители</item>
+        <item>Стражи Галактики</item>
+        <item>Человек-паук (MCU)</item>
+        <item>Доктор Стрэндж</item>
+        <item>Чёрная пантера</item>
+        <item>Человек-муравей</item>
+        <item>Капитан Марвел</item>
+        <item>Вечные</item>
+        <item>Шан-Чи</item>
+        <item>Чёрная вдова</item>
+        <item>Локи</item>
+        <item>Ванда/Вижн</item>
+        <item>Сокол и Зимний солдат</item>
+        <item>Человек-паук: Нет пути домой</item>
+        <item>Тор: Любовь и гром</item>
+        <item>Люди Икс (Fox)</item>
+        <item>Человек-паук (Sony)</item>
+        <item>Человек из стали</item>
+        <item>Бэтмен против Супермена</item>
+        <item>Отряд самоубийц</item>
+        <item>Чудо-женщина</item>
+        <item>Лига справедливости</item>
+        <item>Аквамен</item>
+        <item>Шазам!</item>
+        <item>Джокер</item>
+        <item>Эпизод I — Скрытая угроза</item>
+        <item>Эпизод II — Атака клонов</item>
+        <item>Эпизод III — Месть ситхов</item>
+        <item>Эпизод IV — Новая надежда</item>
+        <item>Эпизод V — Империя наносит ответный удар</item>
+        <item>Эпизод VI — Возвращение джедая</item>
+        <item>Эпизод VII — Пробуждение Силы</item>
+        <item>Эпизод VIII — Последние джедаи</item>
+        <item>Эпизод IX — Скайуокер. Восход</item>
+        <item>Изгой-один: Звёздные войны</item>
+        <item>Соло: Звёздные войны</item>
+        <item>Гарри Поттер (серия из 8 фильмов)</item>
+        <item>Фантастические твари</item>
+        <item>Властелин колец (трилогия)</item>
+        <item>Хоббит (трилогия)</item>
+    </string-array>
+    <string-array name="seed_entry_notes">
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item>Не входят в официальный MCU, но являются частью наследия Marvel</item>
+        <item>Оригинальная и Amazing Spider-Man серии Sony</item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item>Не связан с основным DCEU</item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+    </string-array>
+    <string name="notif_digest_title">Ваша неделя в MovieTime</string>
+    <string name="notif_digest_text">%1$s за неделю · Сейчас смотрите: %2$d сериалов</string>
+    <plurals name="notif_digest_episodes">
+        <item quantity="one">%d серия</item>
+        <item quantity="few">%d серии</item>
+        <item quantity="many">%d серий</item>
+        <item quantity="other">%d серии</item>
+    </plurals>
 </resources>

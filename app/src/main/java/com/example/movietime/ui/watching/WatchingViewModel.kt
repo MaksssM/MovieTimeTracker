@@ -1,5 +1,7 @@
 package com.example.movietime.ui.watching
 
+import kotlinx.coroutines.CancellationException
+
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -7,6 +9,9 @@ import androidx.lifecycle.viewModelScope
 import com.example.movietime.data.repository.AppRepository
 import com.example.movietime.data.db.WatchedItem
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
+import android.content.Context
+import com.example.movietime.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -15,7 +20,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class WatchingViewModel @Inject constructor(
-    private val repository: AppRepository
+    private val repository: AppRepository,
+    @ApplicationContext private val context: Context
 ) : ViewModel() {
 
     private val _watchingContent = MutableLiveData<List<WatchedItem>>()
@@ -35,10 +41,12 @@ class WatchingViewModel @Inject constructor(
                 _watchingContent.value = content
                 _errorMessage.value = null
                 Log.d("WatchingViewModel", "Loaded ${content.size} watching items")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("WatchingViewModel", "Error loading watching content", e)
                 _watchingContent.value = emptyList()
-                _errorMessage.value = "Помилка при завантаженні контенту: ${e.localizedMessage}"
+                _errorMessage.value = context.getString(R.string.error_loading_format, e.localizedMessage ?: "")
             } finally {
                 _isLoading.value = false
             }
@@ -51,9 +59,11 @@ class WatchingViewModel @Inject constructor(
                 repository.addToWatching(item)
                 loadWatchingContent() // Reload to update the list
                 Log.d("WatchingViewModel", "Added item to watching: ${item.title}")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("WatchingViewModel", "Error adding to watching", e)
-                _errorMessage.value = "Помилка при додаванні: ${e.localizedMessage}"
+                _errorMessage.value = context.getString(R.string.error_adding_format, e.localizedMessage ?: "")
             }
         }
     }
@@ -64,9 +74,11 @@ class WatchingViewModel @Inject constructor(
                 repository.removeFromWatching(item.id, item.mediaType)
                 loadWatchingContent() // Reload to update the list
                 Log.d("WatchingViewModel", "Removed item from watching: ${item.title}")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("WatchingViewModel", "Error removing from watching", e)
-                _errorMessage.value = "Помилка при видаленні: ${e.localizedMessage}"
+                _errorMessage.value = context.getString(R.string.error_removing_format, e.localizedMessage ?: "")
             }
         }
     }
@@ -76,12 +88,14 @@ class WatchingViewModel @Inject constructor(
             try {
                 // Remove from watching and add to watched
                 repository.removeFromWatching(item.id, item.mediaType)
-                repository.addWatchedItem(item)
+                repository.addWatchedItem(item, activityType = "WATCHED")
                 loadWatchingContent() // Reload to update the list
                 Log.d("WatchingViewModel", "Moved item to watched: ${item.title}")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("WatchingViewModel", "Error moving to watched", e)
-                _errorMessage.value = "Помилка при переміщенні: ${e.localizedMessage}"
+                _errorMessage.value = context.getString(R.string.error_moving_format, e.localizedMessage ?: "")
             }
         }
     }
@@ -93,9 +107,11 @@ class WatchingViewModel @Inject constructor(
                 repository.addToPlanned(item)
                 loadWatchingContent()
                 Log.d("WatchingViewModel", "Moved item to planned: ${item.title}")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("WatchingViewModel", "Error moving to planned", e)
-                _errorMessage.value = "Помилка при переміщенні: ${e.localizedMessage}"
+                _errorMessage.value = context.getString(R.string.error_moving_format, e.localizedMessage ?: "")
             }
         }
     }

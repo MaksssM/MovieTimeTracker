@@ -48,11 +48,13 @@ class WatchingAdapter(
     }
 
     override fun onBindViewHolder(holder: WatchingViewHolder, position: Int) {
-        holder.bind(getItem(position))
+        val adapterPosition = holder.bindingAdapterPosition
+        if (adapterPosition == RecyclerView.NO_POSITION) return
+        holder.bind(getItem(adapterPosition))
 
-        if (position > lastAnimatedPosition) {
-            animateItem(holder, position)
-            lastAnimatedPosition = position
+        if (adapterPosition > lastAnimatedPosition) {
+            animateItem(holder, adapterPosition)
+            lastAnimatedPosition = adapterPosition
         }
     }
 

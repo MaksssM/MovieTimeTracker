@@ -46,12 +46,16 @@ class ContentAdapter(
     }
 
     override fun onBindViewHolder(holder: ContentViewHolder, position: Int) {
-        holder.bind(getItem(position))
-        
+        // Do not treat the bind-time position as fixed: resolve the current
+        // adapter position at bind time instead.
+        val adapterPosition = holder.bindingAdapterPosition
+        if (adapterPosition == RecyclerView.NO_POSITION) return
+        holder.bind(getItem(adapterPosition))
+
         // Animate items only on first appearance
-        if (position > lastAnimatedPosition) {
-            animateItem(holder.itemView, position)
-            lastAnimatedPosition = position
+        if (adapterPosition > lastAnimatedPosition) {
+            animateItem(holder.itemView, adapterPosition)
+            lastAnimatedPosition = adapterPosition
         }
     }
     
