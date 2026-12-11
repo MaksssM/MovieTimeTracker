@@ -52,6 +52,14 @@ class ContinueWatchingAdapter(
             }
             binding.tvEpisode.text = episodeText
 
+            // Next episode air date (TMDB next_episode_to_air), when known.
+            if (!item.nextAirDateLabel.isNullOrBlank()) {
+                binding.tvNextAir.visibility = android.view.View.VISIBLE
+                binding.tvNextAir.text = item.nextAirDateLabel
+            } else {
+                binding.tvNextAir.visibility = android.view.View.GONE
+            }
+
             // Progress
             val progressPercent = (item.progress * 100).toInt()
             binding.progressBar.progress = progressPercent

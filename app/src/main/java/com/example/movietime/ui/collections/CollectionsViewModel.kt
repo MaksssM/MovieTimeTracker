@@ -4,6 +4,7 @@ import kotlinx.coroutines.CancellationException
 
 import androidx.lifecycle.*
 import com.example.movietime.data.db.UserCollection
+import com.example.movietime.data.repository.AppRepository
 import com.example.movietime.data.repository.CollectionWithCount
 import com.example.movietime.data.repository.CollectionsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -12,7 +13,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class CollectionsViewModel @Inject constructor(
-    private val repository: CollectionsRepository
+    private val repository: CollectionsRepository,
+    private val appRepository: AppRepository
 ) : ViewModel() {
 
     private val _collections = MutableLiveData<List<CollectionWithCount>>()
@@ -21,8 +23,28 @@ class CollectionsViewModel @Inject constructor(
     private val _isLoading = MutableLiveData<Boolean>()
     val isLoading: LiveData<Boolean> = _isLoading
 
+    private val _smart = MutableLiveData<List<SmartCollection>>()
+    val smart: LiveData<List<SmartCollection>> = _smart
+
     init {
         loadCollections()
+        loadSmartCollections()
+    }
+
+    fun loadSmartCollections() {
+        viewModelScope.launch {
+            try {
+                _smart.value = SmartCollections.build(
+                    appRepository.getPlannedItemsForBackup(),
+                    appRepository.getWatchingItemsForBackup(),
+                    appRepository.getWatchedItemsForBackup()
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _smart.value = emptyList()
+            }
+        }
     }
 
     fun loadCollections() {

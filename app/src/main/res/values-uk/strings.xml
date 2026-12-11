@@ -307,6 +307,18 @@
     <string name="settings_auto_backup_title">Автоматичні бекапи</string>
     <string name="settings_auto_backup_desc">Щотижневий бекап у Завантаження (зберігається 5 останніх)</string>
     <string name="similar_title">Схожі</string>
+    <string name="smart_section_title">Смарт-підбірки</string>
+    <string name="smart_short_title">Коротке і влучне</string>
+    <string name="smart_short_desc">Заплановані фільми до 100 хвилин</string>
+    <string name="smart_top_title">Особистий топ</string>
+    <string name="smart_top_desc">Найкраще з переглянутого — на перегляд</string>
+    <string name="smart_marathon_title">Марафон на вихідні</string>
+    <string name="smart_marathon_desc">Серіали в процесі та заплановані</string>
+    <string name="smart_empty">Тут поки порожньо</string>
+    <string name="next_episode_today">Нова серія сьогодні</string>
+    <string name="next_episode_tomorrow">Завтра нова серія</string>
+    <string name="share_stats_title">Мій кіномарафон</string>
+    <string name="share_stats_saved">Збережено в галерею</string>
     
     <string name="tmdb_content_language">Мова контенту (TMDB)</string>
     <string name="tmdb_content_language_desc">Мова опису та назв для фільмів</string>

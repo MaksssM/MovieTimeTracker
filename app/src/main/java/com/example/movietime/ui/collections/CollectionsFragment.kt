@@ -24,6 +24,7 @@ class CollectionsFragment : Fragment() {
 
     private val viewModel: CollectionsViewModel by viewModels()
     private lateinit var adapter: CollectionsAdapter
+    private lateinit var smartAdapter: SmartCollectionAdapter
     private var lastNavTime = 0L
 
     override fun onCreateView(
@@ -39,6 +40,7 @@ class CollectionsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         
         setupRecyclerView()
+        setupSmartRecyclerView()
         setupObservers()
         setupClickListeners()
     }
@@ -66,11 +68,28 @@ class CollectionsFragment : Fragment() {
         }
     }
 
+    private fun setupSmartRecyclerView() {
+        smartAdapter = SmartCollectionAdapter { collection ->
+            SmartCollectionDetailsActivity.start(requireContext(), collection.id)
+        }
+        binding.rvSmart.apply {
+            layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+            adapter = smartAdapter
+        }
+    }
+
     private fun setupObservers() {
         viewModel.collections.observe(viewLifecycleOwner) { collections ->
             adapter.submitList(collections)
             binding.tvEmptyState.isVisible = collections.isEmpty()
             binding.rvCollections.isVisible = collections.isNotEmpty()
+        }
+
+        viewModel.smart.observe(viewLifecycleOwner) { smart ->
+            binding.layoutSmart.isVisible = !smart.isNullOrEmpty()
+            if (!smart.isNullOrEmpty()) {
+                smartAdapter.submitList(smart)
+            }
         }
     }
 

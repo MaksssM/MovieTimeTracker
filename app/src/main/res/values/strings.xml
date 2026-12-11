@@ -312,6 +312,18 @@
     <string name="settings_auto_backup_title">Automatic backups</string>
     <string name="settings_auto_backup_desc">Weekly backup to Downloads (keeps the last 5)</string>
     <string name="similar_title">Similar titles</string>
+    <string name="smart_section_title">Smart collections</string>
+    <string name="smart_short_title">Short &amp; sweet</string>
+    <string name="smart_short_desc">Planned films under 100 minutes</string>
+    <string name="smart_top_title">Personal top</string>
+    <string name="smart_top_desc">Highest rated — for a rewatch</string>
+    <string name="smart_marathon_title">Weekend marathon</string>
+    <string name="smart_marathon_desc">In-progress series and planned TV</string>
+    <string name="smart_empty">Nothing here yet</string>
+    <string name="next_episode_today">New episode today</string>
+    <string name="next_episode_tomorrow">New episode tomorrow</string>
+    <string name="share_stats_title">My movie marathon</string>
+    <string name="share_stats_saved">Saved to gallery</string>
     
     <string name="tmdb_content_language">TMDB Content Language</string>
     <string name="tmdb_content_language_desc">Language for movie and TV show descriptions</string>

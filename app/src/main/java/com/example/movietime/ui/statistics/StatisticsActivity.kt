@@ -1,12 +1,21 @@
 package com.example.movietime.ui.statistics
 
+import kotlinx.coroutines.CancellationException
+
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import android.graphics.Bitmap
 import android.graphics.Color
+import android.graphics.drawable.BitmapDrawable
+import android.os.Build
 import android.os.Bundle
+import android.os.Environment
+import android.provider.MediaStore
+import android.widget.Toast
 import android.view.LayoutInflater
 import android.view.View
 import android.view.animation.OvershootInterpolator
@@ -15,10 +24,15 @@ import android.widget.TextView
 import androidx.activity.viewModels
 import com.example.movietime.ui.base.BaseActivity
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import coil.imageLoader
+import coil.request.ImageRequest
 import com.example.movietime.R
 import com.example.movietime.data.model.DetailedStatistics
+import com.example.movietime.data.repository.AppRepository
 import com.example.movietime.data.model.TopRatedItem
 import com.example.movietime.databinding.ActivityStatisticsBinding
 import com.example.movietime.ui.details.DetailsActivity
@@ -32,14 +46,25 @@ import com.github.mikephil.charting.data.BarDataSet
 import com.github.mikephil.charting.data.BarEntry
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.FileOutputStream
 import java.text.DateFormatSymbols
 import java.util.Locale
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class StatisticsActivity : BaseActivity() {
 
     private lateinit var binding: ActivityStatisticsBinding
     private val viewModel: StatisticsViewModel by viewModels()
+
+    @Inject
+    lateinit var appRepository: AppRepository
+
+    private var currentStats: DetailedStatistics? = null
 
     private lateinit var genreAdapter: GenreStatAdapter
     private lateinit var directorAdapter: DirectorStatAdapter
@@ -68,6 +93,9 @@ class StatisticsActivity : BaseActivity() {
     private fun setupClickListeners() {
         binding.btnOpenWrapped.setOnClickListener {
             startActivity(Intent(this, YearInReviewActivity::class.java))
+        }
+        binding.btnShareStats.setOnClickListener {
+            shareStatsImage()
         }
     }
 
@@ -197,6 +225,89 @@ class StatisticsActivity : BaseActivity() {
         }
     }
 
+    /**
+     * Builds the shareable stats card (totals + top-rated poster collage),
+     * saves a copy to Pictures/MovieTime and opens the system share sheet.
+     */
+    private fun shareStatsImage() {
+        val stats = currentStats ?: return
+        lifecycleScope.launch {
+            Toast.makeText(this@StatisticsActivity, R.string.loading, Toast.LENGTH_SHORT).show()
+            try {
+                val posters = withContext(Dispatchers.IO) {
+                    appRepository.getWatchedItemsForBackup()
+                        .filter { !it.posterPath.isNullOrBlank() }
+                        .sortedByDescending { it.userRating?.toDouble() ?: it.voteAverage ?: 0.0 }
+                        .take(6)
+                        .map { item ->
+                            val request = ImageRequest.Builder(this@StatisticsActivity)
+                                .data("https://image.tmdb.org/t/p/w342${item.posterPath}")
+                                .size(360, 540)
+                                .allowHardware(false)
+                                .build()
+                            (imageLoader.execute(request).drawable as? BitmapDrawable)?.bitmap
+                        }
+                }
+                val bitmap = withContext(Dispatchers.Default) {
+                    StatsShareImage.build(
+                        context = this@StatisticsActivity,
+                        totalTimeText = viewModel.formatWatchTime(stats.totalWatchTimeMinutes),
+                        movies = stats.totalMovies,
+                        tvShows = stats.totalTvShows,
+                        episodes = stats.totalTvEpisodes,
+                        posterBitmaps = posters
+                    )
+                }
+                val file = File(cacheDir, "movietime_stats.png")
+                withContext(Dispatchers.IO) {
+                    FileOutputStream(file).use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                }
+                saveStatsToGallery(bitmap)
+                val uri = FileProvider.getUriForFile(
+                    this@StatisticsActivity, "$packageName.fileprovider", file
+                )
+                val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                    type = "image/png"
+                    putExtra(Intent.EXTRA_STREAM, uri)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                startActivity(Intent.createChooser(shareIntent, getString(R.string.share_stats_title)))
+                Toast.makeText(this@StatisticsActivity, R.string.share_stats_saved, Toast.LENGTH_SHORT).show()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Toast.makeText(this@StatisticsActivity, R.string.loading, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun saveStatsToGallery(bitmap: Bitmap) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
+        try {
+            val values = ContentValues().apply {
+                put(
+                    MediaStore.Images.Media.DISPLAY_NAME,
+                    "movietime_stats_${System.currentTimeMillis()}.png"
+                )
+                put(MediaStore.Images.Media.MIME_TYPE, "image/png")
+                put(
+                    MediaStore.Images.Media.RELATIVE_PATH,
+                    Environment.DIRECTORY_PICTURES + "/MovieTime"
+                )
+                put(MediaStore.Images.Media.IS_PENDING, 1)
+            }
+            val uri = contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+                ?: return
+            contentResolver.openOutputStream(uri)?.use {
+                bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+            }
+            val done = ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }
+            contentResolver.update(uri, done, null, null)
+        } catch (e: Exception) {
+            // Gallery copy is best-effort; sharing via cache file still works.
+        }
+    }
+
     private fun observeViewModel() {
         viewModel.statistics.observe(this) { stats ->
             updateUI(stats)
@@ -220,6 +331,7 @@ class StatisticsActivity : BaseActivity() {
     }
 
     private fun updateUI(stats: DetailedStatistics) {
+        currentStats = stats
         animateStatsAppearance()
 
         // Total watch time

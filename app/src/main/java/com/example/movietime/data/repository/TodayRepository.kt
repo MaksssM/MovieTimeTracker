@@ -17,6 +17,9 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 import java.util.*
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -326,7 +329,17 @@ class TodayRepository @Inject constructor(
                         val lastWatched = progress
                             .filter { it.watched }
                             .maxByOrNull { it.seasonNumber * 1000 + it.episodeNumber }
-                        
+
+                        // Best-effort: when does the next (unaired) episode drop?
+                        val nextAirLabel = try {
+                            tmdbApi.getTvShowDetails(show.id, apiKey, languageManager.getApiLanguage())
+                                .nextEpisodeToAir?.airDate?.let { nextEpisodeAirLabel(it) }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            null
+                        }
+
                         items.add(
                             ContinueWatchingItem(
                                 id = show.id,
@@ -338,7 +351,8 @@ class TodayRepository @Inject constructor(
                                 lastWatchedEpisode = lastWatched?.let { "S${it.seasonNumber}E${it.episodeNumber}" },
                                 nextEpisode = nextUnwatched?.let { "S${it.seasonNumber}E${it.episodeNumber}" },
                                 totalEpisodes = totalEpisodes,
-                                watchedEpisodes = watchedEpisodes
+                                watchedEpisodes = watchedEpisodes,
+                                nextAirDateLabel = nextAirLabel
                             )
                         )
                     }
@@ -351,6 +365,26 @@ class TodayRepository @Inject constructor(
         }
         
         return items.sortedByDescending { it.progress }.take(5)
+    }
+
+    /** Localized label for a TMDB air date ("2026-12-20"); null = no upcoming episode. */
+    private fun nextEpisodeAirLabel(airDateIso: String): String? {
+        return try {
+            val airDate = LocalDate.parse(airDateIso)
+            when (val days = ChronoUnit.DAYS.between(LocalDate.now(), airDate)) {
+                0L -> context.getString(R.string.next_episode_today)
+                1L -> context.getString(R.string.next_episode_tomorrow)
+                else -> if (days > 0) {
+                    SimpleDateFormat("d MMM", Locale.getDefault()).format(
+                        Date.from(airDate.atStartOfDay(ZoneId.systemDefault()).toInstant())
+                    )
+                } else {
+                    null
+                }
+            }
+        } catch (e: Exception) {
+            null
+        }
     }
     
     /**
