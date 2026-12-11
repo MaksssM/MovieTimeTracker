@@ -302,6 +302,10 @@ class EnhancedSearchActivity : BaseActivity() {
                 }
             }
             popularAdapter.updateItems(groupedItems)
+            // Force rebind so posters that failed their first load retry
+            // (DiffUtil would otherwise keep the error placeholder forever
+            // for unchanged items).
+            popularAdapter.notifyDataSetChanged()
         } else {
              popularAdapter.updateItems(emptyList())
         }

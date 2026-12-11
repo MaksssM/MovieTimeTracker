@@ -51,7 +51,9 @@ class GroupedSearchAdapter(
                 else -> continue
             }
             if (old[itemId] != statusMap[itemId]) {
-                notifyItemChanged(i, PAYLOAD_STATUS)
+                // Full rebind (no payload) so a poster whose first load failed
+                // (error placeholder) gets retried instead of sticking forever.
+                notifyItemChanged(i)
             }
         }
     }
