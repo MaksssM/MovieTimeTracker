@@ -2,9 +2,12 @@ package com.example.movietime.data.backup
 
 import kotlinx.coroutines.CancellationException
 
+import android.content.ContentValues
 import android.content.Context
 import android.net.Uri
 import android.os.Build
+import android.os.Environment
+import android.provider.MediaStore
 import android.util.Log
 import com.example.movietime.BuildConfig
 import com.example.movietime.data.db.WatchedItem
@@ -22,6 +25,7 @@ import java.util.*
 
 const val CURRENT_BACKUP_VERSION = 3
 const val MAX_AUTO_BACKUPS = 3
+const val MAX_DOWNLOADS_AUTO_BACKUPS = 5
 
 @Serializable
 data class BackupData(
@@ -288,6 +292,86 @@ class BackupManager(
             cleanupAutoBackups()
             Log.d(TAG, "Auto-backup created: ${file.name}")
             file.absolutePath
+        }
+    }
+
+    /**
+     * Same auto-backup, but copied to Downloads/MovieTime via MediaStore so it
+     * survives an uninstall. Keeps only [MAX_DOWNLOADS_AUTO_BACKUPS] newest
+     * files there. No-op success on API < 29 (internal auto-backup still runs).
+     */
+    suspend fun createAutoBackupToDownloads(): Result<String> = withContext(Dispatchers.IO) {
+        runCatching {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+                return@runCatching "skipped-pre-q"
+            }
+            val ts = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.getDefault()).format(Date())
+            val name = "${AUTO_BACKUP_PREFIX}${ts}.json"
+            val jsonString = jsonConfig.encodeToString(
+                BackupData.serializer(), buildBackupData()
+            )
+
+            val values = ContentValues().apply {
+                put(MediaStore.Downloads.DISPLAY_NAME, name)
+                put(MediaStore.Downloads.MIME_TYPE, "application/json")
+                put(
+                    MediaStore.Downloads.RELATIVE_PATH,
+                    Environment.DIRECTORY_DOWNLOADS + "/MovieTime"
+                )
+                put(MediaStore.Downloads.IS_PENDING, 1)
+            }
+            val uri = context.contentResolver.insert(
+                MediaStore.Downloads.EXTERNAL_CONTENT_URI, values
+            ) ?: error("Failed to create Downloads entry")
+
+            try {
+                context.contentResolver.openOutputStream(uri)?.use {
+                    it.write(jsonString.toByteArray())
+                } ?: error("Failed to open output stream")
+                val done = ContentValues().apply {
+                    put(MediaStore.Downloads.IS_PENDING, 0)
+                }
+                context.contentResolver.update(uri, done, null, null)
+            } catch (e: Exception) {
+                context.contentResolver.delete(uri, null, null)
+                throw e
+            }
+
+            pruneDownloadsAutoBackups()
+            Log.d(TAG, "Auto-backup exported to Downloads: $name")
+            uri.toString()
+        }
+    }
+
+    private fun pruneDownloadsAutoBackups() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
+        val uris = mutableListOf<Uri>()
+        val projection = arrayOf(
+            MediaStore.Downloads._ID,
+            MediaStore.Downloads.DISPLAY_NAME,
+            MediaStore.Downloads.RELATIVE_PATH
+        )
+        context.contentResolver.query(
+            MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+            projection,
+            "${MediaStore.Downloads.DISPLAY_NAME} LIKE ? AND " +
+                "${MediaStore.Downloads.RELATIVE_PATH} LIKE ?",
+            arrayOf(
+                "${AUTO_BACKUP_PREFIX}%",
+                "%${Environment.DIRECTORY_DOWNLOADS}/MovieTime%"
+            ),
+            "${MediaStore.Downloads.DATE_ADDED} DESC"
+        )?.use { cursor ->
+            val idColumn = cursor.getColumnIndexOrThrow(MediaStore.Downloads._ID)
+            while (cursor.moveToNext()) {
+                uris += Uri.withAppendedPath(
+                    MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                    cursor.getLong(idColumn).toString()
+                )
+            }
+        }
+        uris.drop(MAX_DOWNLOADS_AUTO_BACKUPS).forEach { uri ->
+            context.contentResolver.delete(uri, null, null)
         }
     }
 

@@ -166,11 +166,13 @@ class SettingsFragment : Fragment() {
         val switchShowRatings = view.findViewById<SwitchMaterial>(R.id.switchShowRatings)
         val switchNewEpisodes = view.findViewById<SwitchMaterial>(R.id.switchNewEpisodes)
         val switchNotifyDigest = view.findViewById<SwitchMaterial>(R.id.switchNotifyDigest)
+        val switchAutoBackup = view.findViewById<SwitchMaterial>(R.id.switchAutoBackup)
 
         // Initialize Switches
         switchShowRatings.isChecked = prefs.getBoolean("pref_show_ratings", true)
         switchNewEpisodes?.isChecked = prefs.getBoolean("pref_notify_episodes", true)
         switchNotifyDigest?.isChecked = prefs.getBoolean("pref_notify_digest", false)
+        switchAutoBackup?.isChecked = prefs.getBoolean("pref_auto_backup", false)
 
         // Set Listeners
         switchShowRatings.setOnCheckedChangeListener { _, isChecked ->
@@ -221,6 +223,16 @@ class SettingsFragment : Fragment() {
             }
             prefs.edit { putBoolean("pref_notify_digest", isChecked) }
             NotificationHelper.scheduleWeeklyDigest(requireContext(), isChecked)
+        }
+
+        switchAutoBackup?.setOnCheckedChangeListener { _, isChecked ->
+            prefs.edit { putBoolean("pref_auto_backup", isChecked) }
+            NotificationHelper.scheduleAutoBackup(requireContext(), isChecked)
+            Toast.makeText(
+                requireContext(),
+                if (isChecked) getString(R.string.settings_auto_backup_title) + ": " + getString(R.string.on) else getString(R.string.settings_auto_backup_title) + ": " + getString(R.string.off),
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 

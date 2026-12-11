@@ -309,6 +309,8 @@
     <string name="backup_kb_unit">KB</string>
     <string name="import_backup">Import Backup</string>
     <string name="import_backup_desc">Restore data from file</string>
+    <string name="settings_auto_backup_title">Automatic backups</string>
+    <string name="settings_auto_backup_desc">Weekly backup to Downloads (keeps the last 5)</string>
     
     <string name="tmdb_content_language">TMDB Content Language</string>
     <string name="tmdb_content_language_desc">Language for movie and TV show descriptions</string>

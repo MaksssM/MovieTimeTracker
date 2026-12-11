@@ -258,6 +258,8 @@
     <string name="backup_kb_unit">КБ</string>
     <string name="import_backup">Импортировать бекап</string>
     <string name="import_backup_desc">Восстановить данные из файла</string>
+    <string name="settings_auto_backup_title">Автоматические бэкапы</string>
+    <string name="settings_auto_backup_desc">Еженедельный бэкап в Загрузки (хранится 5 последних)</string>
     <string name="settings_appearance">Внешний вид</string>
     <string name="settings_content">Контент</string>
     <string name="tmdb_content_language">Язык контента TMDB</string>

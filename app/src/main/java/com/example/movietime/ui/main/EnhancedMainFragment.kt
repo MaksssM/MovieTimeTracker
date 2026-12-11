@@ -4,12 +4,16 @@ import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.BitmapDrawable
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.*
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.AnimationUtils
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.OvershootInterpolator
+import androidx.core.graphics.ColorUtils
 import androidx.core.view.doOnPreDraw
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -27,8 +31,12 @@ import com.example.movietime.ui.search.EnhancedSearchActivity
 import com.example.movietime.ui.details.DetailsActivity
 import com.example.movietime.ui.details.TvDetailsActivity
 import com.example.movietime.data.model.RecentActivityItem
+import androidx.palette.graphics.Palette
 import dagger.hilt.android.AndroidEntryPoint
+import coil.imageLoader
 import coil.load
+import coil.request.ImageRequest
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -51,6 +59,9 @@ class EnhancedMainFragment : Fragment() {
 
     @javax.inject.Inject
     lateinit var tvShowProgressDao: TvShowProgressDao
+
+    // Backdrop/poster path the hero scrim palette was already extracted for.
+    private var paletteAppliedForPath: String? = null
 
     private data class NextEpisodeToWatch(
         val show: WatchingItem,
@@ -301,9 +312,11 @@ class EnhancedMainFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.heroBackdrop.collect { backdropPath ->
                 if (!backdropPath.isNullOrBlank()) {
-                    binding.ivHeroBackdrop.load("https://image.tmdb.org/t/p/w1280$backdropPath") {
+                    val backdropUrl = "https://image.tmdb.org/t/p/w1280$backdropPath"
+                    binding.ivHeroBackdrop.load(backdropUrl) {
                         crossfade(true)
                     }
+                    applyHeroPalette(backdropPath, backdropUrl)
                 }
             }
         }
@@ -642,6 +655,49 @@ class EnhancedMainFragment : Fragment() {
      * Cheap: one LinearGradient object per pass, no blur/shadows.
      * Listener is attached once (tagged on the view).
      */
+    /**
+     * Tints the hero scrim with the artwork's dominant color (darkened toward
+     * black) so the bottom of the hero blends in the poster's own hue instead
+     * of cutting to pure black. Best-effort: any failure keeps the default
+     * black scrim drawable. Runs once per artwork path.
+     */
+    private fun applyHeroPalette(path: String, url: String) {
+        if (paletteAppliedForPath == path) return
+        paletteAppliedForPath = path
+        val ctx = context ?: return
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val request = ImageRequest.Builder(ctx)
+                    .data(url)
+                    .size(160, 160)
+                    .allowHardware(false)
+                    .build()
+                val result = ctx.imageLoader.execute(request)
+                val bitmap = (result.drawable as? BitmapDrawable)?.bitmap ?: return@launch
+                val palette = withContext(Dispatchers.Default) {
+                    Palette.from(bitmap).maximumColorCount(12).generate()
+                }
+                val dominant = palette.getDominantColor(Color.TRANSPARENT)
+                    .takeIf { it != Color.TRANSPARENT }
+                    ?: palette.getMutedColor(Color.TRANSPARENT).takeIf { it != Color.TRANSPARENT }
+                    ?: return@launch
+                if (!isAdded) return@launch
+                val scrimColor = ColorUtils.blendARGB(dominant, Color.BLACK, 0.62f)
+                _binding?.viewHeroScrim?.background = GradientDrawable(
+                    GradientDrawable.Orientation.TOP_BOTTOM,
+                    intArrayOf(
+                        Color.TRANSPARENT,
+                        ColorUtils.setAlphaComponent(scrimColor, 235)
+                    )
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                android.util.Log.w("EnhancedMainFragment", "Hero palette failed", e)
+            }
+        }
+    }
+
     private fun applyHeroTextGradient(textView: android.widget.TextView) {
         if (textView.getTag(R.id.tag_hero_gradient) == true) return
         textView.setTag(R.id.tag_hero_gradient, true)
@@ -954,10 +1010,13 @@ class EnhancedMainFragment : Fragment() {
         // if the item has no backdrop) fall back to the poster artwork.
         val backdropUrl = heroItem.backdropPath
         if (backdropUrl != null) {
-            binding.ivHeroBackdrop.load("https://image.tmdb.org/t/p/w1280$backdropUrl") {
+            val fullBackdropUrl = "https://image.tmdb.org/t/p/w1280$backdropUrl"
+            binding.ivHeroBackdrop.load(fullBackdropUrl) {
                 crossfade(true)
             }
+            applyHeroPalette(backdropUrl, fullBackdropUrl)
         } else {
+            heroItem.posterPath?.let { applyHeroPalette(it, "https://image.tmdb.org/t/p/w780$it") }
             binding.ivHeroBackdrop.load(heroItem.posterPath?.let { "https://image.tmdb.org/t/p/w780$it" }) {
                 crossfade(true)
             }

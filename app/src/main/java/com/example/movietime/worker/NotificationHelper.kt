@@ -11,8 +11,11 @@ import com.example.movietime.R
 import com.example.movietime.ui.main.MainActivity
 
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.ExistingWorkPolicy
+import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
+import com.example.movietime.worker.AutoBackupWorker
 import com.example.movietime.worker.EpisodeNotificationWorker
 import java.util.concurrent.TimeUnit
 
@@ -22,6 +25,8 @@ object NotificationHelper {
     private const val CHANNEL_ID_RELEASES = "new_releases_channel"
     private const val WORK_TAG_EPISODES = "check_new_episodes"
     private const val WORK_TAG_DIGEST = "weekly_digest"
+    private const val WORK_TAG_AUTO_BACKUP = "auto_backup"
+    private const val WORK_NAME_AUTO_BACKUP_NOW = "auto_backup_now"
     private const val DIGEST_NOTIFICATION_ID = 7001
 
     fun scheduleEpisodeNotifications(context: Context, enableNotifications: Boolean) {
@@ -58,6 +63,37 @@ object NotificationHelper {
             )
         } else {
             workManager.cancelAllWorkByTag(WORK_TAG_DIGEST)
+        }
+    }
+
+    /**
+     * Weekly auto-backup (internal + Downloads/MovieTime). Enabling also
+     * enqueues a one-time backup right away so the first copy exists
+     * immediately instead of a week later.
+     */
+    fun scheduleAutoBackup(context: Context, enableAutoBackup: Boolean) {
+        val workManager = WorkManager.getInstance(context)
+
+        if (enableAutoBackup) {
+            val periodicWork = PeriodicWorkRequestBuilder<AutoBackupWorker>(
+                7, TimeUnit.DAYS
+            ).addTag(WORK_TAG_AUTO_BACKUP).build()
+
+            workManager.enqueueUniquePeriodicWork(
+                WORK_TAG_AUTO_BACKUP,
+                ExistingPeriodicWorkPolicy.UPDATE,
+                periodicWork
+            )
+
+            val oneTimeWork = OneTimeWorkRequestBuilder<AutoBackupWorker>().build()
+            workManager.enqueueUniqueWork(
+                WORK_NAME_AUTO_BACKUP_NOW,
+                ExistingWorkPolicy.REPLACE,
+                oneTimeWork
+            )
+        } else {
+            workManager.cancelAllWorkByTag(WORK_TAG_AUTO_BACKUP)
+            workManager.cancelUniqueWork(WORK_NAME_AUTO_BACKUP_NOW)
         }
     }
 
