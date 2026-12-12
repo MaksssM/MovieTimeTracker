@@ -307,14 +307,24 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
             }
         }
 
+        // Top up a thin pool with a fresh random discover page so spins do not
+        // cycle through the same handful of titles.
+        var pool = filtered.distinctBy(::candidateKey)
+        val recentKeySet = getRecentPickKeys().toSet()
+        if (pool.count { candidateKey(it) !in recentKeySet } < MIN_POOL_SIZE) {
+            val extraSortBy = if (source == CandidateSource.TOP_RATED) "vote_average.desc" else "popularity.desc"
+            val extra = loadFromDiscover(targetMediaType, genreSelection, sortBy = extraSortBy)
+            pool = (pool + extra).distinctBy(::candidateKey)
+        }
+
         // Never suggest titles from future years — nothing to watch yet.
         val currentYear = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR)
-        filtered = filtered.filter { candidate ->
+        pool = pool.filter { candidate ->
             val year = candidate.releaseYear?.toIntOrNull()
             year == null || year <= currentYear
         }
 
-        filtered.shuffled()
+        pool.shuffled()
     } catch (cancelled: CancellationException) {
         throw cancelled
     } catch (_: Exception) {
@@ -328,14 +338,14 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
             .toSet()
 
         val movies = if (targetMediaType != "tv") {
-            repository.getTopRatedMovies().results
+            repository.getTopRatedMovies(page = (1..8).random()).results
                 .filter { "${it.id}_movie" !in seenIds }
                 .map { it.toRandomCandidate() }
         } else {
             emptyList()
         }
         val tvShows = if (targetMediaType != "movie") {
-            repository.getTopRatedTvShows().results
+            repository.getTopRatedTvShows(page = (1..8).random()).results
                 .filter { "${it.id}_tv" !in seenIds }
                 .map { it.toRandomCandidate() }
         } else {
@@ -351,10 +361,13 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
         sortBy: String = "popularity.desc"
     ): List<RandomMovieCandidate> {
         return try {
+            // Random page on every load so repeated opens do not recycle page 1.
+            val page = (1..20).random()
             val results = if (genreSelection == null) {
                 repository.discoverByFilters(
                     mediaType = targetMediaType,
-                    sortBy = sortBy
+                    sortBy = sortBy,
+                    page = page
                 )
             } else {
                 val genreQueries = when (targetMediaType) {
@@ -372,7 +385,8 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
                                 repository.discoverByFilters(
                                     mediaType = mediaType,
                                     genreIds = listOf(genreId),
-                                    sortBy = sortBy
+                                    sortBy = sortBy,
+                                    page = page
                                 )
                             } catch (cancelled: CancellationException) {
                                 throw cancelled
@@ -619,6 +633,7 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
         private const val PREFS_RANDOMIZER = "randomizer_preferences"
         private const val KEY_RECENT_PICKS = "recent_picked_candidates"
         private const val MAX_RECENT_PICKS = 25
+        private const val MIN_POOL_SIZE = 10
 
         fun newInstance() = RandomizerBottomSheet()
     }

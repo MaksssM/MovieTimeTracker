@@ -222,12 +222,12 @@ class AppRepository @Inject constructor(
         return api.getPopularTvShows(apiKey, languageManager.getApiLanguage())
     }
 
-    suspend fun getTopRatedMovies(): MoviesResponse {
-        return api.getTopRatedMovies(apiKey, languageManager.getApiLanguage())
+    suspend fun getTopRatedMovies(page: Int = 1): MoviesResponse {
+        return api.getTopRatedMovies(apiKey, languageManager.getApiLanguage(), page)
     }
 
-    suspend fun getTopRatedTvShows(): TvShowsResponse {
-        return api.getTopRatedTvShows(apiKey, languageManager.getApiLanguage())
+    suspend fun getTopRatedTvShows(page: Int = 1): TvShowsResponse {
+        return api.getTopRatedTvShows(apiKey, languageManager.getApiLanguage(), page)
     }
 
     fun getWatchedItems(): LiveData<List<WatchedItem>> {
@@ -1135,20 +1135,21 @@ class AppRepository @Inject constructor(
         maxRating: Float? = null,
         companyId: Int? = null,
         year: Int? = null,
-        sortBy: String = "popularity.desc"
+        sortBy: String = "popularity.desc",
+        page: Int = 1
     ): List<Any> = coroutineScope {
         val results = mutableListOf<Any>()
         
         when (mediaType) {
             "movie" -> {
-                results.addAll(discoverMovies(genreIds, personId, personRole, minRating, maxRating, year, companyId, sortBy))
+                results.addAll(discoverMovies(genreIds, personId, personRole, minRating, maxRating, year, companyId, sortBy, page))
             }
             "tv" -> {
-                results.addAll(discoverTvShows(genreIds, personId, personRole, minRating, maxRating, companyId, sortBy, year = year))
+                results.addAll(discoverTvShows(genreIds, personId, personRole, minRating, maxRating, companyId, sortBy, page = page, year = year))
             }
             else -> { // "all"
-                val movies = async { discoverMovies(genreIds, personId, personRole, minRating, maxRating, year, companyId, sortBy) }
-                val tvShows = async { discoverTvShows(genreIds, personId, personRole, minRating, maxRating, companyId, sortBy, year = year) }
+                val movies = async { discoverMovies(genreIds, personId, personRole, minRating, maxRating, year, companyId, sortBy, page) }
+                val tvShows = async { discoverTvShows(genreIds, personId, personRole, minRating, maxRating, companyId, sortBy, page = page, year = year) }
                 
                 results.addAll(movies.await())
                 results.addAll(tvShows.await())
