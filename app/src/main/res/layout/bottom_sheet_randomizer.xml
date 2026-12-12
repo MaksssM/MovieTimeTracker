@@ -360,7 +360,7 @@
                 <LinearLayout
                     android:id="@+id/layoutPlaceholder"
                     android:layout_width="match_parent"
-                    android:layout_height="140dp"
+                    android:layout_height="160dp"
                     android:orientation="vertical"
                     android:gravity="center">
 
@@ -504,37 +504,41 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginTop="20dp">
-
-            <!-- Primary Spin / Randomize Button -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSpin"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:text="@string/spin_wheel"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                app:icon="@drawable/ic_refresh_24"
-                app:iconGravity="textStart"
-                app:backgroundTint="#A1A1AA"
-                android:textColor="@color/text_on_dark"
-                app:cornerRadius="18dp" />
+            android:orientation="horizontal"
+            android:layout_marginTop="16dp">
 
             <!-- View Details Button (when movie selected) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnViewDetails"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
                 android:text="@string/overview"
-                android:textSize="14sp"
+                android:textSize="13sp"
+                android:maxLines="1"
+                android:ellipsize="end"
                 android:textColor="@color/primary"
                 app:strokeColor="@color/outline_variant"
-                app:cornerRadius="16dp"
-                android:layout_marginTop="10dp"
+                app:cornerRadius="18dp"
                 android:visibility="gone"
                 tools:visibility="visible" />
+
+            <!-- Primary Spin / Randomize Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSpin"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1.4"
+                android:text="@string/spin_wheel"
+                android:textSize="13sp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textStyle="bold"
+                app:backgroundTint="@color/primary"
+                android:textColor="@color/on_primary"
+                app:cornerRadius="18dp" />
 
         </LinearLayout>
 

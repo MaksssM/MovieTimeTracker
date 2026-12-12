@@ -20,6 +20,7 @@ import com.example.movietime.databinding.BottomSheetRandomizerBinding
 import com.example.movietime.service.RecommendationService
 import com.example.movietime.ui.details.DetailsActivity
 import com.example.movietime.ui.details.TvDetailsActivity
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
@@ -92,8 +93,26 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setupBehavior()
         setupListeners()
         determineInitialSourceAndLoad()
+    }
+
+    private fun setupBehavior() {
+        dialog?.setOnShowListener { dialogInterface ->
+            val bottomSheetDialog = dialogInterface as com.google.android.material.bottomsheet.BottomSheetDialog
+            val bottomSheet = bottomSheetDialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
+            bottomSheet?.let {
+                val behavior = BottomSheetBehavior.from(it)
+                behavior.state = BottomSheetBehavior.STATE_EXPANDED
+                behavior.skipCollapsed = true
+
+                // Set max height to 90% of screen (same as TV progress sheet)
+                val screenHeight = resources.displayMetrics.heightPixels
+                it.layoutParams.height = (screenHeight * 0.9).toInt()
+                it.requestLayout()
+            }
+        }
     }
 
     private fun determineInitialSourceAndLoad() {
@@ -286,6 +305,13 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
                 // Якщо в локальних списках немає цього жанру, підвантажуємо з онлайн discover
                 filtered = loadFromDiscover(targetMediaType, genreSelection)
             }
+        }
+
+        // Never suggest titles from future years — nothing to watch yet.
+        val currentYear = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR)
+        filtered = filtered.filter { candidate ->
+            val year = candidate.releaseYear?.toIntOrNull()
+            year == null || year <= currentYear
         }
 
         filtered.shuffled()
