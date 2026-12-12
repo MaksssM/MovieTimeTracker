@@ -115,5 +115,6 @@ data class ContinueWatchingItem(
     val totalEpisodes: Int? = null,
     val watchedEpisodes: Int? = null,
     // Localized "next episode airs …" label from TMDB next_episode_to_air; null hides it.
-    val nextAirDateLabel: String? = null
+    val nextAirDateLabel: String? = null,
+    val rating: Float? = null
 )

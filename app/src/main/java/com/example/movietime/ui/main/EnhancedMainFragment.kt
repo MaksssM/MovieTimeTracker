@@ -696,6 +696,20 @@ class EnhancedMainFragment : Fragment() {
                         ColorUtils.setAlphaComponent(scrimColor, 235)
                     )
                 )
+                // Echo the same hue into the watch-time strip gradient.
+                _binding?.heroSpotlightCard?.background = GradientDrawable(
+                    GradientDrawable.Orientation.TL_BR,
+                    intArrayOf(
+                        ColorUtils.blendARGB(Color.parseColor("#101014"), dominant, 0.30f),
+                        ColorUtils.blendARGB(Color.parseColor("#1E1E2A"), dominant, 0.22f)
+                    )
+                ).apply {
+                    cornerRadius = 24f * ctx.resources.displayMetrics.density
+                    setStroke(
+                        (1f * ctx.resources.displayMetrics.density).toInt(),
+                        Color.parseColor("#33FFFFFF")
+                    )
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

@@ -52,6 +52,16 @@ class ContinueWatchingAdapter(
             }
             binding.tvEpisode.text = episodeText
 
+            // Rating badge (TMDB vote average), when known.
+            val rating = item.rating
+            if (rating != null && rating > 0f) {
+                binding.tvRatingBadge.visibility = android.view.View.VISIBLE
+                binding.tvRatingBadge.text =
+                    String.format(java.util.Locale.US, "★ %.1f", rating)
+            } else {
+                binding.tvRatingBadge.visibility = android.view.View.GONE
+            }
+
             // Next episode air date (TMDB next_episode_to_air), when known.
             if (!item.nextAirDateLabel.isNullOrBlank()) {
                 binding.tvNextAir.visibility = android.view.View.VISIBLE

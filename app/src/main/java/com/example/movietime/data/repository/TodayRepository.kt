@@ -331,14 +331,16 @@ class TodayRepository @Inject constructor(
                             .maxByOrNull { it.seasonNumber * 1000 + it.episodeNumber }
 
                         // Best-effort: when does the next (unaired) episode drop?
-                        val nextAirLabel = try {
+                        val details = try {
                             tmdbApi.getTvShowDetails(show.id, apiKey, languageManager.getApiLanguage())
-                                .nextEpisodeToAir?.airDate?.let { nextEpisodeAirLabel(it) }
                         } catch (e: CancellationException) {
                             throw e
                         } catch (e: Exception) {
                             null
                         }
+                        val nextAirLabel = details?.nextEpisodeToAir?.airDate
+                            ?.let { nextEpisodeAirLabel(it) }
+                        val rating = details?.voteAverage?.takeIf { it > 0f }
 
                         items.add(
                             ContinueWatchingItem(
@@ -352,7 +354,8 @@ class TodayRepository @Inject constructor(
                                 nextEpisode = nextUnwatched?.let { "S${it.seasonNumber}E${it.episodeNumber}" },
                                 totalEpisodes = totalEpisodes,
                                 watchedEpisodes = watchedEpisodes,
-                                nextAirDateLabel = nextAirLabel
+                                nextAirDateLabel = nextAirLabel,
+                                rating = rating
                             )
                         )
                     }

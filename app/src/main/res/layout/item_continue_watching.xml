@@ -128,6 +128,22 @@
             android:background="@drawable/bg_card_top_strip_watched"
             android:alpha="0.9" />
 
+        <TextView
+            android:id="@+id/tvRatingBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_margin="8dp"
+            android:background="@drawable/bg_glass_chip"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="2dp"
+            android:textColor="@android:color/white"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:text="★ 8.4"
+            tools:visibility="visible" />
+
     </FrameLayout>
 
 </com.google.android.material.card.MaterialCardView>

@@ -161,6 +161,16 @@
                         android:layout_height="match_parent"
                         android:background="@drawable/bg_hero_scrim" />
 
+                    <!-- Fade the hero bottom edge into the page background -->
+                    <View
+                        android:id="@+id/viewHeroBottomFade"
+                        android:layout_width="match_parent"
+                        android:layout_height="64dp"
+                        android:layout_gravity="bottom"
+                        android:background="@drawable/bg_hero_bottom_fade"
+                        android:clickable="false"
+                        android:focusable="false" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -173,6 +183,10 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="#CBD5E1"
+                            android:shadowColor="#80000000"
+                            android:shadowDx="0"
+                            android:shadowDy="1"
+                            android:shadowRadius="4"
                             android:textSize="11sp"
                             android:textStyle="bold"
                             tools:text="S4E21 · 59%" />
@@ -192,6 +206,10 @@
                                 android:ellipsize="end"
                                 android:maxLines="1"
                                 android:textColor="@android:color/white"
+                                android:shadowColor="#80000000"
+                                android:shadowDx="0"
+                                android:shadowDy="2"
+                                android:shadowRadius="6"
                                 android:textSize="22sp"
                                 android:textStyle="bold"
                                 android:fontFamily="@font/montserrat_bold"
@@ -199,10 +217,10 @@
                                 tools:text="Менталист" />
 
                             <FrameLayout
-                                android:layout_width="48dp"
-                                android:layout_height="48dp"
+                                android:layout_width="52dp"
+                                android:layout_height="52dp"
                                 android:layout_marginStart="12dp"
-                                android:background="@drawable/bg_quick_action_glass">
+                                android:background="@drawable/bg_hero_play_glass">
 
                                 <ImageView
                                     android:layout_width="24dp"
@@ -348,16 +366,29 @@
                 android:visibility="gone"
                 tools:visibility="visible">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="20dp"
                     android:layout_marginEnd="20dp"
                     android:layout_marginBottom="10dp"
-                    style="@style/TextAppearance.MovieTime.SectionTitle"
-                    android:tag="font_heading"
-                    android:text="@string/continue_watching"
-                    tools:text="Continue Watching" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="4dp"
+                        android:layout_height="24dp"
+                        android:background="@drawable/bg_accent_bar_gradient" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        style="@style/TextAppearance.MovieTime.SectionTitle"
+                        android:tag="font_heading"
+                        android:text="@string/continue_watching"
+                        tools:text="Continue Watching" />
+                </LinearLayout>
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rvContinueWatching"
@@ -704,22 +735,35 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
                     android:layout_marginBottom="14dp">
 
-                    <TextView
+                    <View
+                        android:layout_width="4dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/bg_accent_bar_gradient" />
+
+                    <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/categories"
-                        style="@style/TextAppearance.MovieTime.SectionTitle" android:tag="font_heading" />
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="@string/categories_subtitle"
-                        style="@style/TextAppearance.MovieTime.SectionSubtitle" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/categories"
+                            style="@style/TextAppearance.MovieTime.SectionTitle" android:tag="font_heading" />
 
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/categories_subtitle"
+                            style="@style/TextAppearance.MovieTime.SectionSubtitle" />
+
+                    </LinearLayout>
                 </LinearLayout>
 
                 <!-- Watched + Planned (Side by side) -->
@@ -1084,30 +1128,43 @@
                 android:id="@+id/recommendationsTitleContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
                 android:paddingHorizontal="20dp"
                 android:layout_marginBottom="12dp"
                 android:visibility="gone"
                 tools:visibility="visible">
 
-                <TextView
-                    android:id="@+id/tvRecommendationsTitle"
+                <View
+                    android:layout_width="4dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_accent_bar_gradient" />
+
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/recommended_for_you"
-                    android:textColor="@color/text_primary"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/recommendations_subtitle"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    <TextView
+                        android:id="@+id/tvRecommendationsTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/recommended_for_you"
+                        android:textColor="@color/text_primary"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
 
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/recommendations_subtitle"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
@@ -1141,6 +1198,12 @@
                     android:orientation="horizontal"
                     android:gravity="center_vertical"
                     android:layout_marginBottom="14dp">
+
+                    <View
+                        android:layout_width="4dp"
+                        android:layout_height="44dp"
+                        android:layout_marginEnd="12dp"
+                        android:background="@drawable/bg_accent_bar_gradient" />
 
                     <LinearLayout
                         android:layout_width="0dp"
