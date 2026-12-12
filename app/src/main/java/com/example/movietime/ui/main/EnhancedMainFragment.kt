@@ -63,6 +63,10 @@ class EnhancedMainFragment : Fragment() {
     // Backdrop/poster path the hero scrim palette was already extracted for.
     private var paletteAppliedForPath: String? = null
 
+    // Count-up animation state for the watch-time strip number.
+    private var totalTimeAnimator: ValueAnimator? = null
+    private var hasAnimatedTotalTime = false
+
     private data class NextEpisodeToWatch(
         val show: WatchingItem,
         val seasonNumber: Int,
@@ -360,7 +364,12 @@ class EnhancedMainFragment : Fragment() {
             // Update header stats
             val formattedTime = formatTotalTime(stats.totalWatchTimeMinutes)
             android.util.Log.d("EnhancedMainFragment", "Formatted time: $formattedTime for ${stats.totalWatchTimeMinutes} minutes")
-            tvTotalTime.text = buildHeroTimeSpannable(formattedTime)
+            if (!hasAnimatedTotalTime && stats.totalWatchTimeMinutes > 0) {
+                hasAnimatedTotalTime = true
+                animateTotalTime(stats.totalWatchTimeMinutes)
+            } else {
+                tvTotalTime.text = buildHeroTimeSpannable(formattedTime)
+            }
             applyHeroTextGradient(tvTotalTime)
             
             // Update quick stats
@@ -1083,7 +1092,23 @@ class EnhancedMainFragment : Fragment() {
         }
     }
 
+    private fun animateTotalTime(totalMinutes: Int) {
+        totalTimeAnimator?.cancel()
+        val animator = ValueAnimator.ofInt(0, totalMinutes)
+        animator.duration = 900L
+        animator.interpolator = android.view.animation.DecelerateInterpolator()
+        animator.addUpdateListener { anim ->
+            val current = anim.animatedValue as Int
+            _binding?.tvTotalTime?.text = buildHeroTimeSpannable(formatTotalTime(current))
+        }
+        totalTimeAnimator = animator
+        animator.start()
+    }
+
     override fun onDestroyView() {
+        totalTimeAnimator?.cancel()
+        totalTimeAnimator = null
+        hasAnimatedTotalTime = false
         super.onDestroyView()
         _binding = null
     }
