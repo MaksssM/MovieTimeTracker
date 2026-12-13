@@ -233,6 +233,15 @@ class EnhancedSearchActivity : BaseActivity() {
                     3 -> "person"
                     else -> "all"
                 }
+                // Keep the ViewModel's discover media type in sync even when
+                // there is no text query (tab switch alone doesn't search).
+                viewModel.syncTabFilter(
+                    when (tab?.position) {
+                        1 -> SearchViewModel.FilterType.MOVIES
+                        2 -> SearchViewModel.FilterType.TV_SHOWS
+                        else -> SearchViewModel.FilterType.ALL
+                    }
+                )
                 val query = binding.etSearch.text?.toString()?.trim() ?: ""
                 if (query.isNotEmpty()) {
                     performSearch(query)
@@ -250,6 +259,7 @@ class EnhancedSearchActivity : BaseActivity() {
         searchJob?.cancel()
 
         if (query.isEmpty()) {
+            viewModel.clearDiscoverMode()
             showPopularContent()
             return
         }
@@ -284,40 +294,50 @@ class EnhancedSearchActivity : BaseActivity() {
 
     private fun updatePopularContent() {
         val allPopular = viewModel.popularContent.value ?: emptyList()
-        if (allPopular.isEmpty()) return
 
-        val filtered = when (currentFilter) {
+        val filtered: List<Any> = when (currentFilter) {
             "movie" -> allPopular.filterIsInstance<MovieResult>()
             "tv" -> allPopular.filterIsInstance<TvShowResult>()
+            "person" -> viewModel.popularPeople.value.orEmpty()
             else -> allPopular
         }
 
-        if (filtered.isNotEmpty()) {
-            val groupedItems = filtered.map { item ->
-                when (item) {
-                    is MovieResult -> GroupedSearchItem(GroupedSearchItem.ItemType.MOVIE, item)
-                    is TvShowResult -> GroupedSearchItem(GroupedSearchItem.ItemType.TV_SHOW, item)
-                    is Person -> GroupedSearchItem(GroupedSearchItem.ItemType.PERSON, item)
-                    else -> GroupedSearchItem(GroupedSearchItem.ItemType.MOVIE, item)
-                }
+        if (filtered.isEmpty()) {
+            // For movie/tv/all an empty list usually means popular content has
+            // not loaded yet (its observer will call us again); for person we
+            // can safely clear, popularPeople observer refreshes on load.
+            if (currentFilter == "person" || allPopular.isNotEmpty()) {
+                popularAdapter.updateItems(emptyList())
             }
-            popularAdapter.updateItems(groupedItems)
-            // Force rebind so posters that failed their first load retry
-            // (DiffUtil would otherwise keep the error placeholder forever
-            // for unchanged items).
-            popularAdapter.notifyDataSetChanged()
-        } else {
-             popularAdapter.updateItems(emptyList())
+            return
         }
+
+        val groupedItems = filtered.map { item ->
+            when (item) {
+                is MovieResult -> GroupedSearchItem(GroupedSearchItem.ItemType.MOVIE, item)
+                is TvShowResult -> GroupedSearchItem(GroupedSearchItem.ItemType.TV_SHOW, item)
+                is Person -> GroupedSearchItem(GroupedSearchItem.ItemType.PERSON, item)
+                else -> GroupedSearchItem(GroupedSearchItem.ItemType.MOVIE, item)
+            }
+        }
+        popularAdapter.updateItems(groupedItems)
+        // Force rebind so posters that failed their first load retry
+        // (DiffUtil would otherwise keep the error placeholder forever
+        // for unchanged items).
+        popularAdapter.notifyDataSetChanged()
     }
 
     private fun observeViewModel() {
         viewModel.searchResults.observe(this) { results ->
             binding.layoutLoading.isVisible = false
-            
-            val query = binding.etSearch.text?.toString()?.trim() ?: ""
 
-            if (results.isNotEmpty() && query.isNotEmpty()) {
+            val query = binding.etSearch.text?.toString()?.trim() ?: ""
+            // Advanced-filter discover results must show even with an empty
+            // query field; text-search results require a query.
+            val showResults = results.isNotEmpty() &&
+                (query.isNotEmpty() || viewModel.isShowingDiscoverResults)
+
+            if (showResults) {
                 val groupedItems = results.map { item ->
                     when (item) {
                         is MovieResult -> GroupedSearchItem(GroupedSearchItem.ItemType.MOVIE, item)
@@ -332,7 +352,7 @@ class EnhancedSearchActivity : BaseActivity() {
                 binding.layoutNoResults.isVisible = false
                 binding.layoutRecentSearches.isVisible = false
                 applyLibraryAndSortFilter()
-            } else if (query.isEmpty()) {
+            } else if (query.isEmpty() && !viewModel.isShowingDiscoverResults) {
                 allSearchResults = emptyList()
                 binding.cardResults.isVisible = false
                 binding.layoutNoResults.isVisible = false
@@ -352,6 +372,12 @@ class EnhancedSearchActivity : BaseActivity() {
             val query = binding.etSearch.text?.toString()?.trim() ?: ""
             if (query.isEmpty() && content.isNotEmpty()) {
                 showPopularContent()
+            }
+        }
+
+        viewModel.popularPeople.observe(this) {
+            if (currentFilter == "person") {
+                updatePopularContent()
             }
         }
 
@@ -415,6 +441,7 @@ class EnhancedSearchActivity : BaseActivity() {
 
     private fun loadPopularContent() {
         viewModel.loadPopularContent()
+        viewModel.loadPopularPeople()
     }
 
     private fun navigateToDetails(item: Any) {

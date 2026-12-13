@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.movietime.R
 import com.example.movietime.databinding.FragmentTrendingBinding
 import com.example.movietime.ui.search.SearchAdapter
+import com.example.movietime.ui.search.EnhancedSearchActivity
 import com.example.movietime.ui.details.DetailsActivity
 import com.example.movietime.ui.details.TvDetailsActivity
 import com.example.movietime.data.model.MovieResult
@@ -39,6 +40,9 @@ class TrendingFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         setupRecyclerView()
         observeViewModel()
+        binding.fabTrendingSearch.setOnClickListener {
+            startActivity(Intent(requireContext(), EnhancedSearchActivity::class.java))
+        }
     }
 
     private fun setupRecyclerView() {

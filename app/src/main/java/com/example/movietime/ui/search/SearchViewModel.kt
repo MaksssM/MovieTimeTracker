@@ -57,6 +57,26 @@ class SearchViewModel @Inject constructor(
     private val _filterType = MutableLiveData<FilterType>(FilterType.ALL)
     val filterType: LiveData<FilterType> = _filterType
 
+    /**
+     * True while the currently emitted results come from advanced-filter
+     * discover (which ignores the search text query). The UI uses this to
+     * show discover results even when the query field is empty.
+     */
+    private var _showingDiscoverResults = false
+    val isShowingDiscoverResults: Boolean get() = _showingDiscoverResults
+
+    fun clearDiscoverMode() {
+        _showingDiscoverResults = false
+    }
+
+    /**
+     * Syncs the media type selected via the search tabs for later discover
+     * calls, without re-emitting stale text-search results.
+     */
+    fun syncTabFilter(type: FilterType) {
+        _filterType.value = type
+    }
+
     private val _sortByRating = MutableLiveData<Boolean>(false)
     @Suppress("unused")
     val sortByRating: LiveData<Boolean> = _sortByRating
@@ -215,6 +235,7 @@ class SearchViewModel @Inject constructor(
     private var searchJob: kotlinx.coroutines.Job? = null
 
     fun searchMulti(query: String, loadMore: Boolean = false) {
+        _showingDiscoverResults = false
         if (query.isBlank()) {
             searchJob?.cancel()
             _searchResult.value = emptyList()
@@ -332,6 +353,7 @@ class SearchViewModel @Inject constructor(
     }
 
     fun searchPeopleOnly(query: String, loadMore: Boolean = false) {
+        if (!loadMore) _showingDiscoverResults = false
         if (query.isBlank()) {
             searchJob?.cancel()
             _searchResult.value = emptyList()
@@ -360,6 +382,8 @@ class SearchViewModel @Inject constructor(
                 
                 if (people.isEmpty()) {
                     isLastPage = true
+                    // Emit so the UI can show the "no results" state instead of a blank screen
+                    if (!loadMore) _searchResult.value = emptyList()
                 } else {
                     currentPage = reqPage
                     // People deduplication
@@ -930,14 +954,16 @@ class SearchViewModel @Inject constructor(
                 )
                 
                 lastSearchResults = results
+                _showingDiscoverResults = true
                 _searchResult.value = results
                 _errorMessage.value = null
-                
+
                 Log.d("SearchViewModel", "Discover returned ${results.size} results")
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Log.e("SearchViewModel", "Error discovering content", e)
+                _showingDiscoverResults = false
                 _searchResult.value = emptyList()
                 _errorMessage.value = appContext.getString(R.string.error_search_format, e.localizedMessage ?: e.message ?: "")
             } finally {

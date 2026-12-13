@@ -43,6 +43,28 @@ import javax.inject.Singleton
 
 import com.example.movietime.util.LanguageManager
 
+/**
+ * Pure mapping of a person-role filter to TMDB discover query params.
+ * Exactly one of the three is set: TMDB ANDs multiple with_* params, so
+ * sending both with_cast and with_crew for "any role" would require the
+ * person to be cast AND crew at once and return (almost) nothing.
+ */
+object DiscoverPersonParams {
+
+    data class Params(val withCast: String?, val withCrew: String?, val withPeople: String?)
+
+    fun forRole(personId: Int?, role: com.example.movietime.data.model.PersonRole): Params {
+        val id = personId?.toString() ?: return Params(null, null, null)
+        return when (role) {
+            com.example.movietime.data.model.PersonRole.ACTOR -> Params(id, null, null)
+            com.example.movietime.data.model.PersonRole.DIRECTOR,
+            com.example.movietime.data.model.PersonRole.WRITER,
+            com.example.movietime.data.model.PersonRole.PRODUCER -> Params(null, id, null)
+            com.example.movietime.data.model.PersonRole.ANY -> Params(null, null, id)
+        }
+    }
+}
+
 @Singleton
 class AppRepository @Inject constructor(
     private val api: TmdbApi,
@@ -931,29 +953,18 @@ class AppRepository @Inject constructor(
     ): List<MovieResult> {
         return try {
             val genresStr = genreIds?.joinToString(",")
-            
-            // Determine person filter based on role
-            val withCast = when (personRole) {
-                com.example.movietime.data.model.PersonRole.ACTOR -> personId?.toString()
-                com.example.movietime.data.model.PersonRole.ANY -> personId?.toString()
-                else -> null
-            }
-            val withCrew = when (personRole) {
-                com.example.movietime.data.model.PersonRole.DIRECTOR,
-                com.example.movietime.data.model.PersonRole.WRITER,
-                com.example.movietime.data.model.PersonRole.PRODUCER -> personId?.toString()
-                com.example.movietime.data.model.PersonRole.ANY -> personId?.toString()
-                else -> null
-            }
-            
+
+            val personParams = DiscoverPersonParams.forRole(personId, personRole)
+
             val response = api.discoverMovies(
                 apiKey = apiKey,
                 language = languageManager.getApiLanguage(),
                 page = page,
                 sortBy = sortBy,
                 withGenres = genresStr,
-                withCast = withCast,
-                withCrew = withCrew,
+                withCast = personParams.withCast,
+                withCrew = personParams.withCrew,
+                withPeople = personParams.withPeople,
                 withCompanies = companyId?.toString(),
                 voteAverageGte = minRating,
                 voteAverageLte = maxRating,
@@ -990,28 +1001,17 @@ class AppRepository @Inject constructor(
                 .replace("title.desc", "name.desc")
                 .replace("primary_release_date", "first_air_date")
             
-            // Determine person filter based on role (same logic as discoverMovies)
-            val withCast = when (personRole) {
-                com.example.movietime.data.model.PersonRole.ACTOR -> personId?.toString()
-                com.example.movietime.data.model.PersonRole.ANY -> personId?.toString()
-                else -> null
-            }
-            val withCrew = when (personRole) {
-                com.example.movietime.data.model.PersonRole.DIRECTOR,
-                com.example.movietime.data.model.PersonRole.WRITER,
-                com.example.movietime.data.model.PersonRole.PRODUCER -> personId?.toString()
-                com.example.movietime.data.model.PersonRole.ANY -> personId?.toString()
-                else -> null
-            }
-            
+            val personParams = DiscoverPersonParams.forRole(personId, personRole)
+
             val response = api.discoverTvShows(
                 apiKey = apiKey,
                 language = languageManager.getApiLanguage(),
                 page = page,
                 sortBy = tvSortBy,
                 withGenres = genresStr,
-                withCast = withCast,
-                withCrew = withCrew,
+                withCast = personParams.withCast,
+                withCrew = personParams.withCrew,
+                withPeople = personParams.withPeople,
                 withCompanies = companyId?.toString(),
                 voteAverageGte = minRating,
                 voteAverageLte = maxRating,

@@ -6,6 +6,8 @@ import com.example.movietime.data.api.TmdbApi
 import com.example.movietime.data.db.WatchedItem
 import com.example.movietime.data.model.Genre
 import com.example.movietime.data.model.MovieResult
+import com.example.movietime.data.model.Person
+import com.example.movietime.data.model.PersonRole
 import com.example.movietime.data.model.TvShowResult
 import com.example.movietime.data.repository.AppRepository
 import com.example.movietime.util.LanguageManager
@@ -25,8 +27,11 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.mockito.kotlin.any
+import org.mockito.kotlin.anyOrNull
+import org.mockito.kotlin.argumentCaptor
 import org.mockito.kotlin.eq
 import org.mockito.kotlin.mock
+import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -263,6 +268,96 @@ class SearchViewModelTest {
 
         viewModel.clearSearchHistory()
         assertEquals(0, viewModel.searchHistory.value?.size)
+    }
+
+    private suspend fun stubInitDependencies() {
+        whenever(repository.getAllGenres()).thenReturn(emptyList())
+        whenever(repository.getAllSeenItemIds()).thenReturn(emptyList())
+        whenever(repository.getWatchedItemsSync()).thenReturn(emptyList())
+        whenever(repository.getPlannedItemsSync()).thenReturn(emptyList())
+        whenever(repository.getWatchingItemsSync()).thenReturn(emptyList())
+    }
+
+    @Test
+    fun searchPeopleOnly_success_emitsPeopleResults() = runTest {
+        stubInitDependencies()
+        val brad = Person(id = 287, name = "Brad Pitt", profilePath = "/p.jpg", knownForDepartment = "Acting")
+        whenever(repository.searchPeople(eq("Brad"), eq(1))).thenReturn(listOf(brad))
+
+        initViewModel()
+        viewModel.searchPeopleOnly("Brad")
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(1, viewModel.searchResult.value?.size)
+        assertTrue(viewModel.searchResult.value?.first() is Person)
+        assertFalse(viewModel.isShowingDiscoverResults)
+    }
+
+    @Test
+    fun searchPeopleOnly_noResults_emitsEmptyListSoUiCanShowNoResults() = runTest {
+        stubInitDependencies()
+        whenever(repository.searchPeople(eq("Nobody"), eq(1))).thenReturn(emptyList())
+
+        initViewModel()
+        assertEquals(null, viewModel.searchResult.value)
+
+        viewModel.searchPeopleOnly("Nobody")
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // Must be an emitted empty list (not null): the UI relies on the
+        // emission to switch to the "no results" state.
+        assertNotNull(viewModel.searchResult.value)
+        assertEquals(0, viewModel.searchResult.value?.size)
+    }
+
+    @Test
+    fun discoverWithFilters_setsDiscoverMode_textSearchClearsIt() = runTest {
+        stubInitDependencies()
+        val movie = createMovie(1, "Inception", 8.8f)
+        whenever(
+            repository.discoverByFilters(
+                any(), anyOrNull(), anyOrNull(), any<PersonRole>(),
+                anyOrNull(), anyOrNull(), anyOrNull(), anyOrNull(), any<String>(), any()
+            )
+        ).thenReturn(listOf(movie))
+        whenever(repository.searchMultiLanguage(eq("Inc"), eq(1))).thenReturn(listOf(movie))
+
+        initViewModel()
+        viewModel.discoverWithFilters()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertTrue(viewModel.isShowingDiscoverResults)
+        assertEquals(1, viewModel.searchResult.value?.size)
+
+        viewModel.searchMulti("Inc")
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertFalse(viewModel.isShowingDiscoverResults)
+    }
+
+    @Test
+    fun discoverWithFilters_usesSyncedTabMediaTypeAndSelectedGenres() = runTest {
+        stubInitDependencies()
+        whenever(
+            repository.discoverByFilters(
+                any(), anyOrNull(), anyOrNull(), any<PersonRole>(),
+                anyOrNull(), anyOrNull(), anyOrNull(), anyOrNull(), any<String>(), any()
+            )
+        ).thenReturn(listOf(createMovie(1, "Inception", 8.8f)))
+
+        initViewModel()
+        viewModel.syncTabFilter(SearchViewModel.FilterType.MOVIES)
+        viewModel.toggleGenre(Genre(28, "Action"))
+        viewModel.discoverWithFilters()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val mediaTypeCaptor = argumentCaptor<String>()
+        val genreCaptor = argumentCaptor<List<Int>>()
+        verify(repository).discoverByFilters(
+            mediaTypeCaptor.capture(), genreCaptor.capture(), anyOrNull(), any<PersonRole>(),
+            anyOrNull(), anyOrNull(), anyOrNull(), anyOrNull(), any<String>(), any()
+        )
+        assertEquals("movie", mediaTypeCaptor.firstValue)
+        assertEquals(listOf(28), genreCaptor.firstValue)
     }
 
     @Test

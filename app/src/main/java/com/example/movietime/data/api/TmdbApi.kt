@@ -192,6 +192,7 @@ interface TmdbApi {
         @Query("with_genres") withGenres: String? = null,
         @Query("with_cast") withCast: String? = null,
         @Query("with_crew") withCrew: String? = null,
+        @Query("with_people") withPeople: String? = null,
         @Query("with_companies") withCompanies: String? = null,
         @Query("vote_average.gte") voteAverageGte: Float? = null,
         @Query("vote_average.lte") voteAverageLte: Float? = null,
