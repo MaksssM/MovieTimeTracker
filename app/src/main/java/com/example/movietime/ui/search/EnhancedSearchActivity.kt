@@ -107,6 +107,9 @@ class EnhancedSearchActivity : BaseActivity() {
     private fun setupToolbar() {
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        // Toolbar is back-navigation only; the descriptive Display heading
+        // below it is the screen header (Phase 3.1).
+        supportActionBar?.title = ""
         binding.toolbar.setNavigationOnClickListener { finish() }
     }
 

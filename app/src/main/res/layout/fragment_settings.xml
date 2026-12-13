@@ -16,16 +16,8 @@
         android:padding="@dimen/spacing_20"
         android:paddingBottom="100dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/settings_title"
-            android:textColor="@color/text_primary"
-            android:textSize="32sp"
-            android:textStyle="bold"
-            android:fontFamily="@font/montserrat_semibold"
-            android:tag="font_heading"
-            android:layout_marginBottom="@dimen/spacing_24" />
+        <!-- Screen title is the pinned MainActivity toolbar (nav label);
+             no in-content duplicate heading (Phase 3.1). -->
 
         <!-- ═══════════════════════════════════════════════════════════════ -->
         <!-- GENERAL SECTION -->

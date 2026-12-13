@@ -68,6 +68,9 @@ class PersonDetailsActivity : BaseActivity() {
 
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        // Toolbar is back-navigation only; the person's name is the in-content
+        // Display header under the photo (Phase 3.1, same pattern as Details).
+        supportActionBar?.title = ""
         binding.toolbar.setNavigationOnClickListener { finish() }
 
         setupRecyclerViews()
@@ -113,7 +116,6 @@ class PersonDetailsActivity : BaseActivity() {
         lifecycleScope.launch {
             viewModel.personDetails.collect { person ->
                 person?.let {
-                    supportActionBar?.title = it.name
                     binding.tvName.text = it.name
 
                     // Photo — tint the ambient glow + status bar from its palette

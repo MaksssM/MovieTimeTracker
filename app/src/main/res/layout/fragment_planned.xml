@@ -36,11 +36,12 @@
                     android:layout_height="24dp"
                     android:layout_gravity="center"
                     android:src="@drawable/ic_bookmark_24"
-                    app:tint="#E4E4E7"
+                    app:tint="@color/black"
                     android:contentDescription="@null" />
 
             </FrameLayout>
 
+            <!-- Context row only: screen title lives in the pinned toolbar (Phase 3.1) -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -48,22 +49,11 @@
                 android:orientation="vertical"
                 android:layout_marginStart="14dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/planned"
-                    android:textSize="22sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/text_primary"
-                    android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
-
                 <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/planned_content_desc"
-
-                    android:textColor="@color/text_secondary"
-                    android:layout_marginTop="2dp" />
+                    android:textColor="@color/text_secondary" />
 
             </LinearLayout>
 
@@ -279,7 +269,7 @@
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:src="@drawable/ic_search"
-                        app:tint="#E4E4E7"
+                        app:tint="@color/text_hint"
                         android:contentDescription="@string/search_hint" />
 
                     <EditText style="@style/TextAppearance.MovieTime.Label"

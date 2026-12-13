@@ -41,6 +41,7 @@
 
             </FrameLayout>
 
+            <!-- Context row only: screen title lives in the pinned toolbar (Phase 3.1) -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -48,22 +49,11 @@
                 android:orientation="vertical"
                 android:layout_marginStart="14dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/nav_watching"
-                    android:textSize="22sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/text_primary"
-                    android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
-
                 <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/watching_movies"
-
-                    android:textColor="@color/text_secondary"
-                    android:layout_marginTop="2dp" />
+                    android:textColor="@color/text_secondary" />
 
             </LinearLayout>
 
