@@ -8,17 +8,17 @@
     android:background="@drawable/bg_main_premium"
     android:padding="@dimen/spacing_16">
 
+    <!-- Section heading for the discover chips below (screen title is the toolbar) -->
     <TextView
         android:id="@+id/tvDiscoverTitle"
+        style="@style/TextAppearance.MovieTime.Display"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/collections_discover_title"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:textColor="@color/on_surface"
+        android:tag="font_heading_bold"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginTop="40dp"/>
+        android:layout_marginTop="@dimen/spacing_8"/>
 
     
     <HorizontalScrollView
@@ -104,13 +104,6 @@
             tools:listitem="@layout/item_smart_collection"
             tools:itemCount="3" />
     </LinearLayout>
-
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        app:layout_constraintTop_toTopOf="parent"
-        android:visibility="gone"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvCollections"
