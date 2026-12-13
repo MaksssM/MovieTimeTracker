@@ -77,7 +77,7 @@
                     app:checkedIcon="@drawable/ic_check_circle"
                     app:checkedIconTint="@color/text_primary"
                     app:chipIconTint="@color/text_primary"
-                    style="@style/Widget.MaterialComponents.Chip.Filter" />
+                    style="@style/Widget.MovieTime.Chip.Filter" />
             </RelativeLayout>
 
             <!-- TV Show Info Card with gradient -->
@@ -111,7 +111,8 @@
                             android:layout_height="90dp"
                             android:scaleType="centerCrop"
                             android:background="#2A2A3E"
-                            tools:src="@tools:sample/backgrounds/scenic" />
+                            tools:src="@tools:sample/backgrounds/scenic"
+            android:contentDescription="@null" />
                     </com.google.android.material.card.MaterialCardView>
 
                     <LinearLayout
@@ -373,7 +374,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnRetry"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    style="@style/Widget.MovieTime.Button.Text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_8"
@@ -427,7 +428,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCancel"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/Widget.MovieTime.Button.Outlined"
                 android:layout_width="0dp"
                 android:layout_height="56dp"
                 android:layout_weight="1"

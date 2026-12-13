@@ -144,9 +144,10 @@
                 android:id="@+id/btnAdvancedFilters"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:background="@drawable/bg_filter_chip_normal"
+                android:background="@drawable/ripple_filter_chip"
                 android:paddingHorizontal="@dimen/spacing_16"
                 android:paddingVertical="@dimen/spacing_8"
                 android:layout_marginBottom="@dimen/spacing_16"
@@ -275,9 +276,10 @@
                         android:id="@+id/btnSort"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:minHeight="48dp"
                         android:layout_marginTop="10dp"
                         android:orientation="horizontal"
-                        android:background="@drawable/bg_filter_chip_normal"
+                        android:background="@drawable/ripple_filter_chip"
                         android:paddingHorizontal="@dimen/spacing_12"
                         android:paddingVertical="7dp"
                         android:gravity="center_vertical"
@@ -347,6 +349,9 @@
                         android:id="@+id/btnClearHistory"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:gravity="center_vertical"
+                        android:background="?attr/selectableItemBackgroundBorderless"
                         android:text="@string/clear_history"
                         android:textColor="@color/text_primary"
 
@@ -408,51 +413,15 @@
 
             </LinearLayout>
 
-            <!-- No Results State -->
-            <LinearLayout
+            <!-- No Results State (shared component; configured in EnhancedSearchActivity) -->
+            <include
                 android:id="@+id/layoutNoResults"
+                layout="@layout/view_empty_state"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="center"
                 android:layout_marginTop="48dp"
                 android:visibility="gone"
-                tools:visibility="gone">
-
-                <FrameLayout
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:background="@drawable/bg_icon_glow_primary">
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_search_24"
-                        app:tint="@android:color/white"
-                        android:contentDescription="@null" />
-                </FrameLayout>
-
-                <TextView style="@style/TextAppearance.MovieTime.Body"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_20"
-                    android:text="@string/no_results"
-                    android:textColor="@color/text_primary"
-
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvNoResultsHint"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_8"
-                    android:text="@string/try_different_query"
-                    android:textColor="@color/text_hint"
-                    android:textSize="14sp"
-                    android:gravity="center" />
-
-            </LinearLayout>
+                tools:visibility="gone" />
 
             <!-- Loading Indicator -->
             <LinearLayout

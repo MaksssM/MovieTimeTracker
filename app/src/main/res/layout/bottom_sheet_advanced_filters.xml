@@ -160,7 +160,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipRoleAny"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/role_any"
@@ -168,28 +168,28 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipRoleActor"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/role_actor" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipRoleDirector"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/role_director" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipRoleWriter"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/role_writer" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipRoleProducer"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/role_producer" />
@@ -385,7 +385,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnResetFilters"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    style="@style/Widget.MovieTime.Button.Outlined"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_weight="1"
@@ -397,7 +397,6 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnApplyFilters"
-                    style="@style/Widget.MaterialComponents.Button"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_weight="1"

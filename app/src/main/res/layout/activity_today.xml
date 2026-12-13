@@ -60,9 +60,9 @@
 
                         <ImageButton
                             android:id="@+id/btnBack"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
-                            android:background="@drawable/bg_button_circle_glass"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/ripple_circle_glass"
                             android:src="@drawable/ic_arrow_back_24"
                             app:tint="@color/text_primary"
                             android:contentDescription="@string/back" />
@@ -96,9 +96,9 @@
 
                         <ImageButton
                             android:id="@+id/btnRefresh"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
-                            android:background="@drawable/bg_button_circle_glass"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/ripple_circle_glass"
                             android:src="@drawable/ic_refresh_24"
                             app:tint="@color/text_primary"
                             android:contentDescription="@string/refresh" />
@@ -149,7 +149,8 @@
                                         android:layout_height="24dp"
                                         android:layout_gravity="center"
                                         android:src="@drawable/ic_new_releases_24"
-                                        app:tint="@android:color/white" />
+                                        app:tint="@android:color/white"
+            android:contentDescription="@null" />
 
                                 </FrameLayout>
 
@@ -204,7 +205,8 @@
                                         android:layout_height="24dp"
                                         android:layout_gravity="center"
                                         android:src="@drawable/ic_movie_24"
-                                        app:tint="@android:color/white" />
+                                        app:tint="@android:color/white"
+            android:contentDescription="@null" />
 
                                 </FrameLayout>
 
@@ -259,7 +261,8 @@
                                         android:layout_height="24dp"
                                         android:layout_gravity="center"
                                         android:src="@drawable/ic_calendar_24"
-                                        app:tint="@android:color/white" />
+                                        app:tint="@android:color/white"
+            android:contentDescription="@null" />
 
                                 </FrameLayout>
 
@@ -507,44 +510,15 @@
 
                 </LinearLayout>
 
-                <!-- Empty State -->
-                <LinearLayout
+                <!-- Empty State (shared component; bare-icon variant configured in TodayActivity) -->
+                <include
                     android:id="@+id/emptyState"
+                    layout="@layout/view_empty_state"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:padding="48dp"
                     android:layout_marginTop="48dp"
                     android:visibility="gone"
-                    tools:visibility="gone">
-
-                    <ImageView
-                        android:layout_width="120dp"
-                        android:layout_height="120dp"
-                        android:src="@drawable/ic_today_empty"
-                        android:alpha="0.5" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_24"
-                        android:text="@string/today_empty_title"
-                        android:textColor="@color/text_primary"
-                        android:textSize="18sp"
-                        android:textStyle="bold"
-                        android:gravity="center" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_8"
-                        android:text="@string/today_empty_description"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="14sp"
-                        android:gravity="center" />
-
-                </LinearLayout>
+                    tools:visibility="gone" />
 
             </LinearLayout>
 

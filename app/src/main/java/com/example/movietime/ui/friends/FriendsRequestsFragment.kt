@@ -45,6 +45,7 @@ class FriendsRequestsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         
         layoutEmpty = view.findViewById(R.id.layoutEmpty)
+        setupEmptyState()
         titleIncoming = view.findViewById(R.id.titleIncoming)
         recyclerIncoming = view.findViewById(R.id.recyclerIncoming)
         titleRecommendations = view.findViewById(R.id.titleRecommendations)
@@ -52,6 +53,25 @@ class FriendsRequestsFragment : Fragment() {
         
         setupRecyclerViews()
         observeData()
+    }
+
+    private fun setupEmptyState() {
+        // Shared empty-state component (glow icon variant, title only)
+        layoutEmpty.findViewById<android.view.View>(R.id.layoutEmptyIcon).background =
+            androidx.core.content.ContextCompat.getDrawable(requireContext(), R.drawable.bg_icon_glow_accent)
+        layoutEmpty.findViewById<android.widget.ImageView>(R.id.ivEmptyIcon).apply {
+            setImageResource(R.drawable.ic_notifications_24)
+            androidx.core.widget.ImageViewCompat.setImageTintList(
+                this,
+                android.content.res.ColorStateList.valueOf(0x60FFFFFF.toInt())
+            )
+        }
+        layoutEmpty.findViewById<android.widget.TextView>(R.id.tvEmptyTitle).apply {
+            text = getString(R.string.no_requests)
+            setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.text_secondary))
+        }
+        layoutEmpty.findViewById<android.widget.TextView>(R.id.tvEmptyMessage).isVisible = false
+        layoutEmpty.findViewById<android.view.View>(R.id.btnEmptyAction).isVisible = false
     }
 
     private fun setupRecyclerViews() {

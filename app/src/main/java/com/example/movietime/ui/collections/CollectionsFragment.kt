@@ -40,9 +40,19 @@ class CollectionsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         
         setupRecyclerView()
+        setupEmptyState()
         setupSmartRecyclerView()
         setupObservers()
         setupClickListeners()
+    }
+
+    private fun setupEmptyState() {
+        binding.tvEmptyState.apply {
+            layoutEmptyIcon.isVisible = false
+            tvEmptyTitle.text = getString(com.example.movietime.R.string.no_collections)
+            tvEmptyMessage.isVisible = false
+            btnEmptyAction.isVisible = false
+        }
     }
 
     private fun setupRecyclerView() {
@@ -81,7 +91,7 @@ class CollectionsFragment : Fragment() {
     private fun setupObservers() {
         viewModel.collections.observe(viewLifecycleOwner) { collections ->
             adapter.submitList(collections)
-            binding.tvEmptyState.isVisible = collections.isEmpty()
+            binding.tvEmptyState.root.isVisible = collections.isEmpty()
             binding.rvCollections.isVisible = collections.isNotEmpty()
         }
 

@@ -35,7 +35,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:scaleType="centerCrop"
-                    tools:background="@color/primary" />
+                    tools:background="@color/primary"
+            android:contentDescription="@null" />
 
                 <!-- NEW badge -->
                 <TextView
@@ -63,7 +64,8 @@
                     android:padding="@dimen/spacing_4"
                     app:tint="@android:color/white"
                     android:visibility="gone"
-                    tools:visibility="visible" />
+                    tools:visibility="visible"
+            android:contentDescription="@null" />
 
             </FrameLayout>
 
@@ -110,7 +112,8 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_calendar_24"
-                    app:tint="@color/text_hint" />
+                    app:tint="@color/text_hint"
+            android:contentDescription="@null" />
 
                 <TextView style="@style/TextAppearance.MovieTime.Caption"
                     android:id="@+id/tvAirDate"
@@ -128,9 +131,9 @@
         <!-- Action button -->
         <ImageButton
             android:id="@+id/btnAction"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:background="@drawable/bg_button_circle_glass"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/ripple_circle_glass"
             android:src="@drawable/ic_play_24"
             app:tint="@color/primary"
             android:contentDescription="@string/play" />

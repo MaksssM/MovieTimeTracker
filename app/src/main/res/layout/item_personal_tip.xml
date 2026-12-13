@@ -31,7 +31,8 @@
                 android:layout_height="24dp"
                 android:layout_gravity="center"
                 app:tint="@android:color/white"
-                tools:src="@drawable/ic_lightbulb_24" />
+                tools:src="@drawable/ic_lightbulb_24"
+            android:contentDescription="@null" />
 
         </FrameLayout>
 
@@ -70,10 +71,10 @@
         <!-- Action button -->
         <ImageButton
             android:id="@+id/btnAction"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:layout_marginStart="@dimen/spacing_8"
-            android:background="@drawable/bg_button_circle_accent"
+            android:background="@drawable/ripple_circle_accent"
             android:src="@drawable/ic_arrow_forward_24"
             app:tint="@android:color/white"
             android:contentDescription="@string/open" />

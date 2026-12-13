@@ -70,7 +70,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnPrevMonth"
-                            style="@style/Widget.Material3.Button.IconButton"
+                            style="@style/Widget.MovieTime.IconButton"
                             android:layout_width="38dp"
                             android:layout_height="38dp"
                             android:background="@drawable/bg_quick_action_glass"
@@ -99,7 +99,7 @@
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/btnToday"
-                                style="@style/Widget.Material3.Button.TextButton"
+                                style="@style/Widget.MovieTime.Button.Text"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:minHeight="0dp"
@@ -120,7 +120,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnNextMonth"
-                            style="@style/Widget.Material3.Button.IconButton"
+                            style="@style/Widget.MovieTime.IconButton"
                             android:layout_width="38dp"
                             android:layout_height="38dp"
                             android:background="@drawable/bg_quick_action_glass"
@@ -343,50 +343,15 @@
                 android:layout_marginTop="@dimen/spacing_8"
                 tools:listitem="@layout/item_calendar_event" />
 
-            <!-- Empty State -->
-            <LinearLayout
+            <!-- Empty State (shared component; configured in CalendarFragment) -->
+            <include
                 android:id="@+id/layoutEmpty"
+                layout="@layout/view_empty_state"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="48dp"
-                android:orientation="vertical"
-                android:gravity="center"
                 android:visibility="gone"
-                tools:visibility="gone">
-
-                <FrameLayout
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:background="@drawable/bg_icon_glow_primary">
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_calendar_24"
-                        app:tint="@android:color/white"
-                        android:contentDescription="@string/empty_calendar" />
-
-                </FrameLayout>
-
-                <TextView style="@style/TextAppearance.MovieTime.Body"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/no_releases"
-
-                    android:textColor="@color/text_primary"
-                    android:layout_marginTop="@dimen/spacing_20"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/check_back_later"
-                    android:textSize="14sp"
-                    android:textColor="@color/text_hint"
-                    android:layout_marginTop="@dimen/spacing_8" />
-
-            </LinearLayout>
+                tools:visibility="gone" />
 
         </LinearLayout>
 

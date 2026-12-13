@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Shared empty-state component (Stage 2), generalized from the Planned screen
+  empty state: framed icon + title + message + optional primary action.
+  Usage: <include layout="@layout/view_empty_state" android:id="@+id/layoutEmpty" ... />
+  The <include> id overrides the root id, so existing visibility toggles keep
+  working; children are reached as binding.layoutEmpty.tvEmptyTitle etc.
+  (or findViewById within the included root for non-ViewBinding screens).
+  Dynamic bits (icon/message/button) are configured from code per screen.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="@dimen/spacing_32">
+
+    <FrameLayout
+        android:id="@+id/layoutEmptyIcon"
+        android:layout_width="88dp"
+        android:layout_height="88dp"
+        android:layout_marginBottom="@dimen/spacing_20"
+        android:background="@drawable/bg_icon_3d_accent">
+
+        <ImageView
+            android:id="@+id/ivEmptyIcon"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            tools:src="@drawable/ic_bookmark_24" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvEmptyTitle"
+        style="@style/TextAppearance.MovieTime.SectionTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spacing_8"
+        android:gravity="center"
+        android:textColor="@color/text_primary"
+        tools:text="Нет запланированного контента" />
+
+    <TextView
+        android:id="@+id/tvEmptyMessage"
+        style="@style/TextAppearance.MovieTime.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spacing_24"
+        android:gravity="center"
+        android:textColor="@color/text_secondary"
+        android:visibility="gone"
+        tools:text="Добавьте что-нибудь в список"
+        tools:visibility="visible" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnEmptyAction"
+        style="@style/Widget.MovieTime.Button"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:visibility="gone"
+        app:icon="@drawable/ic_search_24"
+        app:iconGravity="textStart"
+        app:iconPadding="@dimen/spacing_8"
+        tools:text="Просмотреть контент"
+        tools:visibility="visible" />
+
+</LinearLayout>

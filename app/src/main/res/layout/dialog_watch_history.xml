@@ -131,7 +131,7 @@
                     app:cornerRadius="@dimen/radius_16"
                     app:icon="@drawable/ic_replay_24"
                     app:iconTint="@android:color/white"
-                    style="@style/Widget.Material3.Button" />
+                    style="@style/Widget.MovieTime.Button" />
 
             </LinearLayout>
 

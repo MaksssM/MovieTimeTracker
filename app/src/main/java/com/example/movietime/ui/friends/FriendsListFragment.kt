@@ -41,9 +41,33 @@ class FriendsListFragment : Fragment() {
         
         recyclerFriends = view.findViewById(R.id.recyclerFriends)
         layoutEmpty = view.findViewById(R.id.layoutEmpty)
+        setupEmptyState()
         
         setupRecyclerView()
         observeData()
+    }
+
+    private fun setupEmptyState() {
+        // Shared empty-state component (glow icon variant)
+        layoutEmpty.findViewById<android.view.View>(R.id.layoutEmptyIcon).background =
+            androidx.core.content.ContextCompat.getDrawable(requireContext(), R.drawable.bg_icon_glow_accent)
+        layoutEmpty.findViewById<android.widget.ImageView>(R.id.ivEmptyIcon).apply {
+            setImageResource(R.drawable.ic_groups_24)
+            androidx.core.widget.ImageViewCompat.setImageTintList(
+                this,
+                android.content.res.ColorStateList.valueOf(0x60FFFFFF.toInt())
+            )
+        }
+        layoutEmpty.findViewById<android.widget.TextView>(R.id.tvEmptyTitle).apply {
+            text = getString(R.string.no_friends_yet)
+            setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.text_secondary))
+        }
+        layoutEmpty.findViewById<android.widget.TextView>(R.id.tvEmptyMessage).apply {
+            text = getString(R.string.find_friends_hint)
+            setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.text_hint))
+            isVisible = true
+        }
+        layoutEmpty.findViewById<android.view.View>(R.id.btnEmptyAction).isVisible = false
     }
 
     private fun setupRecyclerView() {

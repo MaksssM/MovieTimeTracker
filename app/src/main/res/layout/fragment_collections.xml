@@ -122,25 +122,23 @@
         app:layout_constraintBottom_toBottomOf="parent"
         android:layout_marginTop="@dimen/spacing_16"/>
 
-    <TextView
+    <!-- Empty state (shared component; configured in CollectionsFragment) -->
+    <include
         android:id="@+id/tvEmptyState"
+        layout="@layout/view_empty_state"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/no_collections"
-        android:textColor="@color/on_surface_variant"
         app:layout_constraintTop_toBottomOf="@id/layoutSmart"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fabCreateCollection"
+        android:id="@+id/fabCreateCollection" style="@style/Widget.MovieTime.FAB"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:src="@android:drawable/ic_input_add"
         android:layout_margin="@dimen/spacing_16"
-        app:tint="@color/background"
-        app:backgroundTint="@color/primary_container"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 

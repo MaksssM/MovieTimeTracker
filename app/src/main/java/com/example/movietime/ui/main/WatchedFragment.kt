@@ -72,11 +72,31 @@ class WatchedFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         setupRecyclerView()
+        setupEmptyState()
         setupTabs()
         setupSortAndSearch()
         observeViewModel()
         loadData()
         animateEntrance()
+    }
+
+    private fun setupEmptyState() {
+        binding.layoutEmpty.apply {
+            layoutEmptyIcon.background = androidx.core.content.ContextCompat.getDrawable(
+                requireContext(), com.example.movietime.R.drawable.bg_icon_3d_primary
+            )
+            ivEmptyIcon.setImageResource(com.example.movietime.R.drawable.ic_movie)
+            androidx.core.widget.ImageViewCompat.setImageTintList(
+                ivEmptyIcon,
+                android.content.res.ColorStateList.valueOf(0xFFA1A1AA.toInt())
+            )
+            tvEmptyTitle.text = getString(com.example.movietime.R.string.no_watched_content)
+            tvEmptyMessage.apply {
+                text = getString(com.example.movietime.R.string.start_watching_hint)
+                isVisible = true
+            }
+            btnEmptyAction.isVisible = false
+        }
     }
 
     private fun animateEntrance() {
@@ -372,7 +392,7 @@ class WatchedFragment : Fragment() {
         filteredItems = applySorting(filteredItems)
 
         contentAdapter.updateItems(filteredItems)
-        binding.layoutEmpty.isVisible = filteredItems.isEmpty()
+        binding.layoutEmpty.root.isVisible = filteredItems.isEmpty()
         binding.rvWatchedItems.scrollToPosition(0)
         binding.rvWatchedItems.scheduleLayoutAnimation()
     }

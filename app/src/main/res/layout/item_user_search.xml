@@ -65,7 +65,9 @@
         </LinearLayout>
 
         <!-- Add friend button -->
-        <com.google.android.material.button.MaterialButton style="@style/TextAppearance.MovieTime.SectionSubtitle"
+        <com.google.android.material.button.MaterialButton style="@style/Widget.MovieTime.Button"
+            android:textSize="12sp"
+            android:textColor="@color/text_primary"
             android:id="@+id/btnAddFriend"
             android:layout_width="wrap_content"
             android:layout_height="38dp"

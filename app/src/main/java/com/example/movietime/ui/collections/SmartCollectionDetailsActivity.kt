@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.movietime.data.repository.AppRepository
@@ -64,6 +65,16 @@ class SmartCollectionDetailsActivity : BaseActivity() {
             adapter = this@SmartCollectionDetailsActivity.adapter
         }
 
+        binding.tvEmpty.apply {
+            layoutEmptyIcon.isVisible = false
+            tvEmptyTitle.isVisible = false
+            tvEmptyMessage.apply {
+                text = getString(com.example.movietime.R.string.smart_empty)
+                isVisible = true
+            }
+            btnEmptyAction.isVisible = false
+        }
+
         val smartId = intent.getStringExtra(EXTRA_SMART_ID)
         lifecycleScope.launch {
             try {
@@ -74,7 +85,7 @@ class SmartCollectionDetailsActivity : BaseActivity() {
                 ).firstOrNull { it.id == smartId }
 
                 if (smart == null) {
-                    binding.tvEmpty.visibility = View.VISIBLE
+                    binding.tvEmpty.root.visibility = View.VISIBLE
                     binding.rvItems.visibility = View.GONE
                     return@launch
                 }
@@ -85,7 +96,7 @@ class SmartCollectionDetailsActivity : BaseActivity() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                binding.tvEmpty.visibility = View.VISIBLE
+                binding.tvEmpty.root.visibility = View.VISIBLE
                 binding.rvItems.visibility = View.GONE
             }
         }

@@ -35,15 +35,14 @@
         android:padding="@dimen/spacing_16"
         tools:listitem="@layout/item_collection_movie" />
 
-    <TextView
+    <!-- Empty state (shared component; configured in SmartCollectionDetailsActivity) -->
+    <include
         android:id="@+id/tvEmpty"
+        layout="@layout/view_empty_state"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="48dp"
-        android:text="@string/smart_empty"
-        android:textColor="@color/text_secondary"
-        android:textSize="14sp"
         android:visibility="gone"
         tools:visibility="visible" />
 

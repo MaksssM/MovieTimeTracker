@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AnimationUtils
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.GridLayoutManager
@@ -49,8 +50,29 @@ class CalendarFragment : Fragment() {
         Log.d(TAG, "onViewCreated called")
 
         setupAdapters()
+        setupEmptyState()
         setupObservers()
         setupListeners()
+    }
+
+    private fun setupEmptyState() {
+        binding.layoutEmpty.apply {
+            layoutEmptyIcon.background = androidx.core.content.ContextCompat.getDrawable(
+                requireContext(), com.example.movietime.R.drawable.bg_icon_glow_primary
+            )
+            ivEmptyIcon.setImageResource(com.example.movietime.R.drawable.ic_calendar_24)
+            androidx.core.widget.ImageViewCompat.setImageTintList(
+                ivEmptyIcon,
+                android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE)
+            )
+            tvEmptyTitle.text = getString(com.example.movietime.R.string.no_releases)
+            tvEmptyMessage.apply {
+                text = getString(com.example.movietime.R.string.check_back_later)
+                setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), com.example.movietime.R.color.text_hint))
+                isVisible = true
+            }
+            btnEmptyAction.isVisible = false
+        }
     }
 
     private fun setupAdapters() {
@@ -106,10 +128,10 @@ class CalendarFragment : Fragment() {
 
         viewModel.events.observe(viewLifecycleOwner) { events ->
             if (events.isEmpty()) {
-                binding.layoutEmpty.visibility = View.VISIBLE
+                binding.layoutEmpty.root.visibility = View.VISIBLE
                 binding.rvCalendarEvents.visibility = View.GONE
             } else {
-                binding.layoutEmpty.visibility = View.GONE
+                binding.layoutEmpty.root.visibility = View.GONE
                 binding.rvCalendarEvents.visibility = View.VISIBLE
                 eventAdapter.submitEvents(events)
                 binding.rvCalendarEvents.scheduleLayoutAnimation()
@@ -134,7 +156,7 @@ class CalendarFragment : Fragment() {
 
         viewModel.error.observe(viewLifecycleOwner) { error ->
             if (error != null) {
-                binding.layoutEmpty.visibility = View.VISIBLE
+                binding.layoutEmpty.root.visibility = View.VISIBLE
             }
         }
     }

@@ -287,7 +287,32 @@ class WatchingFragment : Fragment() {
             startActivity(Intent(requireContext(), EnhancedSearchActivity::class.java))
         }
 
-        binding.btnBrowseContent.setOnClickListener {
+        // Shared empty-state component content (icon/texts/action);
+        // watching keeps its green identity tint on the shared button.
+        binding.layoutEmpty.apply {
+            layoutEmptyIcon.background = androidx.core.content.ContextCompat.getDrawable(
+                requireContext(), com.example.movietime.R.drawable.bg_icon_glow_success
+            )
+            ivEmptyIcon.setImageResource(com.example.movietime.R.drawable.ic_watching_24)
+            androidx.core.widget.ImageViewCompat.setImageTintList(
+                ivEmptyIcon,
+                android.content.res.ColorStateList.valueOf(0xFF10B981.toInt())
+            )
+            tvEmptyTitle.text = getString(com.example.movietime.R.string.no_watching_content)
+            tvEmptyMessage.apply {
+                text = getString(com.example.movietime.R.string.add_content_to_planned)
+                isVisible = true
+            }
+            btnEmptyAction.apply {
+                text = getString(com.example.movietime.R.string.browse_content)
+                backgroundTintList = android.content.res.ColorStateList.valueOf(0xFF059669.toInt())
+                setTextColor(android.graphics.Color.WHITE)
+                setIconTint(android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE))
+                isVisible = true
+            }
+        }
+
+        binding.layoutEmpty.btnEmptyAction.setOnClickListener {
             startActivity(Intent(requireContext(), EnhancedSearchActivity::class.java))
         }
     }
@@ -393,7 +418,7 @@ class WatchingFragment : Fragment() {
         viewModel.isLoading.observe(viewLifecycleOwner) { isLoading ->
             binding.layoutLoading.isVisible = isLoading
             binding.rvWatching.isVisible = !isLoading && (viewModel.watchingContent.value?.isNotEmpty() == true)
-            binding.layoutEmpty.isVisible = !isLoading && (viewModel.watchingContent.value?.isEmpty() == true)
+            binding.layoutEmpty.root.isVisible = !isLoading && (viewModel.watchingContent.value?.isEmpty() == true)
         }
     }
 
@@ -421,21 +446,21 @@ class WatchingFragment : Fragment() {
 
         if (filteredContent.isEmpty()) {
             binding.rvWatching.isVisible = false
-            binding.layoutEmpty.isVisible = true
+            binding.layoutEmpty.root.isVisible = true
         } else {
             binding.rvWatching.isVisible = true
-            binding.layoutEmpty.isVisible = false
+            binding.layoutEmpty.root.isVisible = false
             binding.rvWatching.scheduleLayoutAnimation()
         }
     }
 
     private fun showEmptyState() {
         binding.rvWatching.isVisible = false
-        binding.layoutEmpty.isVisible = true
+        binding.layoutEmpty.root.isVisible = true
     }
 
     private fun showContent() {
         binding.rvWatching.isVisible = true
-        binding.layoutEmpty.isVisible = false
+        binding.layoutEmpty.root.isVisible = false
     }
 }

@@ -76,34 +76,13 @@
         android:maxHeight="350dp"
         android:nestedScrollingEnabled="true"
         tools:listitem="@layout/item_user_search" />
-
-    <!-- Empty state -->
-    <LinearLayout
+    <!-- Empty state (shared component) -->
+    <include
         android:id="@+id/layoutEmpty"
+        layout="@layout/view_empty_state"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:padding="@dimen/spacing_24"
+        android:layout_height="match_parent"
         android:visibility="gone"
-        tools:visibility="visible">
-
-        <ImageView
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:src="@drawable/ic_search_24"
-            app:tint="@color/text_hint"
-            android:contentDescription="@null" />
-
-        <TextView
-            android:id="@+id/txtEmptyMessage"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_8"
-            android:text="@string/no_users_found"
-            android:textColor="@color/text_secondary"
-            android:textSize="14sp"
-            android:gravity="center" />
-    </LinearLayout>
+        tools:visibility="gone" />
 
 </LinearLayout>
