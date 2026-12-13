@@ -309,6 +309,8 @@ class SearchViewModel @Inject constructor(
                 
                 if (results.isEmpty()) {
                     isLastPage = true
+                    // Emit so the UI can show the "no results" state instead of a blank screen
+                    if (!loadMore) _searchResult.value = emptyList()
                 } else {
                     currentPage = reqPage
                     if (loadMore) {

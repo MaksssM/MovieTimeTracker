@@ -361,6 +361,23 @@ class SearchViewModelTest {
     }
 
     @Test
+    fun searchMulti_noResults_emitsEmptyListSoUiCanShowNoResults() = runTest {
+        stubInitDependencies()
+        whenever(repository.searchMultiLanguage(eq("zzzqqq"), eq(1))).thenReturn(emptyList())
+
+        initViewModel()
+        assertEquals(null, viewModel.searchResult.value)
+
+        viewModel.searchMulti("zzzqqq")
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // Must be an emitted empty list (not null): the UI relies on the
+        // emission to switch to the "no results" state.
+        assertNotNull(viewModel.searchResult.value)
+        assertEquals(0, viewModel.searchResult.value?.size)
+    }
+
+    @Test
     fun genres_toggleAndClear() = runTest {
         whenever(repository.getAllGenres()).thenReturn(emptyList())
         whenever(repository.getAllSeenItemIds()).thenReturn(emptyList())
