@@ -20,15 +20,16 @@
             android:elevation="0dp"
             android:stateListAnimator="@null"
             android:background="@android:color/transparent">
+            <!-- Phase 3.3: unified toolbar style; opaque background is the
+                 documented exception (pinned bar over scrolling fragments);
+                 title is set by NavigationUI from nav-graph labels. -->
             <com.google.android.material.appbar.MaterialToolbar
+                style="@style/Widget.MovieTime.Toolbar"
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
                 android:background="@color/background"
-                app:titleTextColor="?attr/colorOnSurface"
-                app:navigationIconTint="?attr/colorOnSurface"
                 app:titleCentered="true"
-                android:elevation="0dp"
                 android:title="@string/app_name" />
         </com.google.android.material.appbar.AppBarLayout>
 

@@ -10,9 +10,19 @@
     </style>
 
 
-    <style name="Widget.App.Toolbar" parent="Widget.MaterialComponents.Toolbar">
+    <!-- Phase 3.3: unified plain-toolbar style. Applied per-layout via style=
+         (NOT theme toolbarStyle) so collapsing hero toolbars stay untouched.
+         Title alignment (app:titleCentered) is deliberately NOT part of the
+         shared style: centered only where the screen already uses it
+         (MainActivity, Universes), start-aligned elsewhere. -->
+    <style name="Widget.MovieTime.Toolbar" parent="Widget.MaterialComponents.Toolbar">
         <item name="android:background">@android:color/transparent</item>
+        <item name="android:elevation">0dp</item>
+        <item name="elevation">0dp</item>
         <item name="titleTextColor">?attr/colorOnSurface</item>
+        <item name="subtitleTextColor">?attr/colorOnSurfaceVariant</item>
+        <item name="navigationIconTint">?attr/colorOnSurface</item>
+        <item name="titleTextAppearance">@style/TextAppearance.MovieTime.SectionTitle</item>
     </style>
 
 

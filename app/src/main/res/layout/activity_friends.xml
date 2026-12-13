@@ -32,14 +32,12 @@
 
         <!-- Toolbar -->
         <com.google.android.material.appbar.MaterialToolbar
+            style="@style/Widget.MovieTime.Toolbar"
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@android:color/transparent"
             app:navigationIcon="@drawable/ic_arrow_back_24"
-            app:navigationIconTint="?attr/colorOnSurface"
             app:title="@string/friends"
-            app:titleTextColor="?attr/colorOnSurface"
             app:titleCentered="false" />
 
         <!-- Not logged in state (shared component; configured in FriendsActivity) -->
