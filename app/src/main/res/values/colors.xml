@@ -32,13 +32,13 @@
 
     <!-- Readable semantic TEXT colors — adaptive per theme (values-night overrides) -->
     <color name="on_primary">#FFFFFFFF</color>
-    <color name="success_text">#FF15803D</color>
+    <color name="success_text">#FF166534</color>
     <color name="info_text">#FF2563EB</color>
-    <color name="rating_text">#FFB45309</color>
+    <color name="rating_text">#FF92400E</color>
     <color name="danger_text">#FFDC2626</color>
 
     <!-- Semantic colors (same in both themes) -->
-    <color name="success">#FF00C853</color>
+    <color name="success">#FF15803D</color>
     <color name="success_light">#FF92E7C5</color>
     <color name="error">#FFD32F2F</color>
     <color name="error_light">#FFFFDAD6</color>
@@ -56,15 +56,15 @@
     <color name="text_on_dark_secondary">#FFBFC5D4</color>
     <color name="text_on_dark_tertiary">#FF8D94A5</color>
     <color name="tertiary_text">#FF6E6B7B</color>
-    <color name="text_hint">#FF6E6B7B</color>
+    <color name="text_hint">#FF595964</color>
 
     <!-- Icons -->
     <color name="icon_tint">@color/on_surface</color>
     <color name="icon_tint_active">@color/primary</color>
 
     <!-- Outline / Border / Divider -->
-    <color name="outline">#FF79747E</color>
-    <color name="outline_variant">#FFCAC4D0</color>
+    <color name="outline">#FFA1A1AA</color>
+    <color name="outline_variant">#FFD4D4D8</color>
     <color name="border">@color/outline_variant</color>
     <color name="divider">#1F1B1B1F</color>
     <color name="divider_dark">@color/divider</color>
@@ -80,9 +80,9 @@
 
     <!-- Glass / Frosted (light variant) -->
     <color name="glass_background_dark">#F0FFFFFF</color>
-    <color name="glass_surface_low">#0A6366F1</color>
-    <color name="glass_surface_high">#146366F1</color>
-    <color name="glass_overlay">#0F6366F1</color>
+    <color name="glass_surface_low">#0A18181B</color>
+    <color name="glass_surface_high">#1418181B</color>
+    <color name="glass_overlay">#0F18181B</color>
     <color name="glass_border">#22CAC4D0</color>
     <color name="glass_stroke">#22CAC4D0</color>
 
@@ -99,7 +99,7 @@
     <color name="primary_variant">@color/primary_dark</color>
 
     <!-- Badges -->
-    <color name="movie_badge">#FF4A7FD4</color>
+    <color name="movie_badge">@color/accent_blue</color>
     <color name="tv_badge">#FF8B6FCC</color>
 
     <!-- Surface alpha overlays -->
@@ -114,9 +114,9 @@
     <color name="calendar_dot_start">@color/primary_container</color>
 
     <!-- Primary alpha overlays -->
-    <color name="primary_alpha_15">#267566E8</color>
-    <color name="primary_light_alpha_stroke">#33A99CFF</color>
-    <color name="primary_light_alpha_bg">#1AA99CFF</color>
+    <color name="primary_alpha_15">#1418181B</color>
+    <color name="primary_light_alpha_stroke">#2918181B</color>
+    <color name="primary_light_alpha_bg">#0F18181B</color>
     <color name="error_alpha_15">#26D32F2F</color>
 
     <!-- Gold / Rating -->
@@ -129,24 +129,24 @@
     <color name="details_background">@color/background</color>
     <color name="accent_primary">@color/primary</color>
     <color name="accent_primary_transparent">@color/primary_alpha_15</color>
-    <color name="poster_placeholder_dark">#FFE0D8EB</color>
+    <color name="poster_placeholder_dark">#FFE4E4E7</color>
     <color name="details_surface_transparent">#E6F5F3FA</color>
 
     <!-- Action colors -->
     <color name="action_planned">@color/primary</color>
-    <color name="action_planned_bg">#267566E8</color>
+    <color name="action_planned_bg">#1418181B</color>
     <color name="action_planned_stroke">@color/primary</color>
     <color name="action_watched">@color/success</color>
-    <color name="action_watched_bg">#2600C853</color>
+    <color name="action_watched_bg">#2615803D</color>
     <color name="action_watched_stroke">@color/success</color>
-    <color name="action_watching">#FF4A7FD4</color>
-    <color name="action_watching_bg">#264A7FD4</color>
+    <color name="action_watching">@color/accent_blue</color>
+    <color name="action_watching_bg">#262563EB</color>
     <color name="action_watching_stroke">@color/action_watching</color>
     <color name="action_collection">@color/secondary_container</color>
-    <color name="action_collection_bg">#2600B8D4</color>
+    <color name="action_collection_bg">#1418181B</color>
     <color name="action_collection_stroke">@color/action_collection</color>
-    <color name="action_share">#FF4A7FD4</color>
-    <color name="action_share_bg">#264A7FD4</color>
+    <color name="action_share">@color/accent_blue</color>
+    <color name="action_share_bg">#262563EB</color>
     <color name="action_share_stroke">@color/action_share</color>
     <color name="action_rate">@color/gold</color>
     <color name="action_rate_stroke">@color/gold</color>
@@ -184,13 +184,13 @@
     <color name="tab_text_inactive">#FF6E6B7B</color>
 
     <!-- Ripple -->
-    <color name="ripple_color">#336366F1</color>
+    <color name="ripple_color">#1F18181B</color>
 
     <!-- Status badges -->
-    <color name="status_watched">#2600C853</color>
-    <color name="status_planned">#267566E8</color>
-    <color name="status_watching">#264A7FD4</color>
-    <color name="status_search">#2600B8D4</color>
+    <color name="status_watched">#2615803D</color>
+    <color name="status_planned">#1418181B</color>
+    <color name="status_watching">#262563EB</color>
+    <color name="status_search">#1418181B</color>
 
     <!-- Home category cards — opaque per theme (no translucency wash) -->
     <color name="home_watched_bg">#F4F4F5</color>

@@ -103,4 +103,30 @@
     <color name="danger_text">#FFF87171</color>
     <color name="accent_light">#FFD4D4D8</color>
     <color name="accent_dark">#FF71717A</color>
+    <!-- Stage 0 (UI audit): night values for tokens that previously fell back
+         to light values. Refs to already-overridden tokens need no entry.
+
+         Intentionally identical in both themes (no night override needed):
+         black / white / transparent (constants), gold + rating_* refs (star
+         graphic), hero_* (tones for the always-dark hero card), error and
+         error_alpha_15 (same red works on both), social_accent family
+         (brand pink), tv_badge (graphic pill, white icon), accent_blue
+         (has its own night value above via the day file ref), and every
+         @color reference to a token overridden in this file. -->
+    <color name="success">#FF16A34A</color>
+    <color name="success_light">#FF14532D</color>
+    <color name="error_light">#FF450A0A</color>
+    <color name="primary_alpha_15">#14FFFFFF</color>
+    <color name="primary_light_alpha_bg">#0FFFFFFF</color>
+    <color name="primary_light_alpha_stroke">#29FFFFFF</color>
+    <color name="ripple_color">#33FFFFFF</color>
+    <color name="action_planned_bg">#14FFFFFF</color>
+    <color name="status_planned">#14FFFFFF</color>
+    <color name="action_watched_bg">#2616A34A</color>
+    <color name="status_watched">#2616A34A</color>
+    <color name="action_watching_bg">#267CA8FF</color>
+    <color name="status_watching">#267CA8FF</color>
+    <color name="action_share_bg">#267CA8FF</color>
+    <color name="action_collection_bg">#14FFFFFF</color>
+    <color name="status_search">#14FFFFFF</color>
 </resources>
