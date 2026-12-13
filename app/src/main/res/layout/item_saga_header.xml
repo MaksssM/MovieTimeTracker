@@ -5,9 +5,9 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingTop="20dp"
-    android:paddingBottom="8dp"
-    android:paddingHorizontal="4dp">
+    android:paddingTop="@dimen/spacing_20"
+    android:paddingBottom="@dimen/spacing_8"
+    android:paddingHorizontal="@dimen/spacing_4">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -28,20 +28,20 @@
             android:layout_weight="1"
             android:orientation="vertical">
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.Body"
                 android:id="@+id/tvSagaName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="16sp"
+
                 android:textStyle="bold"
                 android:textColor="?attr/colorOnSurface"
                 tools:text="Сага Нескінченності" />
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                 android:id="@+id/tvSagaYearRange"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="12sp"
+
                 android:textColor="?attr/colorOnSurfaceVariant"
                 tools:text="2008–2019" />
 
@@ -62,7 +62,7 @@
         android:id="@+id/progressSaga"
         android:layout_width="match_parent"
         android:layout_height="4dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/spacing_8"
         app:trackCornerRadius="2dp"
         app:trackThickness="4dp"
         tools:progress="60" />

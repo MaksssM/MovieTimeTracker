@@ -4,9 +4,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="16dp"
+    android:layout_marginHorizontal="@dimen/spacing_16"
     android:layout_marginVertical="6dp"
-    app:cardCornerRadius="20dp"
+    app:cardCornerRadius="@dimen/radius_20"
     app:cardElevation="0dp"
     app:strokeWidth="1dp"
     app:strokeColor="@color/outline_variant"
@@ -32,7 +32,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:padding="12dp">
+            android:padding="@dimen/spacing_12">
 
             <!-- Poster with rounded corners -->
             <com.google.android.material.card.MaterialCardView
@@ -69,7 +69,7 @@
                         android:background="@drawable/gradient_overlay_dark" />
 
                     <!-- Media Type Badge -->
-                    <TextView
+                    <TextView style="@style/TextAppearance.MovieTime.Caption"
                         android:id="@+id/tvMediaType"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -78,9 +78,8 @@
                         android:background="@drawable/bg_type_badge_planned"
                         android:paddingHorizontal="7dp"
                         android:paddingVertical="2dp"
-                        android:textSize="11sp"
+
                         android:textColor="#E4E4E7"
-                        android:fontFamily="@font/montserrat_semibold"
                        
                         android:textAllCaps="true"
                         tools:text="TV" />
@@ -105,14 +104,13 @@
                             app:tint="#FBBF24"
                             android:contentDescription="@null" />
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                             android:id="@+id/tvRating"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="2dp"
-                            android:textSize="12sp"
+
                             android:textColor="@color/rating_text"
-                            android:fontFamily="@font/montserrat_semibold"
                            
                             android:textStyle="bold"
                             tools:text="8.5" />
@@ -167,14 +165,13 @@
                         app:tint="#E4E4E7"
                         android:contentDescription="@string/release_date" />
 
-                    <TextView
+                    <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                         android:id="@+id/tvReleaseDate"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="5dp"
-                        android:textSize="12sp"
+
                         android:textColor="@color/text_secondary"
-                        android:fontFamily="sans-serif"
                         tools:text="2024" />
 
                 </LinearLayout>
@@ -186,7 +183,7 @@
                     android:layout_marginTop="6dp"
                     android:background="@drawable/bg_quick_action_glass"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="8dp"
+                    android:paddingHorizontal="@dimen/spacing_8"
                     android:paddingVertical="3dp"
                     android:gravity="center_vertical">
 
@@ -197,14 +194,13 @@
                         app:tint="@color/text_secondary"
                         android:contentDescription="@string/runtime" />
 
-                    <TextView
+                    <TextView style="@style/TextAppearance.MovieTime.Caption"
                         android:id="@+id/tvRuntime"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="4dp"
-                        android:textSize="11sp"
+                        android:layout_marginStart="@dimen/spacing_4"
+
                         android:textColor="@color/text_secondary"
-                        android:fontFamily="@font/montserrat_semibold"
                        
                         tools:text="2 год 49 хв" />
 
@@ -218,7 +214,7 @@
                     android:layout_marginTop="6dp"
                     android:background="@drawable/bg_quick_action_glass"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="8dp"
+                    android:paddingHorizontal="@dimen/spacing_8"
                     android:paddingVertical="3dp"
                     android:gravity="center_vertical"
                     android:visibility="gone"
@@ -231,14 +227,13 @@
                         app:tint="@color/text_secondary"
                         android:contentDescription="@null" />
 
-                    <TextView
+                    <TextView style="@style/TextAppearance.MovieTime.Caption"
                         android:id="@+id/tvAddedDate"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="4dp"
-                        android:textSize="11sp"
+                        android:layout_marginStart="@dimen/spacing_4"
+
                         android:textColor="@color/text_secondary"
-                        android:fontFamily="@font/montserrat_semibold"
                        
                         tools:text="15 січ" />
 
@@ -264,10 +259,10 @@
                     android:layout_height="36dp"
                     android:background="@drawable/bg_action_rewatch"
                     android:src="@drawable/ic_play_circle_24"
-                    android:padding="8dp"
+                    android:padding="@dimen/spacing_8"
                     app:tint="#10B981"
                     android:contentDescription="@string/move_to_watching"
-                    android:layout_marginBottom="8dp" />
+                    android:layout_marginBottom="@dimen/spacing_8" />
 
                 <!-- Delete Button -->
                 <ImageButton
@@ -276,7 +271,7 @@
                     android:layout_height="36dp"
                     android:background="@drawable/bg_action_delete"
                     android:src="@drawable/ic_delete_forever_24"
-                    android:padding="8dp"
+                    android:padding="@dimen/spacing_8"
                     app:tint="#F87171"
                     android:contentDescription="@string/delete" />
 

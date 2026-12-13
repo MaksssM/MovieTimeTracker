@@ -6,7 +6,7 @@
     style="@style/Widget.App.CardView"
     android:layout_width="120dp"
     android:layout_height="wrap_content"
-    android:layout_marginEnd="12dp">
+    android:layout_marginEnd="@dimen/spacing_12">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -26,7 +26,7 @@
                 tools:src="@drawable/ic_movie_placeholder" />
 
             <!-- Rating badge -->
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.Caption"
                 android:id="@+id/tvRating"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -36,12 +36,12 @@
                 android:paddingHorizontal="6dp"
                 android:paddingVertical="2dp"
                 android:textColor="@android:color/white"
-                android:textSize="11sp"
+
                 android:textStyle="bold"
                 tools:text="9.5 ⭐" />
 
             <!-- Media type badge -->
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.Caption"
                 android:id="@+id/tvMediaType"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -51,17 +51,17 @@
                 android:paddingHorizontal="6dp"
                 android:paddingVertical="2dp"
                 android:textColor="@android:color/white"
-                android:textSize="11sp"
+
                 tools:text="🎬" />
 
         </FrameLayout>
 
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
             android:id="@+id/tvTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="8dp"
-            android:textSize="12sp"
+            android:padding="@dimen/spacing_8"
+
             android:textStyle="bold"
             android:textColor="?attr/colorOnSurface"
             android:maxLines="2"

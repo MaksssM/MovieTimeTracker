@@ -33,7 +33,7 @@
                 android:scaleType="centerCrop"
                 android:src="@drawable/ic_person_24"
                 android:background="@color/primary_light_alpha_bg"
-                android:padding="12dp"
+                android:padding="@dimen/spacing_12"
                 app:tint="@color/primary_light"
                 android:contentDescription="@null" />
         </com.google.android.material.card.MaterialCardView>
@@ -46,28 +46,28 @@
             android:orientation="vertical"
             android:layout_marginStart="14dp">
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.Body"
                 android:id="@+id/txtName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_primary"
-                android:textSize="16sp"
+
                 android:textStyle="bold"
                 tools:text="Іван Петренко" />
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.Label"
                 android:id="@+id/txtUsername"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_secondary"
-                android:textSize="13sp"
+
                 tools:text="@ivanpetrenko" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="@dimen/spacing_4"
                 android:gravity="center_vertical">
 
                 <ImageView
@@ -77,13 +77,13 @@
                     app:tint="@color/text_secondary"
                     android:contentDescription="@null" />
 
-                <TextView
+                <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                     android:id="@+id/txtStats"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="@dimen/spacing_4"
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp"
+
                     tools:text="156 переглянуто" />
             </LinearLayout>
         </LinearLayout>

@@ -5,8 +5,8 @@
     android:id="@+id/cardPerson"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="4dp"
-    app:cardCornerRadius="12dp"
+    android:layout_margin="@dimen/spacing_4"
+    app:cardCornerRadius="@dimen/radius_12"
     app:cardElevation="2dp"
     app:cardBackgroundColor="@color/surface_variant"
     android:clickable="true"
@@ -17,7 +17,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:padding="12dp">
+        android:padding="@dimen/spacing_12">
 
         <ImageView
             android:id="@+id/ivPersonPhoto"
@@ -32,7 +32,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:layout_marginStart="12dp">
+            android:layout_marginStart="@dimen/spacing_12">
 
             <TextView
                 android:id="@+id/tvPersonName"
@@ -45,21 +45,21 @@
                 android:ellipsize="end"
                 tools:text="Tom Hanks" />
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                 android:id="@+id/tvPersonDepartment"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/secondary_text"
-                android:textSize="12sp"
+
                 android:maxLines="1"
                 tools:text="Актор" />
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.Caption"
                 android:id="@+id/tvKnownFor"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/tertiary_text"
-                android:textSize="11sp"
+
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:visibility="gone"

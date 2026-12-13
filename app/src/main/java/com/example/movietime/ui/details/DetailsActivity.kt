@@ -190,7 +190,7 @@ class DetailsActivity : BaseActivity() {
             orientation = android.widget.LinearLayout.HORIZONTAL
             gravity = android.view.Gravity.CENTER_VERTICAL
             if (container.childCount > 0) {
-                setPadding(0, (12 * resources.displayMetrics.density).toInt(), 0, 0)
+                setPadding(0, resources.getDimensionPixelSize(R.dimen.spacing_12), 0, 0)
             }
         }
         val roleView = TextView(this).apply {
@@ -951,7 +951,7 @@ class DetailsActivity : BaseActivity() {
                 chipStrokeWidth = 0f
                 textSize = 12f
                 chipMinHeight = 32f.dpToPx()
-                chipCornerRadius = 16f.dpToPx()
+                chipCornerRadius = resources.getDimension(R.dimen.radius_16)
             }
             binding.chipGroupGenres.addView(chip)
         }

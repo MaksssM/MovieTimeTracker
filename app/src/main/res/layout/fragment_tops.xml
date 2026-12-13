@@ -17,24 +17,24 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingTop="24dp"
+            android:paddingTop="@dimen/spacing_24"
             android:paddingBottom="100dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
+                android:layout_marginStart="@dimen/spacing_20"
+                android:layout_marginEnd="@dimen/spacing_20"
                 android:text="@string/tops_title"
                 style="@style/TextAppearance.MovieTime.Display" android:tag="font_heading_bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
-                android:layout_marginTop="4dp"
-                android:layout_marginBottom="16dp"
+                android:layout_marginStart="@dimen/spacing_20"
+                android:layout_marginEnd="@dimen/spacing_20"
+                android:layout_marginTop="@dimen/spacing_4"
+                android:layout_marginBottom="@dimen/spacing_16"
                 android:text="@string/top_rated_content"
                 style="@style/TextAppearance.MovieTime.SectionSubtitle" />
 
@@ -64,7 +64,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="@dimen/spacing_16"
                     android:text="@string/loading"
                     android:textColor="@color/text_secondary"
                     android:textSize="14sp" />
@@ -80,12 +80,12 @@
                 android:visibility="gone"
                 tools:visibility="gone">
 
-                <TextView
+                <TextView style="@style/TextAppearance.MovieTime.Body"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/error_loading_data"
                     android:textColor="@color/text_primary"
-                    android:textSize="16sp"
+
                     android:textStyle="bold"
                     android:gravity="center" />
 
@@ -93,9 +93,9 @@
                     android:id="@+id/btnRetry"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="@dimen/spacing_16"
                     android:text="@string/retry"
-                    app:cornerRadius="12dp" />
+                    app:cornerRadius="@dimen/radius_12" />
             </LinearLayout>
 
         </LinearLayout>

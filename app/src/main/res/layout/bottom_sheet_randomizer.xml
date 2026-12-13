@@ -10,9 +10,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingHorizontal="20dp"
-        android:paddingTop="12dp"
-        android:paddingBottom="24dp">
+        android:paddingHorizontal="@dimen/spacing_20"
+        android:paddingTop="@dimen/spacing_12"
+        android:paddingBottom="@dimen/spacing_24">
 
         <!-- Top Drag Handle -->
         <View
@@ -20,7 +20,7 @@
             android:layout_height="4dp"
             android:layout_gravity="center_horizontal"
             android:background="@drawable/bg_handle_bar"
-            android:layout_marginBottom="16dp" />
+            android:layout_marginBottom="@dimen/spacing_16" />
 
         <!-- Header -->
         <LinearLayout
@@ -48,22 +48,21 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical"
-                android:layout_marginStart="12dp">
+                android:layout_marginStart="@dimen/spacing_12">
 
-                <TextView
+                <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/what_to_watch"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/text_primary"
-                    android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
 
-                <TextView
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary" android:tag="font_heading" />
+
+                <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/randomizer_subtitle"
-                    android:textSize="12sp"
+
                     android:textColor="@color/text_secondary"
                     android:layout_marginTop="2dp" />
 
@@ -75,7 +74,7 @@
                 android:layout_height="36dp"
                 android:background="@drawable/bg_quick_action_glass"
                 android:src="@drawable/ic_close"
-                android:padding="8dp"
+                android:padding="@dimen/spacing_8"
                 app:tint="#94A3B8"
                 android:contentDescription="@null" />
 
@@ -86,7 +85,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:scrollbars="none"
-            android:layout_marginTop="16dp">
+            android:layout_marginTop="@dimen/spacing_16">
 
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/chipGroupSource"
@@ -140,7 +139,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:scrollbars="none"
-            android:layout_marginTop="8dp">
+            android:layout_marginTop="@dimen/spacing_8">
 
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/chipGroupType"
@@ -194,7 +193,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:scrollbars="none"
-            android:layout_marginTop="8dp">
+            android:layout_marginTop="@dimen/spacing_8">
 
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/chipGroupGenre"
@@ -344,8 +343,8 @@
             android:id="@+id/cardResult"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardCornerRadius="20dp"
+            android:layout_marginTop="@dimen/spacing_16"
+            app:cardCornerRadius="@dimen/radius_20"
             app:cardElevation="0dp"
             app:strokeWidth="1dp"
             app:strokeColor="@color/outline_variant"
@@ -354,7 +353,7 @@
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="16dp">
+                android:padding="@dimen/spacing_16">
 
                 <!-- Placeholder state before spin -->
                 <LinearLayout
@@ -376,7 +375,7 @@
                         android:text="@string/randomizer_hint"
                         android:textSize="14sp"
                         android:textColor="@color/text_secondary"
-                        android:layout_marginTop="8dp" />
+                        android:layout_marginTop="@dimen/spacing_8" />
 
                 </LinearLayout>
 
@@ -423,14 +422,14 @@
                             android:orientation="horizontal"
                             android:gravity="center_vertical">
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.Caption"
                                 android:id="@+id/tvMediaTypeBadge"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:background="@drawable/bg_type_badge_movie"
                                 android:paddingHorizontal="7dp"
                                 android:paddingVertical="2dp"
-                                android:textSize="11sp"
+
                                 android:textColor="@color/text_primary"
                                 android:textStyle="bold"
                                 tools:text="ФІЛЬМ" />
@@ -453,12 +452,12 @@
                                     app:tint="#FBBF24"
                                     android:contentDescription="@null" />
 
-                                <TextView
+                                <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                                     android:id="@+id/tvRating"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="3dp"
-                                    android:textSize="12sp"
+
                                     android:textColor="@color/rating_text"
                                     android:textStyle="bold"
                                     tools:text="8.6" />
@@ -483,13 +482,13 @@
                             tools:text="Інтерстеллар" />
 
                         <!-- Release Year & Runtime -->
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                             android:id="@+id/tvSubtitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textSize="12sp"
+
                             android:textColor="@color/text_secondary"
-                            android:layout_marginTop="4dp"
+                            android:layout_marginTop="@dimen/spacing_4"
                             tools:text="2014 • 2 год 49 хв" />
 
                     </LinearLayout>
@@ -505,7 +504,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:layout_marginTop="16dp">
+            android:layout_marginTop="@dimen/spacing_16">
 
             <!-- View Details Button (when movie selected) -->
             <com.google.android.material.button.MaterialButton
@@ -513,7 +512,7 @@
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="52dp"
-                android:layout_marginEnd="8dp"
+                android:layout_marginEnd="@dimen/spacing_8"
                 android:layout_weight="1"
                 android:text="@string/overview"
                 android:textSize="13sp"
@@ -526,13 +525,13 @@
                 tools:visibility="visible" />
 
             <!-- Primary Spin / Randomize Button -->
-            <com.google.android.material.button.MaterialButton
+            <com.google.android.material.button.MaterialButton style="@style/TextAppearance.MovieTime.Label"
                 android:id="@+id/btnSpin"
                 android:layout_width="0dp"
                 android:layout_height="52dp"
                 android:layout_weight="1.4"
                 android:text="@string/spin_wheel"
-                android:textSize="13sp"
+
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:textStyle="bold"

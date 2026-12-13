@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="horizontal"
-    android:padding="16dp"
+    android:padding="@dimen/spacing_16"
     android:gravity="center_vertical"
     android:background="?attr/selectableItemBackground">
 
@@ -18,14 +18,14 @@
         android:background="@drawable/bg_glass_card"
         tools:text="📂" />
 
-    <TextView
+    <TextView style="@style/TextAppearance.MovieTime.Body"
         android:id="@+id/tvCollectionName"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:layout_marginStart="16dp"
+        android:layout_marginStart="@dimen/spacing_16"
         tools:text="Улюблені комедії"
-        android:textSize="16sp"
+
         android:textColor="?attr/colorOnSurface" />
 
     <ImageView

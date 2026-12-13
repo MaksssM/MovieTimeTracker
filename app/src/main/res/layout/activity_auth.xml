@@ -35,14 +35,14 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center"
-            android:padding="32dp">
+            android:padding="@dimen/spacing_32">
 
             <!-- Logo / Icon -->
             <FrameLayout
                 android:layout_width="100dp"
                 android:layout_height="100dp"
                 android:layout_marginTop="40dp"
-                android:layout_marginBottom="24dp">
+                android:layout_marginBottom="@dimen/spacing_24">
 
                 <View
                     android:layout_width="match_parent"
@@ -68,14 +68,14 @@
                 android:textStyle="bold"
                 android:fontFamily="@font/montserrat_semibold"
                 android:tag="font_heading"
-                android:layout_marginBottom="8dp" />
+                android:layout_marginBottom="@dimen/spacing_8" />
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.Body"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/auth_subtitle"
                 android:textColor="@color/text_secondary"
-                android:textSize="16sp"
+
                 android:gravity="center"
                 android:layout_marginBottom="48dp" />
 
@@ -83,7 +83,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="24dp"
+                app:cardCornerRadius="@dimen/radius_24"
                 app:cardElevation="0dp"
                 app:strokeWidth="1dp"
                 app:strokeColor="@color/outline_variant"
@@ -93,14 +93,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="24dp">
+                    android:padding="@dimen/spacing_24">
 
                     <!-- Tabs for Sign In / Sign Up -->
                     <com.google.android.material.tabs.TabLayout
                         android:id="@+id/tabLayout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="24dp"
+                        android:layout_marginBottom="@dimen/spacing_24"
                         android:background="@drawable/bg_glass"
                         app:tabMode="fixed"
                         app:tabGravity="fill"
@@ -140,7 +140,7 @@
                                 android:id="@+id/tilEmail"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginBottom="16dp"
+                                android:layout_marginBottom="@dimen/spacing_16"
                                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                                 app:boxCornerRadiusTopStart="16dp"
                                 app:boxCornerRadiusTopEnd="16dp"
@@ -167,7 +167,7 @@
                                 android:id="@+id/tilPassword"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginBottom="24dp"
+                                android:layout_marginBottom="@dimen/spacing_24"
                                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                                 app:boxCornerRadiusTopStart="16dp"
                                 app:boxCornerRadiusTopEnd="16dp"
@@ -192,16 +192,16 @@
                             </com.google.android.material.textfield.TextInputLayout>
 
                             <!-- Sign In Button -->
-                            <com.google.android.material.button.MaterialButton
+                            <com.google.android.material.button.MaterialButton style="@style/TextAppearance.MovieTime.Body"
                                 android:id="@+id/btnSignIn"
                                 android:layout_width="match_parent"
                                 android:layout_height="56dp"
                                 android:text="@string/sign_in"
                                 android:textColor="@color/on_primary"
-                                android:textSize="16sp"
+
                                 android:textAllCaps="false"
                                 app:backgroundTint="@color/primary"
-                                app:cornerRadius="16dp"
+                                app:cornerRadius="@dimen/radius_16"
                                 app:icon="@drawable/ic_login_24"
                                 app:iconGravity="textStart"
                                 app:iconTint="@color/on_primary" />
@@ -218,7 +218,7 @@
                                 android:id="@+id/tilDisplayName"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginBottom="16dp"
+                                android:layout_marginBottom="@dimen/spacing_16"
                                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                                 app:boxCornerRadiusTopStart="16dp"
                                 app:boxCornerRadiusTopEnd="16dp"
@@ -245,7 +245,7 @@
                                 android:id="@+id/tilEmailSignUp"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginBottom="16dp"
+                                android:layout_marginBottom="@dimen/spacing_16"
                                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                                 app:boxCornerRadiusTopStart="16dp"
                                 app:boxCornerRadiusTopEnd="16dp"
@@ -272,7 +272,7 @@
                                 android:id="@+id/tilPasswordSignUp"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginBottom="24dp"
+                                android:layout_marginBottom="@dimen/spacing_24"
                                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                                 app:boxCornerRadiusTopStart="16dp"
                                 app:boxCornerRadiusTopEnd="16dp"
@@ -299,16 +299,16 @@
                             </com.google.android.material.textfield.TextInputLayout>
 
                             <!-- Sign Up Button -->
-                            <com.google.android.material.button.MaterialButton
+                            <com.google.android.material.button.MaterialButton style="@style/TextAppearance.MovieTime.Body"
                                 android:id="@+id/btnSignUp"
                                 android:layout_width="match_parent"
                                 android:layout_height="56dp"
                                 android:text="@string/sign_up"
                                 android:textColor="@color/black"
-                                android:textSize="16sp"
+
                                 android:textAllCaps="false"
                                 app:backgroundTint="#34D399"
-                                app:cornerRadius="16dp"
+                                app:cornerRadius="@dimen/radius_16"
                                 app:icon="@drawable/ic_person_add_24"
                                 app:iconGravity="textStart"
                                 app:iconTint="@color/black" />
@@ -321,7 +321,7 @@
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
-                        android:layout_marginVertical="24dp">
+                        android:layout_marginVertical="@dimen/spacing_24">
 
                         <View
                             android:layout_width="0dp"
@@ -335,7 +335,7 @@
                             android:text="@string/or"
                             android:textColor="@color/text_secondary"
                             android:textSize="14sp"
-                            android:paddingHorizontal="16dp" />
+                            android:paddingHorizontal="@dimen/spacing_16" />
 
                         <View
                             android:layout_width="0dp"
@@ -356,7 +356,7 @@
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         app:strokeColor="@color/outline_variant"
                         app:strokeWidth="1dp"
-                        app:cornerRadius="16dp"
+                        app:cornerRadius="@dimen/radius_16"
                         app:icon="@drawable/ic_google"
                         app:iconGravity="textStart"
                         app:iconTint="@null"
@@ -369,7 +369,7 @@
                 android:id="@+id/btnSkip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="@dimen/spacing_24"
                 android:text="@string/skip_for_now"
                 android:textColor="@color/text_secondary"
                 android:textSize="14sp"

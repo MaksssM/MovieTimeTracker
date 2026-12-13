@@ -37,7 +37,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="@dimen/spacing_16">
 
             <!-- MovieTime Wrapped Banner -->
             <com.google.android.material.card.MaterialCardView
@@ -45,7 +45,7 @@
                 style="@style/Widget.App.CardView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="@dimen/spacing_16"
                 app:cardBackgroundColor="#18181B"
                 app:strokeColor="#3F3F46"
                 app:strokeWidth="1.5dp">
@@ -54,7 +54,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="@dimen/spacing_16"
                     android:gravity="center_vertical">
 
                     <TextView
@@ -68,21 +68,21 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:orientation="vertical"
-                        android:layout_marginStart="12dp">
+                        android:layout_marginStart="@dimen/spacing_12">
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.Body"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/wrapped_card_title"
-                            android:textSize="16sp"
+
                             android:textStyle="bold"
                             android:textColor="@android:color/white" />
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@string/wrapped_subtitle"
-                            android:textSize="12sp"
+
                             android:textColor="#A1A1AA"
                             android:layout_marginTop="2dp"
                             android:maxLines="3" />
@@ -95,18 +95,18 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:minWidth="0dp"
-                        android:paddingHorizontal="12dp"
+                        android:paddingHorizontal="@dimen/spacing_12"
                         android:text="@string/open"
                         android:textSize="12sp"
                         android:textColor="@color/black"
                         app:backgroundTint="@color/white"
-                        app:cornerRadius="20dp" />
+                        app:cornerRadius="@dimen/radius_20" />
 
                     <ImageButton
                         android:id="@+id/btnShareStats"
                         android:layout_width="48dp"
                         android:layout_height="48dp"
-                        android:layout_marginStart="8dp"
+                        android:layout_marginStart="@dimen/spacing_8"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:contentDescription="@string/share"
                         android:src="@drawable/ic_share_24"
@@ -122,14 +122,14 @@
                 style="@style/Widget.App.CardView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="@dimen/spacing_16"
                 app:cardBackgroundColor="?attr/colorPrimary">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="24dp"
+                    android:padding="@dimen/spacing_24"
                     android:gravity="center">
 
                     <TextView
@@ -145,7 +145,7 @@
                         android:textSize="14sp"
                         android:textColor="@color/on_primary"
                         android:alpha="0.8"
-                        android:layout_marginTop="8dp" />
+                        android:layout_marginTop="@dimen/spacing_8" />
 
                     <TextView
                         android:id="@+id/tvTotalWatchTime"
@@ -167,7 +167,7 @@
                         android:textSize="14sp"
                         android:textColor="@color/on_primary"
                         android:alpha="0.8"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="@dimen/spacing_4"
                         tools:text="≈ 6.5 дней непрерывного просмотра" />
 
                 </LinearLayout>
@@ -179,7 +179,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="@dimen/spacing_16"
                 android:weightSum="3">
 
                 <!-- Movies Count -->
@@ -188,14 +188,14 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginEnd="8dp">
+                    android:layout_marginEnd="@dimen/spacing_8">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:paddingVertical="16dp"
-                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="@dimen/spacing_16"
+                        android:paddingHorizontal="@dimen/spacing_8"
                         android:gravity="center">
 
                         <TextView
@@ -218,11 +218,11 @@
                             android:autoSizeMaxTextSize="28sp"
                             tools:text="142" />
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.Caption"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@string/movies"
-                            android:textSize="11sp"
+
                             android:textColor="?attr/colorOnSurfaceVariant"
                             android:gravity="center"
                             android:maxLines="1"
@@ -241,14 +241,14 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginHorizontal="4dp">
+                    android:layout_marginHorizontal="@dimen/spacing_4">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:paddingVertical="16dp"
-                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="@dimen/spacing_16"
+                        android:paddingHorizontal="@dimen/spacing_8"
                         android:gravity="center">
 
                         <TextView
@@ -271,11 +271,11 @@
                             android:autoSizeMaxTextSize="28sp"
                             tools:text="38" />
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.Caption"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@string/tv_shows"
-                            android:textSize="11sp"
+
                             android:textColor="?attr/colorOnSurfaceVariant"
                             android:gravity="center"
                             android:maxLines="1"
@@ -294,14 +294,14 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="8dp">
+                    android:layout_marginStart="@dimen/spacing_8">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:paddingVertical="16dp"
-                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="@dimen/spacing_16"
+                        android:paddingHorizontal="@dimen/spacing_8"
                         android:gravity="center">
 
                         <TextView
@@ -324,11 +324,11 @@
                             android:autoSizeMaxTextSize="28sp"
                             tools:text="892" />
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.Caption"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@string/episodes"
-                            android:textSize="11sp"
+
                             android:textColor="?attr/colorOnSurfaceVariant"
                             android:gravity="center"
                             android:maxLines="1"
@@ -348,7 +348,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="@dimen/spacing_16"
                 android:weightSum="2">
 
                 <com.google.android.material.card.MaterialCardView
@@ -356,20 +356,20 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginEnd="8dp">
+                    android:layout_marginEnd="@dimen/spacing_8">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="16dp"
+                        android:padding="@dimen/spacing_16"
                         android:gravity="center">
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/avg_movie_rating"
-                            android:textSize="12sp"
+
                             android:textColor="?attr/colorOnSurfaceVariant" />
 
                         <LinearLayout
@@ -377,7 +377,7 @@
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
                             android:gravity="center_vertical"
-                            android:layout_marginTop="4dp">
+                            android:layout_marginTop="@dimen/spacing_4">
 
                             <TextView
                                 android:id="@+id/tvAvgMovieRating"
@@ -388,11 +388,11 @@
                                 android:textColor="?attr/colorOnSurface"
                                 tools:text="7.8" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text=" ⭐"
-                                android:textSize="20sp" />
+                                 />
 
                         </LinearLayout>
 
@@ -405,20 +405,20 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="8dp">
+                    android:layout_marginStart="@dimen/spacing_8">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="16dp"
+                        android:padding="@dimen/spacing_16"
                         android:gravity="center">
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/avg_tv_rating"
-                            android:textSize="12sp"
+
                             android:textColor="?attr/colorOnSurfaceVariant" />
 
                         <LinearLayout
@@ -426,7 +426,7 @@
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
                             android:gravity="center_vertical"
-                            android:layout_marginTop="4dp">
+                            android:layout_marginTop="@dimen/spacing_4">
 
                             <TextView
                                 android:id="@+id/tvAvgTvRating"
@@ -437,11 +437,11 @@
                                 android:textColor="?attr/colorOnSurface"
                                 tools:text="8.2" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text=" ⭐"
-                                android:textSize="20sp" />
+                                 />
 
                         </LinearLayout>
 
@@ -456,20 +456,20 @@
                 style="@style/Widget.App.CardView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="@dimen/spacing_16">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="@dimen/spacing_20">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
-                        android:layout_marginBottom="16dp">
+                        android:layout_marginBottom="@dimen/spacing_16">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -483,7 +483,7 @@
                             android:text="@string/favorite_genres"
                             style="@style/TextAppearance.MovieTime.SectionTitle"
                             android:tag="font_heading"
-                            android:layout_marginStart="12dp" />
+                            android:layout_marginStart="@dimen/spacing_12" />
 
                     </LinearLayout>
 
@@ -505,7 +505,7 @@
                         android:textSize="14sp"
                         android:textColor="?attr/colorOnSurfaceVariant"
                         android:gravity="center"
-                        android:padding="16dp"
+                        android:padding="@dimen/spacing_16"
                         android:visibility="gone" />
 
                 </LinearLayout>
@@ -517,20 +517,20 @@
                 style="@style/Widget.App.CardView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="@dimen/spacing_16">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="@dimen/spacing_20">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
-                        android:layout_marginBottom="16dp">
+                        android:layout_marginBottom="@dimen/spacing_16">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -544,13 +544,13 @@
                             android:text="@string/favorite_directors"
                             style="@style/TextAppearance.MovieTime.SectionTitle"
                             android:tag="font_heading"
-                            android:layout_marginStart="12dp" />
+                            android:layout_marginStart="@dimen/spacing_12" />
 
                         <com.google.android.material.progressindicator.CircularProgressIndicator
                             android:id="@+id/progressDirectors"
                             android:layout_width="20dp"
                             android:layout_height="20dp"
-                            android:layout_marginStart="12dp"
+                            android:layout_marginStart="@dimen/spacing_12"
                             app:indicatorSize="20dp"
                             app:trackThickness="2dp"
                             android:indeterminate="true"
@@ -576,7 +576,7 @@
                         android:textSize="14sp"
                         android:textColor="?attr/colorOnSurfaceVariant"
                         android:gravity="center"
-                        android:padding="16dp"
+                        android:padding="@dimen/spacing_16"
                         android:visibility="gone" />
 
                 </LinearLayout>
@@ -589,20 +589,20 @@
                 style="@style/Widget.App.CardView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="@dimen/spacing_16">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="@dimen/spacing_20">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
-                        android:layout_marginBottom="16dp">
+                        android:layout_marginBottom="@dimen/spacing_16">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -616,13 +616,13 @@
                             android:text="@string/favorite_actors"
                             style="@style/TextAppearance.MovieTime.SectionTitle"
                             android:tag="font_heading"
-                            android:layout_marginStart="12dp" />
+                            android:layout_marginStart="@dimen/spacing_12" />
 
                         <com.google.android.material.progressindicator.CircularProgressIndicator
                             android:id="@+id/progressActors"
                             android:layout_width="20dp"
                             android:layout_height="20dp"
-                            android:layout_marginStart="12dp"
+                            android:layout_marginStart="@dimen/spacing_12"
                             app:indicatorSize="20dp"
                             app:trackThickness="2dp"
                             android:indeterminate="true"
@@ -648,7 +648,7 @@
                         android:textSize="14sp"
                         android:textColor="?attr/colorOnSurfaceVariant"
                         android:gravity="center"
-                        android:padding="16dp"
+                        android:padding="@dimen/spacing_16"
                         android:visibility="gone" />
 
                 </LinearLayout>
@@ -661,20 +661,20 @@
                 style="@style/Widget.App.CardView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="@dimen/spacing_16">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="@dimen/spacing_20">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
-                        android:layout_marginBottom="16dp">
+                        android:layout_marginBottom="@dimen/spacing_16">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -689,7 +689,7 @@
                             android:textSize="18sp"
                             android:textStyle="bold"
                             android:textColor="?attr/colorOnSurface"
-                            android:layout_marginStart="12dp" />
+                            android:layout_marginStart="@dimen/spacing_12" />
 
                     </LinearLayout>
 
@@ -708,7 +708,7 @@
                 style="@style/Widget.App.CardView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="@dimen/spacing_16"
                 android:visibility="gone"
                 tools:visibility="visible">
 
@@ -716,14 +716,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="@dimen/spacing_20">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
-                        android:layout_marginBottom="12dp">
+                        android:layout_marginBottom="@dimen/spacing_12">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -737,7 +737,7 @@
                             android:text="@string/top_rated_content"
                             style="@style/TextAppearance.MovieTime.SectionTitle"
                             android:tag="font_heading"
-                            android:layout_marginStart="12dp" />
+                            android:layout_marginStart="@dimen/spacing_12" />
 
                     </LinearLayout>
 
@@ -759,7 +759,7 @@
                 style="@style/Widget.App.CardView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="@dimen/spacing_16"
                 android:visibility="gone"
                 tools:visibility="visible">
 
@@ -767,14 +767,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="@dimen/spacing_20">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
-                        android:layout_marginBottom="12dp">
+                        android:layout_marginBottom="@dimen/spacing_12">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -789,7 +789,7 @@
                             android:textSize="18sp"
                             android:textStyle="bold"
                             android:textColor="?attr/colorOnSurface"
-                            android:layout_marginStart="12dp" />
+                            android:layout_marginStart="@dimen/spacing_12" />
 
                     </LinearLayout>
 
@@ -809,7 +809,7 @@
                 style="@style/Widget.App.CardView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="@dimen/spacing_16"
                 android:visibility="gone"
                 tools:visibility="visible">
 
@@ -817,14 +817,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="@dimen/spacing_20">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
-                        android:layout_marginBottom="16dp">
+                        android:layout_marginBottom="@dimen/spacing_16">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -832,14 +832,14 @@
                             android:text="⏱️"
                             android:textSize="22sp" />
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.Body"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/runtime_records"
-                            android:textSize="16sp"
+
                             android:textStyle="bold"
                             android:textColor="?attr/colorOnSurface"
-                            android:layout_marginStart="8dp" />
+                            android:layout_marginStart="@dimen/spacing_8" />
 
                     </LinearLayout>
 
@@ -856,39 +856,39 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="8dp">
+                            android:paddingEnd="@dimen/spacing_8">
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="🏆"
-                                android:textSize="20sp" />
+                                 />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.Caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/longest_movie"
-                                android:textSize="11sp"
+
                                 android:textColor="?attr/colorOnSurfaceVariant"
                                 android:layout_marginTop="6dp" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.Label"
                                 android:id="@+id/tvLongestMovieTitle"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:textSize="13sp"
+
                                 android:textStyle="bold"
                                 android:textColor="?attr/colorOnSurface"
                                 android:maxLines="2"
                                 android:ellipsize="end"
-                                android:layout_marginTop="4dp"
+                                android:layout_marginTop="@dimen/spacing_4"
                                 tools:text="The Lord of the Rings" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                                 android:id="@+id/tvLongestMovieRuntime"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="12sp"
+
                                 android:textColor="?attr/colorPrimary"
                                 android:layout_marginTop="2dp"
                                 tools:text="201 хв" />
@@ -908,40 +908,40 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="8dp">
+                            android:paddingStart="@dimen/spacing_8"
+                            android:paddingEnd="@dimen/spacing_8">
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="⚡"
-                                android:textSize="20sp" />
+                                 />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.Caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/shortest_movie"
-                                android:textSize="11sp"
+
                                 android:textColor="?attr/colorOnSurfaceVariant"
                                 android:layout_marginTop="6dp" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.Label"
                                 android:id="@+id/tvShortestMovieTitle"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:textSize="13sp"
+
                                 android:textStyle="bold"
                                 android:textColor="?attr/colorOnSurface"
                                 android:maxLines="2"
                                 android:ellipsize="end"
-                                android:layout_marginTop="4dp"
+                                android:layout_marginTop="@dimen/spacing_4"
                                 tools:text="Short Film" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                                 android:id="@+id/tvShortestMovieRuntime"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="12sp"
+
                                 android:textColor="?attr/colorPrimary"
                                 android:layout_marginTop="2dp"
                                 tools:text="72 хв" />
@@ -961,39 +961,39 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingStart="8dp">
+                            android:paddingStart="@dimen/spacing_8">
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="📺"
-                                android:textSize="20sp" />
+                                 />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.Caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/longest_tv_show"
-                                android:textSize="11sp"
+
                                 android:textColor="?attr/colorOnSurfaceVariant"
                                 android:layout_marginTop="6dp" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.Label"
                                 android:id="@+id/tvLongestTvTitle"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:textSize="13sp"
+
                                 android:textStyle="bold"
                                 android:textColor="?attr/colorOnSurface"
                                 android:maxLines="2"
                                 android:ellipsize="end"
-                                android:layout_marginTop="4dp"
+                                android:layout_marginTop="@dimen/spacing_4"
                                 tools:text="Breaking Bad" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                                 android:id="@+id/tvLongestTvRuntime"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="12sp"
+
                                 android:textColor="?attr/colorPrimary"
                                 android:layout_marginTop="2dp"
                                 tools:text="62 еп · 2790 хв" />
@@ -1012,7 +1012,7 @@
                 style="@style/Widget.App.CardView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="@dimen/spacing_16"
                 android:visibility="gone"
                 tools:visibility="visible">
 
@@ -1020,7 +1020,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="@dimen/spacing_16"
                     android:gravity="center_vertical">
 
                     <TextView
@@ -1034,13 +1034,13 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:orientation="vertical"
-                        android:layout_marginStart="12dp">
+                        android:layout_marginStart="@dimen/spacing_12">
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/most_rewatched"
-                            android:textSize="12sp"
+
                             android:textColor="?attr/colorOnSurfaceVariant" />
 
                         <TextView
@@ -1057,14 +1057,14 @@
 
                     </LinearLayout>
 
-                    <TextView
+                    <TextView style="@style/TextAppearance.MovieTime.Body"
                         android:id="@+id/tvRewatchCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textSize="16sp"
+
                         android:textStyle="bold"
                         android:textColor="?attr/colorPrimary"
-                        android:layout_marginStart="8dp"
+                        android:layout_marginStart="@dimen/spacing_8"
                         tools:text="5×" />
 
                 </LinearLayout>
@@ -1076,13 +1076,13 @@
                 style="@style/Widget.App.CardView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="@dimen/spacing_16">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="@dimen/spacing_20">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -1090,7 +1090,7 @@
                         android:text="@string/content_ratio"
                         android:textSize="14sp"
                         android:textColor="?attr/colorOnSurfaceVariant"
-                        android:layout_marginBottom="12dp" />
+                        android:layout_marginBottom="@dimen/spacing_12" />
 
                     <com.google.android.material.progressindicator.LinearProgressIndicator
                         android:id="@+id/progressRatio"
@@ -1106,13 +1106,13 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
-                        android:layout_marginTop="8dp">
+                        android:layout_marginTop="@dimen/spacing_8">
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                             android:id="@+id/tvMoviePercent"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textSize="12sp"
+
                             android:textColor="?attr/colorPrimary"
                             tools:text="🎬 65% Фильмы" />
 
@@ -1121,11 +1121,11 @@
                             android:layout_height="0dp"
                             android:layout_weight="1" />
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                             android:id="@+id/tvTvPercent"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textSize="12sp"
+
                             android:textColor="?attr/colorSecondary"
                             tools:text="📺 35% Сериалы" />
 
@@ -1140,20 +1140,20 @@
                 style="@style/Widget.App.CardView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="@dimen/spacing_16">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="@dimen/spacing_20">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
-                        android:layout_marginBottom="16dp">
+                        android:layout_marginBottom="@dimen/spacing_16">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -1168,7 +1168,7 @@
                             android:textSize="18sp"
                             android:textStyle="bold"
                             android:textColor="?attr/colorOnSurface"
-                            android:layout_marginStart="12dp" />
+                            android:layout_marginStart="@dimen/spacing_12" />
 
                     </LinearLayout>
 
@@ -1194,11 +1194,11 @@
                                 android:textColor="?attr/colorOnSurface"
                                 tools:text="5" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.Caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/movies"
-                                android:textSize="11sp"
+
                                 android:textColor="?attr/colorOnSurfaceVariant" />
 
                         </LinearLayout>
@@ -1219,11 +1219,11 @@
                                 android:textColor="?attr/colorOnSurface"
                                 tools:text="23" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.Caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/episodes"
-                                android:textSize="11sp"
+
                                 android:textColor="?attr/colorOnSurfaceVariant" />
 
                         </LinearLayout>
@@ -1244,11 +1244,11 @@
                                 android:textColor="?attr/colorOnSurface"
                                 tools:text="18h" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.Caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/hours_short"
-                                android:textSize="11sp"
+
                                 android:textColor="?attr/colorOnSurfaceVariant" />
 
                         </LinearLayout>
@@ -1264,20 +1264,20 @@
                 style="@style/Widget.App.CardView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="@dimen/spacing_16">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="@dimen/spacing_20">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
-                        android:layout_marginBottom="16dp">
+                        android:layout_marginBottom="@dimen/spacing_16">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -1291,7 +1291,7 @@
                             android:text="@string/achievements"
                             style="@style/TextAppearance.MovieTime.SectionTitle"
                             android:tag="font_heading"
-                            android:layout_marginStart="12dp" />
+                            android:layout_marginStart="@dimen/spacing_12" />
 
                     </LinearLayout>
 
@@ -1308,8 +1308,8 @@
                             android:layout_weight="1"
                             android:orientation="vertical"
                             android:background="@drawable/bg_stat_tile_gold"
-                            android:padding="16dp"
-                            android:layout_marginEnd="8dp">
+                            android:padding="@dimen/spacing_16"
+                            android:layout_marginEnd="@dimen/spacing_8">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -1324,14 +1324,14 @@
                                 android:textSize="28sp"
                                 android:textStyle="bold"
                                 android:textColor="?attr/colorOnSurface"
-                                android:layout_marginTop="4dp"
+                                android:layout_marginTop="@dimen/spacing_4"
                                 tools:text="7" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/days_streak"
-                                android:textSize="12sp"
+
                                 android:textColor="?attr/colorOnSurfaceVariant" />
 
                         </LinearLayout>
@@ -1343,8 +1343,8 @@
                             android:layout_weight="1"
                             android:orientation="vertical"
                             android:background="@drawable/bg_stat_tile_success"
-                            android:padding="16dp"
-                            android:layout_marginStart="8dp">
+                            android:padding="@dimen/spacing_16"
+                            android:layout_marginStart="@dimen/spacing_8">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -1352,21 +1352,21 @@
                                 android:text="📊"
                                 android:textSize="28sp" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.Body"
                                 android:id="@+id/tvBestMonth"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="16sp"
+
                                 android:textStyle="bold"
                                 android:textColor="?attr/colorOnSurface"
-                                android:layout_marginTop="4dp"
+                                android:layout_marginTop="@dimen/spacing_4"
                                 tools:text="Січень" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                                 android:id="@+id/tvBestMonthCount"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="12sp"
+
                                 android:textColor="?attr/colorOnSurfaceVariant"
                                 tools:text="15 фільмів" />
 
@@ -1384,20 +1384,20 @@
                 style="@style/Widget.App.CardView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="@dimen/spacing_16">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="@dimen/spacing_20">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
-                        android:layout_marginBottom="16dp">
+                        android:layout_marginBottom="@dimen/spacing_16">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -1411,7 +1411,7 @@
                             android:text="@string/viewing_trends"
                             style="@style/TextAppearance.MovieTime.SectionTitle"
                             android:tag="font_heading"
-                            android:layout_marginStart="12dp" />
+                            android:layout_marginStart="@dimen/spacing_12" />
 
                     </LinearLayout>
 
@@ -1428,7 +1428,7 @@
                             android:layout_weight="1"
                             android:orientation="vertical"
                             android:gravity="center"
-                            android:padding="8dp">
+                            android:padding="@dimen/spacing_8">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -1445,11 +1445,11 @@
                                 android:textColor="?attr/colorOnSurface"
                                 tools:text="45 хв" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/avg_daily_watch_time"
-                                android:textSize="12sp"
+
                                 android:textColor="?attr/colorOnSurfaceVariant"
                                 android:gravity="center" />
 
@@ -1462,7 +1462,7 @@
                             android:layout_weight="1"
                             android:orientation="vertical"
                             android:gravity="center"
-                            android:padding="8dp">
+                            android:padding="@dimen/spacing_8">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -1479,11 +1479,11 @@
                                 android:textColor="?attr/colorOnSurface"
                                 tools:text="12" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/genre_diversity"
-                                android:textSize="12sp"
+
                                 android:textColor="?attr/colorOnSurfaceVariant"
                                 android:gravity="center" />
 
@@ -1496,7 +1496,7 @@
                             android:layout_weight="1"
                             android:orientation="vertical"
                             android:gravity="center"
-                            android:padding="8dp">
+                            android:padding="@dimen/spacing_8">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -1513,11 +1513,11 @@
                                 android:textColor="?attr/colorOnSurface"
                                 tools:text="8" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/completion_rate"
-                                android:textSize="12sp"
+
                                 android:textColor="?attr/colorOnSurfaceVariant"
                                 android:gravity="center" />
 
@@ -1532,29 +1532,29 @@
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
-                        android:layout_marginTop="16dp"
+                        android:layout_marginTop="@dimen/spacing_16"
                         android:background="@drawable/bg_stat_tile_success"
-                        android:padding="12dp"
+                        android:padding="@dimen/spacing_12"
                         android:visibility="gone"
                         tools:visibility="visible">
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="🗓️"
-                            android:textSize="20sp" />
+                             />
 
                         <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            android:layout_marginStart="12dp">
+                            android:layout_marginStart="@dimen/spacing_12">
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/watching_since"
-                                android:textSize="12sp"
+
                                 android:textColor="?attr/colorOnSurfaceVariant" />
 
                             <TextView
@@ -1580,20 +1580,20 @@
                 style="@style/Widget.App.CardView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="@dimen/spacing_16">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="@dimen/spacing_20">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
-                        android:layout_marginBottom="16dp">
+                        android:layout_marginBottom="@dimen/spacing_16">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -1607,7 +1607,7 @@
                             android:text="@string/extended_statistics"
                             style="@style/TextAppearance.MovieTime.SectionTitle"
                             android:tag="font_heading"
-                            android:layout_marginStart="12dp" />
+                            android:layout_marginStart="@dimen/spacing_12" />
 
                     </LinearLayout>
 
@@ -1617,7 +1617,7 @@
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:weightSum="2"
-                        android:layout_marginBottom="12dp">
+                        android:layout_marginBottom="@dimen/spacing_12">
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -1626,7 +1626,7 @@
                             android:orientation="vertical"
                             android:gravity="center"
                             android:background="@drawable/bg_stat_tile_gold"
-                            android:padding="12dp"
+                            android:padding="@dimen/spacing_12"
                             android:layout_marginEnd="6dp">
 
                             <TextView
@@ -1644,11 +1644,11 @@
                                 android:textColor="?attr/colorOnSurface"
                                 tools:text="12" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/total_rewatches"
-                                android:textSize="12sp"
+
                                 android:textColor="?attr/colorOnSurfaceVariant"
                                 android:gravity="center" />
 
@@ -1661,7 +1661,7 @@
                             android:orientation="vertical"
                             android:gravity="center"
                             android:background="@drawable/bg_stat_tile_success"
-                            android:padding="12dp"
+                            android:padding="@dimen/spacing_12"
                             android:layout_marginStart="6dp">
 
                             <TextView
@@ -1679,11 +1679,11 @@
                                 android:textColor="?attr/colorOnSurface"
                                 tools:text="112" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/avg_movie_runtime"
-                                android:textSize="12sp"
+
                                 android:textColor="?attr/colorOnSurfaceVariant"
                                 android:gravity="center" />
 
@@ -1697,7 +1697,7 @@
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:weightSum="2"
-                        android:layout_marginBottom="12dp">
+                        android:layout_marginBottom="@dimen/spacing_12">
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -1706,7 +1706,7 @@
                             android:orientation="vertical"
                             android:gravity="center"
                             android:background="@drawable/bg_stat_tile_success"
-                            android:padding="12dp"
+                            android:padding="@dimen/spacing_12"
                             android:layout_marginEnd="6dp">
 
                             <TextView
@@ -1724,11 +1724,11 @@
                                 android:textColor="?attr/colorOnSurface"
                                 tools:text="4.2" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/movies_per_month"
-                                android:textSize="12sp"
+
                                 android:textColor="?attr/colorOnSurfaceVariant"
                                 android:gravity="center" />
 
@@ -1741,7 +1741,7 @@
                             android:orientation="vertical"
                             android:gravity="center"
                             android:background="@drawable/bg_stat_tile_gold"
-                            android:padding="12dp"
+                            android:padding="@dimen/spacing_12"
                             android:layout_marginStart="6dp">
 
                             <TextView
@@ -1759,11 +1759,11 @@
                                 android:textColor="?attr/colorOnSurface"
                                 tools:text="6.8" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/content_per_month"
-                                android:textSize="12sp"
+
                                 android:textColor="?attr/colorOnSurfaceVariant"
                                 android:gravity="center" />
 
@@ -1779,34 +1779,34 @@
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
                         android:background="@drawable/bg_stat_tile_success"
-                        android:padding="12dp"
+                        android:padding="@dimen/spacing_12"
                         android:visibility="gone"
                         tools:visibility="visible">
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="🏆"
-                            android:textSize="20sp" />
+                             />
 
                         <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            android:layout_marginStart="12dp">
+                            android:layout_marginStart="@dimen/spacing_12">
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/most_popular_genre"
-                                android:textSize="12sp"
+
                                 android:textColor="?attr/colorOnSurfaceVariant" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.Body"
                                 android:id="@+id/tvMostPopularGenre"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="16sp"
+
                                 android:textStyle="bold"
                                 android:textColor="?attr/colorOnSurface"
                                 tools:text="Фантастика" />
@@ -1825,20 +1825,20 @@
                 style="@style/Widget.App.CardView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="@dimen/spacing_16">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="@dimen/spacing_20">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
-                        android:layout_marginBottom="16dp">
+                        android:layout_marginBottom="@dimen/spacing_16">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -1852,7 +1852,7 @@
                             android:text="@string/watch_time_breakdown"
                             style="@style/TextAppearance.MovieTime.SectionTitle"
                             android:tag="font_heading"
-                            android:layout_marginStart="12dp" />
+                            android:layout_marginStart="@dimen/spacing_12" />
 
                     </LinearLayout>
 
@@ -1869,7 +1869,7 @@
                             android:layout_weight="1"
                             android:orientation="vertical"
                             android:gravity="center"
-                            android:padding="12dp"
+                            android:padding="@dimen/spacing_12"
                             android:layout_marginEnd="6dp">
 
                             <TextView
@@ -1887,11 +1887,11 @@
                                 android:textColor="?attr/colorOnSurface"
                                 tools:text="84ч" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.Caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/movies"
-                                android:textSize="11sp"
+
                                 android:textColor="?attr/colorOnSurfaceVariant" />
 
                         </LinearLayout>
@@ -1903,7 +1903,7 @@
                             android:layout_weight="1"
                             android:orientation="vertical"
                             android:gravity="center"
-                            android:padding="12dp"
+                            android:padding="@dimen/spacing_12"
                             android:layout_marginStart="6dp">
 
                             <TextView
@@ -1921,11 +1921,11 @@
                                 android:textColor="?attr/colorOnSurface"
                                 tools:text="72ч" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.Caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/tv_shows"
-                                android:textSize="11sp"
+
                                 android:textColor="?attr/colorOnSurfaceVariant" />
 
                         </LinearLayout>
@@ -1942,7 +1942,7 @@
                 style="@style/Widget.App.CardView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="@dimen/spacing_16"
                 android:visibility="gone"
                 tools:visibility="visible">
 
@@ -1950,7 +1950,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="@dimen/spacing_16"
                     android:gravity="center_vertical">
 
                     <TextView
@@ -1964,13 +1964,13 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:orientation="vertical"
-                        android:layout_marginStart="12dp">
+                        android:layout_marginStart="@dimen/spacing_12">
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/highest_rated"
-                            android:textSize="12sp"
+
                             android:textColor="?attr/colorOnSurfaceVariant" />
 
                         <TextView
@@ -1987,14 +1987,14 @@
 
                     </LinearLayout>
 
-                    <TextView
+                    <TextView style="@style/TextAppearance.MovieTime.Body"
                         android:id="@+id/tvHighestRatedScore"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textSize="16sp"
+
                         android:textStyle="bold"
                         android:textColor="?attr/colorPrimary"
-                        android:layout_marginStart="8dp"
+                        android:layout_marginStart="@dimen/spacing_8"
                         tools:text="10.0 ⭐" />
 
                 </LinearLayout>

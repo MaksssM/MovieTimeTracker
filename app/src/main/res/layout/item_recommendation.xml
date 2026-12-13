@@ -28,7 +28,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="40dp"
                 android:layout_height="40dp"
-                app:cardCornerRadius="20dp"
+                app:cardCornerRadius="@dimen/radius_20"
                 app:cardElevation="2dp"
                 app:strokeWidth="1dp"
                 app:strokeColor="@color/social_accent_alpha_stroke">
@@ -52,29 +52,29 @@
                 android:orientation="vertical"
                 android:layout_marginStart="10dp">
 
-                <TextView
+                <TextView style="@style/TextAppearance.MovieTime.Label"
                     android:id="@+id/txtFromUser"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/text_primary"
-                    android:textSize="13sp"
+
                     android:textStyle="bold"
                     tools:text="Maksym Shevchenko" />
 
-                <TextView
+                <TextView style="@style/TextAppearance.MovieTime.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/recommends_you"
                     android:textColor="@color/text_secondary"
-                    android:textSize="11sp" />
+                     />
             </LinearLayout>
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                 android:id="@+id/txtTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_hint"
-                android:textSize="12sp"
+
                 tools:text="1h ago" />
         </LinearLayout>
 
@@ -83,7 +83,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            app:cardCornerRadius="12dp"
+            app:cardCornerRadius="@dimen/radius_12"
             app:cardElevation="0dp"
             app:cardBackgroundColor="@color/glass_surface_low">
 
@@ -128,12 +128,12 @@
                         android:ellipsize="end"
                         tools:text="Dune: Part Two" />
 
-                    <TextView
+                    <TextView style="@style/TextAppearance.MovieTime.Caption"
                         android:id="@+id/txtMovieYear"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_secondary"
-                        android:textSize="11sp"
+
                         android:layout_marginTop="2dp"
                         tools:text="2024 - Movie" />
                 </LinearLayout>
@@ -141,14 +141,12 @@
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Comment from friend -->
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.Label"
             android:id="@+id/txtMessage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:textColor="@color/text_secondary"
-            android:textSize="13sp"
-            android:fontFamily="sans-serif-light"
             android:lineSpacingMultiplier="1.2"
             android:visibility="gone"
             tools:visibility="visible"
@@ -172,13 +170,13 @@
                 style="@style/Widget.Material3.Button.TextButton"
                 app:cornerRadius="8dp" />
 
-            <com.google.android.material.button.MaterialButton
+            <com.google.android.material.button.MaterialButton style="@style/TextAppearance.MovieTime.SectionSubtitle"
                 android:id="@+id/btnMarkRead"
                 android:layout_width="wrap_content"
                 android:layout_height="36dp"
                 android:text="@string/mark_read"
                 android:textAllCaps="false"
-                android:textSize="12sp"
+
                 app:backgroundTint="@color/social_accent"
                 app:cornerRadius="8dp" />
         </LinearLayout>

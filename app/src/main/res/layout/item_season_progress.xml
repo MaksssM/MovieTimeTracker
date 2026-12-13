@@ -4,9 +4,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="4dp"
-    android:layout_marginBottom="12dp"
-    app:cardCornerRadius="20dp"
+    android:layout_marginHorizontal="@dimen/spacing_4"
+    android:layout_marginBottom="@dimen/spacing_12"
+    app:cardCornerRadius="@dimen/radius_20"
     app:cardElevation="4dp"
     app:cardBackgroundColor="@color/card_background">
 
@@ -22,9 +22,9 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:paddingVertical="16dp"
-            android:paddingStart="12dp"
-            android:paddingEnd="16dp"
+            android:paddingVertical="@dimen/spacing_16"
+            android:paddingStart="@dimen/spacing_12"
+            android:paddingEnd="@dimen/spacing_16"
             android:background="?attr/selectableItemBackground">
 
             <!-- Season Checkbox: toggles the whole season. The default button
@@ -68,29 +68,29 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="@dimen/spacing_4"
                     android:gravity="center_vertical">
 
-                    <TextView
+                    <TextView style="@style/TextAppearance.MovieTime.Label"
                         android:id="@+id/tvSeasonInfo"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textColor="@color/text_secondary"
-                        android:textSize="13sp"
+
                         tools:text="7 / 10 серій" />
 
                     <View
                         android:layout_width="4dp"
                         android:layout_height="4dp"
-                        android:layout_marginHorizontal="8dp"
+                        android:layout_marginHorizontal="@dimen/spacing_8"
                         android:background="@drawable/bg_dot" />
 
-                    <TextView
+                    <TextView style="@style/TextAppearance.MovieTime.Label"
                         android:id="@+id/tvSeasonTime"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textColor="@color/success_text"
-                        android:textSize="13sp"
+
                         tools:text="5 год 15 хв" />
                 </LinearLayout>
             </LinearLayout>
@@ -99,7 +99,7 @@
             <FrameLayout
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:layout_marginEnd="8dp">
+                android:layout_marginEnd="@dimen/spacing_8">
 
                 <com.google.android.material.progressindicator.CircularProgressIndicator
                     android:id="@+id/progressSeason"
@@ -112,13 +112,13 @@
                     app:indicatorSize="48dp"
                     android:progress="70" />
 
-                <TextView
+                <TextView style="@style/TextAppearance.MovieTime.Caption"
                     android:id="@+id/tvProgressPercent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:textColor="@color/success_text"
-                    android:textSize="11sp"
+
                     android:textStyle="bold"
                     tools:text="70%" />
             </FrameLayout>
@@ -128,7 +128,7 @@
                 android:id="@+id/ivExpandArrow"
                 android:layout_width="28dp"
                 android:layout_height="28dp"
-                android:padding="4dp"
+                android:padding="@dimen/spacing_4"
                 android:src="@drawable/ic_expand_more"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="@color/text_hint"
@@ -140,7 +140,7 @@
             android:id="@+id/divider"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginHorizontal="16dp"
+            android:layout_marginHorizontal="@dimen/spacing_16"
             android:background="@color/divider"
             android:visibility="gone" />
 
@@ -151,9 +151,9 @@
             android:layout_height="wrap_content"
             android:visibility="gone"
             android:nestedScrollingEnabled="false"
-            android:paddingHorizontal="8dp"
-            android:paddingTop="4dp"
-            android:paddingBottom="12dp"
+            android:paddingHorizontal="@dimen/spacing_8"
+            android:paddingTop="@dimen/spacing_4"
+            android:paddingBottom="@dimen/spacing_12"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:listitem="@layout/item_episode_progress"
             tools:itemCount="3" />

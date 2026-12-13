@@ -5,7 +5,7 @@
     style="@style/Widget.App.CardView"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
+    android:layout_marginBottom="@dimen/spacing_8"
     android:clickable="true"
     android:focusable="true">
 
@@ -13,14 +13,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="12dp"
+        android:padding="@dimen/spacing_12"
         android:gravity="center_vertical">
 
         <!-- Left: completion indicator -->
         <FrameLayout
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:layout_marginEnd="12dp">
+            android:layout_marginEnd="@dimen/spacing_12">
 
             <com.google.android.material.progressindicator.CircularProgressIndicator
                 android:id="@+id/progressEntry"
@@ -30,12 +30,12 @@
                 app:indicatorSize="40dp"
                 tools:progress="50" />
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                 android:id="@+id/tvEntryProgressText"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center"
-                android:textSize="12sp"
+
                 android:textStyle="bold"
                 android:textColor="?attr/colorOnSurface"
                 tools:text="2/3" />
@@ -60,11 +60,11 @@
                 android:ellipsize="end"
                 tools:text="Залізна Людина" />
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                 android:id="@+id/tvEntryNote"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="12sp"
+
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:maxLines="1"
                 android:ellipsize="end"

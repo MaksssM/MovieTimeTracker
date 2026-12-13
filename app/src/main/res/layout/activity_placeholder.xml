@@ -5,13 +5,13 @@
     android:layout_height="match_parent"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="32dp"
+    android:padding="@dimen/spacing_32"
     android:background="@drawable/bg_glass">
 
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardCornerRadius="16dp"
+        app:cardCornerRadius="@dimen/radius_16"
         app:cardElevation="4dp"
         app:strokeWidth="0dp">
 
@@ -19,13 +19,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="24dp"
+            android:padding="@dimen/spacing_24"
             android:gravity="center">
 
             <ImageView
                 android:layout_width="80dp"
                 android:layout_height="80dp"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="@dimen/spacing_16"
                 android:src="@drawable/ic_movie_24"
                 app:tint="?attr/colorPrimary" />
 
@@ -35,7 +35,7 @@
                 android:text="@string/coming_soon"
                 android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall"
                 android:textColor="?attr/colorOnSurface"
-                android:layout_marginBottom="8dp" />
+                android:layout_marginBottom="@dimen/spacing_8" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -44,7 +44,7 @@
                 android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:gravity="center"
-                android:layout_marginBottom="16dp" />
+                android:layout_marginBottom="@dimen/spacing_16" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnBack"

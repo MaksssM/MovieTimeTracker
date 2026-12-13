@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginVertical="4dp"
+    android:layout_marginVertical="@dimen/spacing_4"
     app:cardCornerRadius="14dp"
     app:cardElevation="0dp"
     app:strokeWidth="0dp"
@@ -14,7 +14,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="12dp"
+        android:padding="@dimen/spacing_12"
         android:gravity="center_vertical">
 
         <!-- Avatar -->
@@ -44,7 +44,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:layout_marginStart="12dp">
+            android:layout_marginStart="@dimen/spacing_12">
 
             <TextView
                 android:id="@+id/txtName"
@@ -55,38 +55,38 @@
                 android:textStyle="bold"
                 tools:text="Анна Мельник" />
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                 android:id="@+id/txtUsername"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_secondary"
-                android:textSize="12sp"
+
                 tools:text="@annamelnyk" />
         </LinearLayout>
 
         <!-- Add friend button -->
-        <com.google.android.material.button.MaterialButton
+        <com.google.android.material.button.MaterialButton style="@style/TextAppearance.MovieTime.SectionSubtitle"
             android:id="@+id/btnAddFriend"
             android:layout_width="wrap_content"
             android:layout_height="38dp"
             android:text="@string/add_friend_short"
-            android:textSize="12sp"
+
             android:textAllCaps="false"
             app:backgroundTint="#FAFAFA"
-            app:cornerRadius="12dp"
+            app:cornerRadius="@dimen/radius_12"
             app:icon="@drawable/ic_person_add_24"
             app:iconSize="16dp"
             app:iconPadding="4dp"
             app:iconGravity="textStart" />
 
         <!-- Request sent indicator -->
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
             android:id="@+id/txtRequestSent"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/request_sent"
             android:textColor="@color/text_secondary"
-            android:textSize="12sp"
+
             android:visibility="gone"
             tools:visibility="gone" />
 

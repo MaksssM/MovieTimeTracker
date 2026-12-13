@@ -42,9 +42,9 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:paddingHorizontal="20dp"
+            android:paddingHorizontal="@dimen/spacing_20"
             android:paddingTop="2dp"
-            android:paddingBottom="12dp">
+            android:paddingBottom="@dimen/spacing_12">
 
             <FrameLayout
                 android:layout_width="48dp"
@@ -77,11 +77,11 @@
                     android:textColor="@color/text_primary"
                     android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
 
-                <TextView
+                <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/watching_movies"
-                    android:textSize="12sp"
+
                     android:textColor="@color/text_secondary"
                     android:layout_marginTop="2dp" />
 
@@ -94,9 +94,9 @@
             android:id="@+id/cardHeroStats"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="12dp"
-            app:cardCornerRadius="20dp"
+            android:layout_marginHorizontal="@dimen/spacing_16"
+            android:layout_marginBottom="@dimen/spacing_12"
+            app:cardCornerRadius="@dimen/radius_20"
             app:cardElevation="0dp"
             app:strokeWidth="1dp"
             app:strokeColor="@color/outline_variant"
@@ -107,7 +107,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:paddingVertical="14dp"
-                android:paddingHorizontal="12dp"
+                android:paddingHorizontal="@dimen/spacing_12"
                 android:gravity="center_vertical">
 
                 <!-- Total In Progress -->
@@ -118,23 +118,22 @@
                     android:orientation="vertical"
                     android:gravity="center">
 
-                    <TextView
+                    <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                         android:id="@+id/tvWatchingTotalCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0"
-                        android:textSize="20sp"
+
                         android:textStyle="bold"
                         android:textColor="@color/text_primary"
-                        android:fontFamily="@font/montserrat_semibold"
                         android:tag="font_heading"
                         tools:text="5" />
 
-                    <TextView
+                    <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/total"
-                        android:textSize="12sp"
+
                         android:textColor="@color/text_secondary"
                         android:textAllCaps="true"
                         android:letterSpacing="0.06"
@@ -157,23 +156,22 @@
                     android:orientation="vertical"
                     android:gravity="center">
 
-                    <TextView
+                    <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                         android:id="@+id/tvWatchingTvCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0"
-                        android:textSize="20sp"
+
                         android:textStyle="bold"
                         android:textColor="@color/success_text"
-                        android:fontFamily="@font/montserrat_semibold"
                         android:tag="font_heading"
                         tools:text="3" />
 
-                    <TextView
+                    <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/tv_shows"
-                        android:textSize="12sp"
+
                         android:textColor="@color/text_secondary"
                         android:textAllCaps="true"
                         android:letterSpacing="0.06"
@@ -196,23 +194,22 @@
                     android:orientation="vertical"
                     android:gravity="center">
 
-                    <TextView
+                    <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                         android:id="@+id/tvWatchingMoviesCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0"
-                        android:textSize="20sp"
+
                         android:textStyle="bold"
                         android:textColor="@color/info_text"
-                        android:fontFamily="@font/montserrat_semibold"
                         android:tag="font_heading"
                         tools:text="2" />
 
-                    <TextView
+                    <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/movies"
-                        android:textSize="12sp"
+
                         android:textColor="@color/text_secondary"
                         android:textAllCaps="true"
                         android:letterSpacing="0.06"
@@ -229,7 +226,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
+            android:layout_marginHorizontal="@dimen/spacing_16"
             android:layout_marginBottom="10dp"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
@@ -278,8 +275,8 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:paddingHorizontal="16dp"
-            android:paddingBottom="8dp">
+            android:paddingHorizontal="@dimen/spacing_16"
+            android:paddingBottom="@dimen/spacing_8">
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
@@ -305,14 +302,14 @@
                         app:tint="@color/text_secondary"
                         android:contentDescription="@string/search_hint" />
 
-                    <EditText
+                    <EditText style="@style/TextAppearance.MovieTime.Label"
                         android:id="@+id/etSearch"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_marginStart="10dp"
                         android:background="@android:color/transparent"
                         android:hint="@string/search_in_list"
-                        android:textSize="13sp"
+
                         android:textColor="@color/text_primary"
                         android:textColorHint="@color/text_hint"
                         android:inputType="text"
@@ -349,7 +346,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
-                android:paddingTop="4dp"
+                android:paddingTop="@dimen/spacing_4"
                 android:paddingBottom="88dp"
                 tools:listitem="@layout/item_watching" />
 
@@ -361,14 +358,14 @@
                 android:layout_gravity="center"
                 android:orientation="vertical"
                 android:gravity="center"
-                android:padding="32dp"
+                android:padding="@dimen/spacing_32"
                 android:visibility="gone">
 
                 <FrameLayout
                     android:layout_width="72dp"
                     android:layout_height="72dp"
                     android:background="@drawable/bg_icon_glow_success"
-                    android:layout_marginBottom="16dp">
+                    android:layout_marginBottom="@dimen/spacing_16">
 
                     <ImageView
                         android:layout_width="34dp"
@@ -391,17 +388,17 @@
                     android:tag="font_heading"
                     android:gravity="center" />
 
-                <TextView
+                <TextView style="@style/TextAppearance.MovieTime.Label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/add_content_to_planned"
-                    android:textSize="13sp"
+
                     android:textColor="@color/text_secondary"
                     android:gravity="center"
                     android:layout_marginTop="6dp"
-                    android:layout_marginBottom="20dp" />
+                    android:layout_marginBottom="@dimen/spacing_20" />
 
-                <com.google.android.material.button.MaterialButton
+                <com.google.android.material.button.MaterialButton style="@style/TextAppearance.MovieTime.Label"
                     android:id="@+id/btnBrowseContent"
                     android:layout_width="wrap_content"
                     android:layout_height="44dp"
@@ -410,8 +407,6 @@
                     app:iconTint="@color/black"
                     app:backgroundTint="#10B981"
                     android:textColor="@color/black"
-                    android:textSize="13sp"
-                    android:fontFamily="@font/montserrat_semibold"
                     app:cornerRadius="22dp" />
 
             </LinearLayout>
@@ -429,15 +424,15 @@
                 <com.google.android.material.progressindicator.CircularProgressIndicator
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
+                    android:layout_marginBottom="@dimen/spacing_12"
                     app:indicatorColor="#10B981"
                     app:trackColor="#2010B981" />
 
-                <TextView
+                <TextView style="@style/TextAppearance.MovieTime.Label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/loading"
-                    android:textSize="13sp"
+
                     android:textColor="@color/text_secondary" />
 
             </LinearLayout>
@@ -452,7 +447,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        android:layout_margin="20dp"
+        android:layout_margin="@dimen/spacing_20"
         android:contentDescription="@string/add_to_watching"
         android:src="@drawable/ic_add_24"
         app:tint="@color/black"

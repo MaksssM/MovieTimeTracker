@@ -714,7 +714,7 @@ class EnhancedMainFragment : Fragment() {
                         ColorUtils.blendARGB(Color.parseColor("#1E1E2A"), vividDominant, 0.35f)
                     )
                 ).apply {
-                    cornerRadius = 24f * ctx.resources.displayMetrics.density
+                    cornerRadius = ctx.resources.getDimension(com.example.movietime.R.dimen.radius_24)
                     setStroke(
                         (1f * ctx.resources.displayMetrics.density).toInt(),
                         Color.parseColor("#33FFFFFF")

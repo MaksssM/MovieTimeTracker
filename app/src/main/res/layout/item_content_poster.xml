@@ -6,7 +6,7 @@
     android:layout_height="wrap_content"
     android:layout_marginEnd="14dp"
     android:layout_marginBottom="10dp"
-    app:cardCornerRadius="20dp"
+    app:cardCornerRadius="@dimen/radius_20"
     app:cardElevation="0dp"
     app:cardBackgroundColor="@android:color/transparent"
     android:clickable="true"
@@ -62,15 +62,14 @@
                         app:tint="#FBBF24"
                         android:contentDescription="@null" />
 
-                    <TextView
+                    <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                         android:id="@+id/tvRating"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="4dp"
+                        android:layout_marginStart="@dimen/spacing_4"
                         android:textColor="@color/text_primary"
-                        android:textSize="12sp"
+
                         android:textStyle="bold"
-                        android:fontFamily="@font/montserrat_semibold"
                        
                         tools:text="8.5" />
 

@@ -4,8 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
-    app:cardCornerRadius="12dp"
+    android:layout_marginBottom="@dimen/spacing_12"
+    app:cardCornerRadius="@dimen/radius_12"
     app:cardBackgroundColor="@color/glass_surface_low"
     app:cardElevation="0dp"
     android:clickable="true"
@@ -16,7 +16,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="8dp">
+        android:padding="@dimen/spacing_8">
 
         <ImageView
             android:id="@+id/ivPoster"
@@ -33,15 +33,15 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="@dimen/spacing_16"
             android:layout_gravity="center_vertical">
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.Body"
                 android:id="@+id/tvTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_primary"
-                android:textSize="16sp"
+
                 android:textStyle="bold"
                 android:maxLines="1"
                 android:ellipsize="end"
@@ -51,15 +51,15 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="@dimen/spacing_4"
                 android:gravity="center_vertical">
 
-                <TextView
+                <TextView style="@style/TextAppearance.MovieTime.Label"
                     android:id="@+id/tvYear"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/text_secondary"
-                    android:textSize="13sp"
+
                     tools:text="2012" />
 
                 <TextView
@@ -74,13 +74,13 @@
                     android:src="@drawable/ic_star_filled"
                     app:tint="@color/rating_text" />
 
-                <TextView
+                <TextView style="@style/TextAppearance.MovieTime.Label"
                     android:id="@+id/tvRating"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="2dp"
                     android:textColor="@color/rating_text"
-                    android:textSize="13sp"
+
                     android:textStyle="bold"
                     tools:text="8.1" />
 
@@ -93,7 +93,7 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:layout_gravity="center_vertical"
-            android:layout_marginEnd="8dp"
+            android:layout_marginEnd="@dimen/spacing_8"
             android:src="@drawable/ic_check_circle"
             app:tint="@color/action_watched"
             android:visibility="gone"

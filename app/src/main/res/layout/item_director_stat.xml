@@ -23,8 +23,8 @@
     <com.google.android.material.card.MaterialCardView
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:layout_marginStart="8dp"
-        app:cardCornerRadius="24dp"
+        android:layout_marginStart="@dimen/spacing_8"
+        app:cardCornerRadius="@dimen/radius_24"
         app:cardElevation="2dp"
         app:strokeWidth="0dp">
 
@@ -44,7 +44,7 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:orientation="vertical"
-        android:layout_marginStart="12dp">
+        android:layout_marginStart="@dimen/spacing_12">
 
         <TextView
             android:id="@+id/tvDirectorName"
@@ -57,20 +57,20 @@
             android:ellipsize="end"
             tools:text="Christopher Nolan" />
 
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.Label"
             android:id="@+id/tvMoviesCount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="13sp"
+
             android:textColor="?attr/colorOnSurfaceVariant"
             android:layout_marginTop="2dp"
             tools:text="8 фильмов • 18 ч" />
 
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.Caption"
             android:id="@+id/tvMovieTitles"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="11sp"
+
             android:textColor="?attr/colorOnSurfaceVariant"
             android:alpha="0.7"
             android:maxLines="1"

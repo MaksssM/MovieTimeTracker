@@ -16,14 +16,14 @@
         app:navigationIconTint="?attr/colorOnSurface"
         app:titleTextColor="?attr/colorOnSurface" />
 
-    <TextView
+    <TextView style="@style/TextAppearance.MovieTime.Label"
         android:id="@+id/tvSubtitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingHorizontal="16dp"
-        android:paddingBottom="8dp"
+        android:paddingHorizontal="@dimen/spacing_16"
+        android:paddingBottom="@dimen/spacing_8"
         android:textColor="@color/text_secondary"
-        android:textSize="13sp"
+
         tools:text="Запланированные фильмы до 100 минут" />
 
     <androidx.recyclerview.widget.RecyclerView
@@ -32,7 +32,7 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:clipToPadding="false"
-        android:padding="16dp"
+        android:padding="@dimen/spacing_16"
         tools:listitem="@layout/item_collection_movie" />
 
     <TextView

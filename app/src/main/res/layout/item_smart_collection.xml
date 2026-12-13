@@ -5,10 +5,10 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="208dp"
     android:layout_height="148dp"
-    android:layout_marginEnd="12dp"
+    android:layout_marginEnd="@dimen/spacing_12"
     android:clickable="true"
     android:focusable="true"
-    app:cardCornerRadius="16dp"
+    app:cardCornerRadius="@dimen/radius_16"
     app:cardElevation="0dp"
     app:strokeWidth="1dp"
     app:strokeColor="@color/outline_variant"
@@ -35,20 +35,20 @@
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
             android:orientation="vertical"
-            android:padding="12dp">
+            android:padding="@dimen/spacing_12">
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.Body"
                 android:id="@+id/tvSmartTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:textColor="@android:color/white"
-                android:textSize="16sp"
+
                 android:textStyle="bold"
                 tools:text="Короткое и меткое" />
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                 android:id="@+id/tvSmartSubtitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -56,7 +56,7 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:textColor="#CBD5E1"
-                android:textSize="12sp"
+
                 tools:text="Запланированные фильмы до 100 минут · 3" />
 
         </LinearLayout>

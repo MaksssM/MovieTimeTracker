@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="140dp"
     android:layout_height="wrap_content"
-    android:layout_margin="4dp"
+    android:layout_margin="@dimen/spacing_4"
     android:orientation="vertical"
     android:foreground="?attr/selectableItemBackgroundBorderless"
     android:clickable="true"
@@ -17,7 +17,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            app:cardCornerRadius="12dp"
+            app:cardCornerRadius="@dimen/radius_12"
             app:cardElevation="4dp"
             app:strokeWidth="0dp"
             app:cardBackgroundColor="@color/poster_placeholder_dark">
@@ -39,23 +39,23 @@
             android:layout_gravity="bottom"
             android:background="@drawable/gradient_overlay" />
 
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
             android:id="@+id/tvRating"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="top|end"
-            android:layout_margin="8dp"
+            android:layout_margin="@dimen/spacing_8"
             android:background="@drawable/bg_rating_badge"
             android:paddingHorizontal="6dp"
             android:paddingVertical="2dp"
             android:textColor="@color/text_on_dark"
-            android:textSize="12sp"
+
             android:textStyle="bold"
             tools:text="8.5" />
 
     </FrameLayout>
 
-    <TextView
+    <TextView style="@style/TextAppearance.MovieTime.Label"
         android:id="@+id/tvTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -65,7 +65,7 @@
         android:maxLines="2"
         android:minLines="2"
         android:textColor="@color/text_primary"
-        android:textSize="13sp"
+
         android:textStyle="bold"
         tools:text="Movie Title" />
 

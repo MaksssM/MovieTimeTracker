@@ -49,7 +49,7 @@
         android:layout_height="match_parent"
         android:layout_gravity="start"
         android:background="@drawable/bg_drawer_modern"
-        android:paddingBottom="20dp"
+        android:paddingBottom="@dimen/spacing_20"
         android:fitsSystemWindows="true"
         app:headerLayout="@layout/nav_header"
         app:menu="@menu/nav_menu"
