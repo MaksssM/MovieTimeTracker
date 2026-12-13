@@ -5,6 +5,7 @@ import kotlinx.coroutines.CancellationException
 import androidx.lifecycle.asFlow
 import com.example.movietime.data.api.TmdbApi
 import com.example.movietime.data.model.*
+import com.example.movietime.util.WatchTimeCalculator
 import kotlinx.coroutines.flow.*
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -19,27 +20,18 @@ class SimpleEnhancedRepository @Inject constructor(
 
     // Real data from database using LiveData flow
     fun getDetailedStatistics(): Flow<BasicStatistics> =
-        combine(
-            appRepository.getWatchedItems().asFlow(),
-            appRepository.getWatchedEpisodeProgress()
-        ) { watchedItems, episodeProgress ->
+        appRepository.getWatchedItems().asFlow()
+            .map { watchedItems ->
             android.util.Log.d("SimpleEnhancedRepository", "getDetailedStatistics: got ${watchedItems.size} watched items")
             try {
                 val totalWatchedMovies = watchedItems.count { it.mediaType == "movie" }
                 val totalWatchedTvShows = watchedItems.count { it.mediaType == "tv" }
 
-                // Calculate watch time from runtime, multiplying by watchCount for rewatches.
-                // Plus minutes from ticked episodes of shows still in progress
-                // (not yet in the watched table — finished ones are excluded to avoid doubles).
-                val watchedTvIds = watchedItems
-                    .filter { it.mediaType == "tv" }
-                    .map { it.id }
-                    .toSet()
-                val progressMinutes = episodeProgress
-                    .filter { it.tvShowId !in watchedTvIds }
-                    .sumOf { it.episodeRuntime ?: 0 }
+                // Canonical total watch time (see WatchTimeCalculator): watched
+                // items only, so home strip, Watched header and statistics agree.
+                // In-progress episode minutes are intentionally not added here.
                 val totalWatchTimeMinutes =
-                    watchedItems.sumOf { (it.runtime ?: 0) * it.watchCount } + progressMinutes
+                    WatchTimeCalculator.totalMinutes(watchedItems).toInt()
 
 
                 // Calculate average user rating from items with ratings

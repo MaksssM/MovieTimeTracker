@@ -47,6 +47,21 @@ object NextEpisodeAir {
     }
 }
 
+/** Picks the "next episode" label target from per-episode progress. */
+object NextEpisodePicker {
+
+    /**
+     * Earliest unwatched episode. Season 0 (Specials) sorts first by number,
+     * which would wrongly label the next episode as e.g. S0E1 for a show the
+     * user is watching in season 4 — so regular seasons win while any remain.
+     */
+    fun nextUnwatched(progress: List<TvShowProgress>): TvShowProgress? {
+        val unwatchedRegular = progress.filter { !it.watched && it.seasonNumber > 0 }
+        val pool = unwatchedRegular.ifEmpty { progress.filter { !it.watched } }
+        return pool.minByOrNull { it.seasonNumber * 1000 + it.episodeNumber }
+    }
+}
+
 /**
  * Repository for the "Today" digest screen.
  * Aggregates data from multiple sources for the daily digest.
@@ -342,10 +357,8 @@ class TodayRepository @Inject constructor(
                     val watchedEpisodes = progress.count { it.watched }
                     
                     if (watchedEpisodes < totalEpisodes) {
-                        // Find the next unwatched episode
-                        val nextUnwatched = progress
-                            .filter { !it.watched }
-                            .minByOrNull { it.seasonNumber * 1000 + it.episodeNumber }
+                        // Find the next unwatched episode (regular seasons before Specials)
+                        val nextUnwatched = NextEpisodePicker.nextUnwatched(progress)
                         
                         val lastWatched = progress
                             .filter { it.watched }

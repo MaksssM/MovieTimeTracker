@@ -5,6 +5,7 @@ import kotlinx.coroutines.CancellationException
 import android.util.Log
 import com.example.movietime.data.db.*
 import com.example.movietime.util.LanguageManager
+import com.example.movietime.util.WatchTimeCalculator
 import com.example.movietime.data.model.Genre
 import com.example.movietime.data.model.DetailedStatistics
 import com.example.movietime.data.model.GenreStatItem
@@ -335,27 +336,10 @@ class StatisticsRepository @Inject constructor(
         val movies = allWatched.filter { it.mediaType == "movie" }
         val tvShows = allWatched.filter { it.mediaType == "tv" }
 
-        // Minutes from ticked episodes of shows still in progress.
-        // Finished shows live in the watched table already — excluded here
-        // so the same minutes are never counted twice.
-        val inProgressMinutes = tvShowProgressDao.getAllSync()
-            .filter { progress ->
-                progress.watched && tvShows.none { it.id == progress.tvShowId }
-            }
-            .sumOf { it.episodeRuntime ?: 0 }
-            .toLong()
-
-        // Total watch time
-        var totalWatchTime = 0L
-        movies.forEach { movie ->
-            totalWatchTime += (movie.runtime ?: 0) * movie.watchCount
-        }
-        tvShows.forEach { tv ->
-            val episodeRuntime = tv.episodeRuntime ?: 45
-            val episodes = tv.totalEpisodes ?: 1
-            totalWatchTime += episodeRuntime.toLong() * episodes
-        }
-        totalWatchTime += inProgressMinutes
+        // Total watch time: canonical WatchTimeCalculator over watched items
+        // only, so home strip, Watched header and statistics always agree.
+        // (In-progress episode minutes are intentionally not added here.)
+        val totalWatchTime = WatchTimeCalculator.totalMinutes(allWatched)
         
         // Average ratings
         val movieRatings = movies.mapNotNull { it.userRating }
@@ -376,15 +360,7 @@ class StatisticsRepository @Inject constructor(
         
         val totalItems = allWatched.size.toFloat().coerceAtLeast(1f)
         val favoriteGenres = genreCounts.map { (genreId, items) ->
-            val genreWatchTime = items.sumOf { item ->
-                if (item.mediaType == "movie") {
-                    (item.runtime ?: 0).toLong() * item.watchCount
-                } else {
-                    val episodeRuntime = item.episodeRuntime ?: 45
-                    val episodes = item.totalEpisodes ?: 1
-                    episodeRuntime.toLong() * episodes
-                }
-            }
+            val genreWatchTime = items.sumOf { item -> WatchTimeCalculator.itemMinutes(item) }
             val avgRating = items.mapNotNull { it.userRating }.average().toFloat()
                 .let { if (it.isNaN()) 0f else it }
             
@@ -582,18 +558,9 @@ class StatisticsRepository @Inject constructor(
         val movieRuntimes = movies.mapNotNull { it.runtime }.filter { it > 0 }
         val avgMovieRuntime = if (movieRuntimes.isNotEmpty()) movieRuntimes.average().toInt() else 0
         
-        // Separate watch times
-        var totalWatchTimeMovies = 0L
-        movies.forEach { movie ->
-            totalWatchTimeMovies += (movie.runtime ?: 0).toLong() * movie.watchCount
-        }
-        var totalWatchTimeTvShows = 0L
-        tvShows.forEach { tv ->
-            val episodeRuntime = tv.episodeRuntime ?: 45
-            val episodes = tv.totalEpisodes ?: 1
-            totalWatchTimeTvShows += episodeRuntime.toLong() * episodes
-        }
-        totalWatchTimeTvShows += inProgressMinutes
+        // Separate watch times (same canonical computation as the total above)
+        val totalWatchTimeMovies = movies.sumOf { WatchTimeCalculator.itemMinutes(it) }
+        val totalWatchTimeTvShows = tvShows.sumOf { WatchTimeCalculator.itemMinutes(it) }
         
         // Average movies per month
         val avgMoviesPerMonth = if (daysSinceFirst >= 30) {

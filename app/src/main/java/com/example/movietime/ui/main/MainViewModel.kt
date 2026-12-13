@@ -13,6 +13,7 @@ import com.example.movietime.data.repository.AppRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import com.example.movietime.util.Utils
+import com.example.movietime.util.WatchTimeCalculator
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -30,25 +31,10 @@ class MainViewModel @Inject constructor(
 
     val listIsEmpty: LiveData<Boolean> = watchedList.map { it.isEmpty() }
 
-    // New: total minutes across all watched items (treat null runtime as 0)
-    // Multiply runtime by watchCount to account for rewatches
+    // Total watch time across all watched items — canonical computation
+    // shared with statistics (see WatchTimeCalculator) so every screen agrees.
     val totalMinutes: LiveData<Int> = watchedList.map { list ->
-        val sum = list.sumOf { (it.runtime ?: 0) * it.watchCount }
-        // Log details for debugging
-        val details = list.map { item ->
-            val runtimeStr = if (item.runtime == null) "null" else item.runtime.toString()
-            "${item.title}(id:${item.id},type:${item.mediaType},runtime:$runtimeStr,count:${item.watchCount})"
-        }
-
-        val movieCount = list.count { it.mediaType == "movie" }
-        val tvCount = list.count { it.mediaType == "tv" }
-        val movieRuntime = list.filter { it.mediaType == "movie" }.sumOf { (it.runtime ?: 0) * it.watchCount }
-        val tvRuntime = list.filter { it.mediaType == "tv" }.sumOf { (it.runtime ?: 0) * it.watchCount }
-
-        Log.d("MainViewModel", "watchedList updated: total count=${list.size}, movies=$movieCount, tv=$tvCount")
-        Log.d("MainViewModel", "Runtime breakdown: movies=$movieRuntime min, tv=$tvRuntime min, total=$sum min")
-        Log.d("MainViewModel", "Items: $details")
-        sum
+        WatchTimeCalculator.totalMinutes(list).toInt()
     }
 
     // Add watched item (used for undo)
@@ -154,7 +140,7 @@ class MainViewModel @Inject constructor(
             try {
                 // Load data from watched items only
                 repository.getWatchedItems().asFlow().collect { watchedItems ->
-                    val totalMinutes = watchedItems.sumOf { (it.runtime ?: 0) * it.watchCount }
+                    val totalMinutes = WatchTimeCalculator.totalMinutes(watchedItems).toInt()
                     val movieCount = watchedItems.count { it.mediaType == "movie" }
                     val tvShowCount = watchedItems.count { it.mediaType == "tv" }
 
