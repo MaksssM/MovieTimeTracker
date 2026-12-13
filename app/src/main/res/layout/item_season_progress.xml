@@ -27,22 +27,22 @@
             android:paddingEnd="16dp"
             android:background="?attr/selectableItemBackground">
 
-            <!-- Season Checkbox with custom styling -->
+            <!-- Season Checkbox: toggles the whole season. The default button
+                 drawable must stay (button="@null" hides the checkbox entirely). -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="10dp"
                 app:cardElevation="0dp"
-                app:cardBackgroundColor="#25FAFAFA">
+                app:cardBackgroundColor="@color/surface_variant">
 
                 <com.google.android.material.checkbox.MaterialCheckBox
                     android:id="@+id/cbSeason"
                     android:layout_width="44dp"
                     android:layout_height="44dp"
-                    android:button="@null"
                     android:gravity="center"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    app:buttonTint="#FAFAFA"
+                    app:buttonTint="@color/primary"
                     app:useMaterialThemeColors="false" />
             </com.google.android.material.card.MaterialCardView>
 
