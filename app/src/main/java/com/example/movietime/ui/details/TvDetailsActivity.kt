@@ -941,22 +941,17 @@ class TvDetailsActivity : BaseActivity() {
     }
 
     private fun applyDynamicColors(bitmap: android.graphics.Bitmap) {
-        androidx.palette.graphics.Palette.from(bitmap).generate { palette ->
-            palette?.let {
-                val dominantColor = it.getDominantColor(androidx.core.content.ContextCompat.getColor(this, R.color.primary))
-                val vibrantColor = it.getVibrantColor(androidx.core.content.ContextCompat.getColor(this, R.color.accent_primary))
-                
-                // Apply to CollapsingToolbar
-                binding.toolbarLayout.setContentScrimColor(dominantColor)
-                binding.toolbarLayout.setStatusBarScrimColor(dominantColor)
-                
-                // Apply to status bar
-                window.statusBarColor = dominantColor
-
-                // Apply to buttons
-                binding.fabAdd.backgroundTintList = android.content.res.ColorStateList.valueOf(vibrantColor)
-                binding.btnAddToCollection.backgroundTintList = android.content.res.ColorStateList.valueOf(vibrantColor)
-            }
+        androidx.palette.graphics.Palette.from(bitmap).maximumColorCount(12).generate { palette ->
+            val dominant = palette?.let { com.example.movietime.util.PaletteTint.dominantFromPalette(it) }
+                ?: return@generate
+            // Poster-tinted ambient treatment: darken toward black so white
+            // text stays readable, then tint the poster scrim, the collapsed
+            // toolbar scrims and the status bar with the artwork's own hue.
+            val scrim = com.example.movietime.util.PaletteTint.darkened(dominant)
+            binding.viewPosterTint.background = com.example.movietime.util.PaletteTint.verticalScrim(scrim)
+            binding.toolbarLayout.setContentScrimColor(scrim)
+            binding.toolbarLayout.setStatusBarScrimColor(scrim)
+            window.statusBarColor = scrim
         }
     }
 }

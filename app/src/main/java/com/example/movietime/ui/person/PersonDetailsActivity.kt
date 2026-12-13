@@ -116,12 +116,30 @@ class PersonDetailsActivity : BaseActivity() {
                     supportActionBar?.title = it.name
                     binding.tvName.text = it.name
 
-                    // Photo
+                    // Photo — tint the ambient glow + status bar from its palette
                     val photoUrl = it.profilePath?.let { path -> "https://image.tmdb.org/t/p/w342$path" }
                     binding.ivPhoto.load(photoUrl) {
                         crossfade(200)
                         placeholder(R.drawable.ic_placeholder)
                         error(R.drawable.ic_placeholder)
+                        allowHardware(false)
+                        listener(
+                            onSuccess = { _, result ->
+                                val bitmap = (result.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap
+                                if (bitmap != null) {
+                                    androidx.palette.graphics.Palette.from(bitmap).maximumColorCount(12)
+                                        .generate { palette ->
+                                            val dominant = palette?.let { p ->
+                                                com.example.movietime.util.PaletteTint.dominantFromPalette(p)
+                                            } ?: return@generate
+                                            val scrim = com.example.movietime.util.PaletteTint.darkened(dominant)
+                                            binding.viewPersonGlow.background =
+                                                com.example.movietime.util.PaletteTint.verticalScrim(scrim, endAlpha = 190)
+                                            window.statusBarColor = scrim
+                                        }
+                                }
+                            }
+                        )
                     }
 
                     // Department

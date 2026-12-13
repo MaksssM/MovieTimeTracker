@@ -7,6 +7,14 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_main_premium">
 
+    <!-- Ambient glow tinted from the profile photo palette (set at runtime) -->
+    <View
+        android:id="@+id/viewPersonGlow"
+        android:layout_width="match_parent"
+        android:layout_height="460dp"
+        android:layout_gravity="top"
+        tools:ignore="Overdraw" />
+
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBarLayout"
         android:layout_width="match_parent"

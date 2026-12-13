@@ -81,12 +81,33 @@ class SmartCollectionDetailsActivity : BaseActivity() {
                 supportActionBar?.title = getString(smart.titleRes)
                 binding.tvSubtitle.text = getString(smart.descRes)
                 adapter.submitList(smart.items)
+                applyPosterTint(smart.items.firstOrNull()?.posterPath)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 binding.tvEmpty.visibility = View.VISIBLE
                 binding.rvItems.visibility = View.GONE
             }
+        }
+    }
+
+    /** Subtle ambient wash on the screen background from the first poster's palette. */
+    private fun applyPosterTint(posterPath: String?) {
+        if (posterPath.isNullOrEmpty()) return
+        val url = "https://image.tmdb.org/t/p/w342$posterPath"
+        lifecycleScope.launch {
+            val dominant = com.example.movietime.util.PaletteTint.dominantFromUrl(this@SmartCollectionDetailsActivity, url)
+                ?: return@launch
+            val base = androidx.core.content.ContextCompat.getColor(
+                this@SmartCollectionDetailsActivity, com.example.movietime.R.color.background
+            )
+            binding.rootLayout.background = android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(
+                    com.example.movietime.util.PaletteTint.blendOn(base, dominant, 0.22f),
+                    com.example.movietime.util.PaletteTint.blendOn(base, dominant, 0.07f)
+                )
+            )
         }
     }
 }

@@ -637,10 +637,42 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
         safeBinding.tvSubtitle.text = subtext
         safeBinding.tvSubtitle.isVisible = subtext.isNotBlank()
 
+        // Tint the result card from the picked poster's palette (final pick only —
+        // during the spin animation candidates cycle too fast to tint per frame).
+        if (isFinal) {
+            val ctx = requireContext()
+            val defaultBg = androidx.core.content.ContextCompat.getColor(ctx, R.color.card_background)
+            safeBinding.cardResult.setCardBackgroundColor(defaultBg)
+            safeBinding.cardResult.strokeColor =
+                androidx.core.content.ContextCompat.getColor(ctx, R.color.outline_variant)
+        }
+
         safeBinding.ivPoster.load(candidate.posterPath?.let { "https://image.tmdb.org/t/p/w342$it" }) {
             crossfade(true)
             placeholder(R.drawable.ic_placeholder)
             error(R.drawable.ic_placeholder)
+            allowHardware(false)
+            if (isFinal) {
+                listener(
+                    onSuccess = { _, result ->
+                        val bitmap = (result.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap
+                        if (bitmap != null) {
+                            androidx.palette.graphics.Palette.from(bitmap).maximumColorCount(12).generate { palette ->
+                                val dominant = palette?.let { p ->
+                                    com.example.movietime.util.PaletteTint.dominantFromPalette(p)
+                                } ?: return@generate
+                                val ctx = requireContext()
+                                val base = androidx.core.content.ContextCompat.getColor(ctx, R.color.card_background)
+                                safeBinding.cardResult.setCardBackgroundColor(
+                                    com.example.movietime.util.PaletteTint.blendOn(base, dominant, 0.35f)
+                                )
+                                safeBinding.cardResult.strokeColor =
+                                    androidx.core.graphics.ColorUtils.setAlphaComponent(dominant, 170)
+                            }
+                        }
+                    }
+                )
+            }
         }
     }
 

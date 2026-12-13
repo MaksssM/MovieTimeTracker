@@ -57,8 +57,9 @@
                 app:layout_collapseParallaxMultiplier="0.7"
                 tools:src="@tools:sample/backgrounds/scenic" />
 
-            <!-- Premium multi-layer gradient overlay -->
+            <!-- Premium multi-layer gradient overlay (tinted from poster palette at runtime) -->
             <View
+                android:id="@+id/viewPosterTint"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@drawable/bg_poster_overlay_premium"
