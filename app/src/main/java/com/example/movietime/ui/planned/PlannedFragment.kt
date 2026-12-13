@@ -287,7 +287,25 @@ class PlannedFragment : Fragment() {
             startActivity(Intent(requireContext(), EnhancedSearchActivity::class.java))
         }
 
-        binding.btnBrowseContent.setOnClickListener {
+        // Shared empty-state component content (icon/texts/action)
+        binding.layoutEmpty.apply {
+            ivEmptyIcon.setImageResource(com.example.movietime.R.drawable.ic_bookmark_24)
+            androidx.core.widget.ImageViewCompat.setImageTintList(
+                ivEmptyIcon,
+                android.content.res.ColorStateList.valueOf(0xFFE4E4E7.toInt())
+            )
+            tvEmptyTitle.text = getString(com.example.movietime.R.string.no_planned_content)
+            tvEmptyMessage.apply {
+                text = getString(com.example.movietime.R.string.add_content_to_planned)
+                isVisible = true
+            }
+            btnEmptyAction.apply {
+                text = getString(com.example.movietime.R.string.browse_content)
+                isVisible = true
+            }
+        }
+
+        binding.layoutEmpty.btnEmptyAction.setOnClickListener {
             startActivity(Intent(requireContext(), EnhancedSearchActivity::class.java))
         }
     }
@@ -393,7 +411,7 @@ class PlannedFragment : Fragment() {
         viewModel.isLoading.observe(viewLifecycleOwner) { isLoading ->
             binding.layoutLoading.isVisible = isLoading
             binding.rvPlanned.isVisible = !isLoading && (viewModel.plannedContent.value?.isNotEmpty() == true)
-            binding.layoutEmpty.isVisible = !isLoading && (viewModel.plannedContent.value?.isEmpty() == true)
+            binding.layoutEmpty.root.isVisible = !isLoading && (viewModel.plannedContent.value?.isEmpty() == true)
         }
     }
 
@@ -421,21 +439,21 @@ class PlannedFragment : Fragment() {
 
         if (filteredContent.isEmpty()) {
             binding.rvPlanned.isVisible = false
-            binding.layoutEmpty.isVisible = true
+            binding.layoutEmpty.root.isVisible = true
         } else {
             binding.rvPlanned.isVisible = true
-            binding.layoutEmpty.isVisible = false
+            binding.layoutEmpty.root.isVisible = false
             binding.rvPlanned.scheduleLayoutAnimation()
         }
     }
 
     private fun showEmptyState() {
         binding.rvPlanned.isVisible = false
-        binding.layoutEmpty.isVisible = true
+        binding.layoutEmpty.root.isVisible = true
     }
 
     private fun showContent() {
         binding.rvPlanned.isVisible = true
-        binding.layoutEmpty.isVisible = false
+        binding.layoutEmpty.root.isVisible = false
     }
 }

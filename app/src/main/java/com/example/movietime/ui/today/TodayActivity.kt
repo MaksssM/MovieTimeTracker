@@ -39,6 +39,7 @@ class TodayActivity : BaseActivity() {
         setContentView(binding.root)
 
         setupUI()
+        setupEmptyState()
         setupAdapters()
         setupClickListeners()
         observeViewModel()
@@ -63,6 +64,36 @@ class TodayActivity : BaseActivity() {
             viewModel.refreshData()
         }
         binding.swipeRefresh.setColorSchemeResources(R.color.primary, R.color.accent)
+    }
+
+    private fun setupEmptyState() {
+        // Shared component in its bare-icon variant: transparent frame,
+        // large faded icon (frame only carries the icon, hiding it would hide both)
+        binding.emptyState.apply {
+            layoutEmptyIcon.apply {
+                background = null
+                layoutParams = (layoutParams as? android.widget.FrameLayout.LayoutParams)?.apply {
+                    width = (120 * resources.displayMetrics.density).toInt()
+                    height = (120 * resources.displayMetrics.density).toInt()
+                } ?: layoutParams
+            }
+            ivEmptyIcon.apply {
+                setImageResource(R.drawable.ic_today_empty)
+                androidx.core.widget.ImageViewCompat.setImageTintList(this, null)
+                alpha = 0.5f
+                layoutParams = (layoutParams as? android.widget.FrameLayout.LayoutParams)?.apply {
+                    width = (120 * resources.displayMetrics.density).toInt()
+                    height = (120 * resources.displayMetrics.density).toInt()
+                } ?: layoutParams
+                isVisible = true
+            }
+            tvEmptyTitle.text = getString(R.string.today_empty_title)
+            tvEmptyMessage.apply {
+                text = getString(R.string.today_empty_description)
+                isVisible = true
+            }
+            btnEmptyAction.isVisible = false
+        }
     }
 
     private fun setupAdapters() {
@@ -205,7 +236,7 @@ class TodayActivity : BaseActivity() {
                       digest.upcomingThisWeek.isEmpty() &&
                       digest.continueWatching.isEmpty()
         
-        binding.emptyState.isVisible = isEmpty
+        binding.emptyState.root.isVisible = isEmpty
     }
 
     private fun openContent(id: Int, mediaType: String) {

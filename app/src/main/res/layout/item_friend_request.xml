@@ -80,7 +80,7 @@
             app:iconTint="@android:color/white"
             app:backgroundTint="#22C55E"
             app:cornerRadius="22dp"
-            style="@style/Widget.Material3.Button.IconButton.Filled" />
+            style="@style/Widget.MovieTime.IconButton.Filled" />
 
         <!-- Decline button -->
         <com.google.android.material.button.MaterialButton
@@ -98,7 +98,7 @@
             app:iconTint="@android:color/white"
             app:backgroundTint="#EF4444"
             app:cornerRadius="22dp"
-            style="@style/Widget.Material3.Button.IconButton.Filled" />
+            style="@style/Widget.MovieTime.IconButton.Filled" />
 
     </LinearLayout>
 

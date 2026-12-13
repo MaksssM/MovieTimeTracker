@@ -27,7 +27,8 @@
                 android:layout_height="80dp"
                 android:layout_marginBottom="@dimen/spacing_16"
                 android:src="@drawable/ic_movie_24"
-                app:tint="?attr/colorPrimary" />
+                app:tint="?attr/colorPrimary"
+            android:contentDescription="@null" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -51,7 +52,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/back"
-                style="@style/Widget.Material3.Button.TonalButton" />
+                style="@style/Widget.MovieTime.Button.Tonal" />
 
         </LinearLayout>
 

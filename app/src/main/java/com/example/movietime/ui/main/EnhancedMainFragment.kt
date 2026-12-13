@@ -15,6 +15,7 @@ import android.view.animation.DecelerateInterpolator
 import android.view.animation.OvershootInterpolator
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.doOnPreDraw
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -94,6 +95,7 @@ class EnhancedMainFragment : Fragment() {
 
         setupClickListeners()
         setupCardPressEffects()
+        setupEmptyRecentActivity()
         setupRecentActivity()
         setupRecommendations()
         setupContinueWatching()
@@ -347,12 +349,12 @@ class EnhancedMainFragment : Fragment() {
                 if (activities.isNotEmpty()) {
                     android.util.Log.d("EnhancedMainFragment", "Submitting ${activities.size} items to adapter")
                     binding.rvRecentActivity.visibility = View.VISIBLE
-                    binding.emptyRecentActivity.visibility = View.GONE
+                    binding.emptyRecentActivity.root.visibility = View.GONE
                     recentActivityAdapter.submitList(activities)
                 } else {
                     android.util.Log.d("EnhancedMainFragment", "No recent activities to display")
                     binding.rvRecentActivity.visibility = View.GONE
-                    binding.emptyRecentActivity.visibility = View.VISIBLE
+                    binding.emptyRecentActivity.root.visibility = View.VISIBLE
                 }
             }
         }
@@ -1064,6 +1066,28 @@ class EnhancedMainFragment : Fragment() {
             layoutManager = androidx.recyclerview.widget.LinearLayoutManager(requireContext(), androidx.recyclerview.widget.LinearLayoutManager.HORIZONTAL, false)
             setHasFixedSize(true)
             setItemViewCacheSize(10)
+        }
+    }
+
+    private fun setupEmptyRecentActivity() {
+        // Shared component in bare-icon variant: transparent frame,
+        // small faded history icon, single label in the message slot.
+        binding.emptyRecentActivity.apply {
+            layoutEmptyIcon.background = null
+            ivEmptyIcon.apply {
+                setImageResource(com.example.movietime.R.drawable.ic_history_24)
+                androidx.core.widget.ImageViewCompat.setImageTintList(
+                    this,
+                    android.content.res.ColorStateList.valueOf(0xFF94A3B8.toInt())
+                )
+                alpha = 0.25f
+            }
+            tvEmptyTitle.isVisible = false
+            tvEmptyMessage.apply {
+                text = getString(com.example.movietime.R.string.no_recent_activity)
+                isVisible = true
+            }
+            btnEmptyAction.isVisible = false
         }
     }
 

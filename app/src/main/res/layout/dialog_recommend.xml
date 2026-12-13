@@ -153,7 +153,7 @@
             android:layout_height="44dp"
             android:text="@string/cancel"
             android:textAllCaps="false"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Widget.MovieTime.Button.Text"
             app:cornerRadius="@dimen/radius_12" />
 
         <com.google.android.material.button.MaterialButton

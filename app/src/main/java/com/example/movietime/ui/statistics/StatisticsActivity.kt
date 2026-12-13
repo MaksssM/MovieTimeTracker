@@ -78,10 +78,42 @@ class StatisticsActivity : BaseActivity() {
         setContentView(binding.root)
 
         setupToolbar()
+        setupEmptyStates()
         setupAdapters()
         setupClickListeners()
         observeViewModel()
         prepareAnimations()
+    }
+
+    private fun setupEmptyStates() {
+        // Shared component in text-only variant (icon/title/button hidden)
+        binding.tvNoGenres.apply {
+            layoutEmptyIcon.isVisible = false
+            tvEmptyTitle.isVisible = false
+            tvEmptyMessage.apply {
+                text = getString(R.string.no_genre_data)
+                isVisible = true
+            }
+            btnEmptyAction.isVisible = false
+        }
+        binding.tvNoDirectors.apply {
+            layoutEmptyIcon.isVisible = false
+            tvEmptyTitle.isVisible = false
+            tvEmptyMessage.apply {
+                text = getString(R.string.no_director_data)
+                isVisible = true
+            }
+            btnEmptyAction.isVisible = false
+        }
+        binding.tvNoActors.apply {
+            layoutEmptyIcon.isVisible = false
+            tvEmptyTitle.isVisible = false
+            tvEmptyMessage.apply {
+                text = getString(R.string.no_actor_data)
+                isVisible = true
+            }
+            btnEmptyAction.isVisible = false
+        }
     }
 
     private fun setupToolbar() {
@@ -375,31 +407,31 @@ class StatisticsActivity : BaseActivity() {
         // Favorite genres
         if (stats.favoriteGenres.isNotEmpty()) {
             binding.rvGenres.isVisible = true
-            binding.tvNoGenres.isVisible = false
+            binding.tvNoGenres.root.isVisible = false
             genreAdapter.submitList(stats.favoriteGenres)
         } else {
             binding.rvGenres.isVisible = false
-            binding.tvNoGenres.isVisible = true
+            binding.tvNoGenres.root.isVisible = true
         }
 
         // Favorite directors
         if (stats.favoriteDirectors.isNotEmpty()) {
             binding.rvDirectors.isVisible = true
-            binding.tvNoDirectors.isVisible = false
+            binding.tvNoDirectors.root.isVisible = false
             directorAdapter.submitList(stats.favoriteDirectors)
         } else {
             binding.rvDirectors.isVisible = false
-            binding.tvNoDirectors.isVisible = true
+            binding.tvNoDirectors.root.isVisible = true
         }
 
         // Favorite actors
         if (stats.favoriteActors.isNotEmpty()) {
             binding.rvActors.isVisible = true
-            binding.tvNoActors.isVisible = false
+            binding.tvNoActors.root.isVisible = false
             actorAdapter.submitList(stats.favoriteActors)
         } else {
             binding.rvActors.isVisible = false
-            binding.tvNoActors.isVisible = true
+            binding.tvNoActors.root.isVisible = true
         }
 
         // Runtime records card

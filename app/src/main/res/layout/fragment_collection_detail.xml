@@ -79,7 +79,7 @@
                     
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnEdit"
-                        style="@style/Widget.App.Button.Text"
+                        style="@style/Widget.MovieTime.Button.Text"
                         android:layout_width="wrap_content"
                         android:layout_height="36dp"
                         android:text="@string/edit"
@@ -113,14 +113,12 @@
         tools:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
         tools:spanCount="3" />
     
-    <TextView style="@style/TextAppearance.MovieTime.Body"
+    <!-- Empty state (shared component; configured in CollectionDetailFragment) -->
+    <include
         android:id="@+id/tvEmptyState"
+        layout="@layout/view_empty_state"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/collection_tab_empty"
-        android:gravity="center"
-
-        android:textColor="?attr/colorOnSurfaceVariant"
         android:layout_gravity="center"
         android:visibility="gone"
         tools:visibility="visible" />

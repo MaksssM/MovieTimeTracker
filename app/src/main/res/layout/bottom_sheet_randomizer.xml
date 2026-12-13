@@ -96,7 +96,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipPlanned"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/source_planned"
@@ -109,7 +109,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipRecommendations"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/source_recommendations"
@@ -121,7 +121,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipTopRated"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/source_top_rated"
@@ -150,7 +150,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipTypeAll"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/type_all"
@@ -163,7 +163,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipTypeMovies"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/type_movies"
@@ -175,7 +175,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipTypeTv"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/type_tv"
@@ -204,7 +204,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipGenreAll"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/category_all"
@@ -217,7 +217,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipGenreAction"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/category_action"
@@ -229,7 +229,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipGenreComedy"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/category_comedy"
@@ -241,7 +241,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipGenreDrama"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/category_drama"
@@ -253,7 +253,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipGenreScifi"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/category_scifi"
@@ -265,7 +265,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipGenreHorror"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/category_horror"
@@ -277,7 +277,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipGenreThriller"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/category_thriller"
@@ -289,7 +289,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipGenreAnimation"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/category_animation"
@@ -301,7 +301,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipGenreRomance"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/category_romance"
@@ -313,7 +313,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipGenreCrime"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/category_crime"
@@ -325,7 +325,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipGenreFamily"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.MovieTime.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/category_family"
@@ -509,7 +509,7 @@
             <!-- View Details Button (when movie selected) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnViewDetails"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/Widget.MovieTime.Button.Outlined"
                 android:layout_width="0dp"
                 android:layout_height="52dp"
                 android:layout_marginEnd="@dimen/spacing_8"
@@ -520,12 +520,13 @@
                 android:ellipsize="end"
                 android:textColor="@color/primary"
                 app:strokeColor="@color/outline_variant"
-                app:cornerRadius="18dp"
+                app:cornerRadius="@dimen/radius_16"
                 android:visibility="gone"
                 tools:visibility="visible" />
 
             <!-- Primary Spin / Randomize Button -->
-            <com.google.android.material.button.MaterialButton style="@style/TextAppearance.MovieTime.Label"
+            <com.google.android.material.button.MaterialButton style="@style/Widget.MovieTime.Button"
+                android:textSize="13sp"
                 android:id="@+id/btnSpin"
                 android:layout_width="0dp"
                 android:layout_height="52dp"
@@ -537,7 +538,7 @@
                 android:textStyle="bold"
                 app:backgroundTint="@color/primary"
                 android:textColor="@color/on_primary"
-                app:cornerRadius="18dp" />
+                app:cornerRadius="@dimen/radius_16" />
 
         </LinearLayout>
 

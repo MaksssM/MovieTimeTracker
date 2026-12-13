@@ -74,13 +74,50 @@ class FriendsActivity : BaseActivity() {
         toolbar = findViewById(R.id.toolbar)
         layoutNotLoggedIn = findViewById(R.id.layoutNotLoggedIn)
         layoutLoggedIn = findViewById(R.id.layoutLoggedIn)
-        btnLogin = findViewById(R.id.btnLogin)
+        btnLogin = findViewById(R.id.btnEmptyAction)
+        setupNotLoggedInEmptyState()
         tabLayout = findViewById(R.id.tabLayout)
         viewPager = findViewById(R.id.viewPager)
         fabSearch = findViewById(R.id.fabSearch)
         loadingOverlay = findViewById(R.id.loadingOverlay)
     }
     
+    private fun setupNotLoggedInEmptyState() {
+        // Shared empty-state component as the login gate (framed icon variant)
+        val density = resources.displayMetrics.density
+        layoutNotLoggedIn.findViewById<android.view.View>(R.id.layoutEmptyIcon).apply {
+            background = androidx.core.content.ContextCompat.getDrawable(
+                this@FriendsActivity, R.drawable.bg_icon_glow_accent
+            )
+            layoutParams = (layoutParams as? android.widget.FrameLayout.LayoutParams)?.apply {
+                width = (100 * density).toInt()
+                height = (100 * density).toInt()
+            } ?: layoutParams
+        }
+        layoutNotLoggedIn.findViewById<android.widget.ImageView>(R.id.ivEmptyIcon).apply {
+            setImageResource(R.drawable.ic_person_24)
+            androidx.core.widget.ImageViewCompat.setImageTintList(
+                this,
+                android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE)
+            )
+            layoutParams = (layoutParams as? android.widget.FrameLayout.LayoutParams)?.apply {
+                width = (50 * density).toInt()
+                height = (50 * density).toInt()
+            } ?: layoutParams
+        }
+        layoutNotLoggedIn.findViewById<android.widget.TextView>(R.id.tvEmptyTitle).text =
+            getString(R.string.login_to_use_friends)
+        layoutNotLoggedIn.findViewById<android.widget.TextView>(R.id.tvEmptyMessage).apply {
+            text = getString(R.string.login_friends_description)
+            isVisible = true
+        }
+        btnLogin.apply {
+            text = getString(R.string.sign_in)
+            icon = androidx.core.content.ContextCompat.getDrawable(this@FriendsActivity, R.drawable.ic_login_24)
+            isVisible = true
+        }
+    }
+
     private fun setupToolbar() {
         toolbar.setNavigationOnClickListener { finish() }
     }
@@ -132,7 +169,22 @@ class FriendsActivity : BaseActivity() {
         val progressSearch = dialogView.findViewById<CircularProgressIndicator>(R.id.progressSearch)
         val recyclerResults = dialogView.findViewById<RecyclerView>(R.id.recyclerResults)
         val layoutEmpty = dialogView.findViewById<LinearLayout>(R.id.layoutEmpty)
-        val txtEmptyMessage = dialogView.findViewById<TextView>(R.id.txtEmptyMessage)
+        val txtEmptyMessage = dialogView.findViewById<TextView>(R.id.tvEmptyMessage)
+
+        // Shared empty-state component in bare-icon variant (search glyph only)
+        layoutEmpty.findViewById<View>(R.id.layoutEmptyIcon).background = null
+        layoutEmpty.findViewById<TextView>(R.id.tvEmptyTitle).isVisible = false
+        layoutEmpty.findViewById<View>(R.id.btnEmptyAction).isVisible = false
+        layoutEmpty.findViewById<android.widget.ImageView>(R.id.ivEmptyIcon).apply {
+            setImageResource(R.drawable.ic_search_24)
+            androidx.core.widget.ImageViewCompat.setImageTintList(
+                this,
+                androidx.core.content.ContextCompat.getColorStateList(
+                    this@FriendsActivity, R.color.text_hint
+                )
+            )
+        }
+        txtEmptyMessage.isVisible = true
         
         val searchAdapter = UserSearchAdapter { user ->
             viewModel.sendFriendRequest(user.id)

@@ -435,7 +435,7 @@
 
             <!-- Floating Action Button -->
             <com.google.android.material.floatingactionbutton.FloatingActionButton
-                android:id="@+id/fabAddPlanned"
+                android:id="@+id/fabAddPlanned" style="@style/Widget.MovieTime.FAB"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom|end"

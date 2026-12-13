@@ -79,7 +79,7 @@
             android:id="@+id/chipRelType"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            style="@style/Widget.MaterialComponents.Chip.Action"
+            style="@style/Widget.MovieTime.Chip.Action"
             android:textSize="11sp"
             app:chipMinHeight="24dp"
             android:visibility="gone"

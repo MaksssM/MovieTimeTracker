@@ -91,7 +91,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnOpenWrapped"
-                        style="@style/Widget.Material3.Button.ElevatedButton"
+                        style="@style/Widget.MovieTime.Button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:minWidth="0dp"
@@ -496,17 +496,13 @@
                         android:clipToPadding="false"
                         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                         tools:listitem="@layout/item_genre_card" />
-
-                    <TextView
-                        android:id="@+id/tvNoGenres"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/no_genre_data"
-                        android:textSize="14sp"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        android:gravity="center"
-                        android:padding="@dimen/spacing_16"
-                        android:visibility="gone" />
+                        <!-- Empty state (shared component; text-only variant) -->
+                        <include
+                            android:id="@+id/tvNoGenres"
+                            layout="@layout/view_empty_state"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:visibility="gone" />
 
                 </LinearLayout>
 
@@ -567,17 +563,13 @@
                         android:clipToPadding="false"
                         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                         tools:listitem="@layout/item_cast" />
-
-                    <TextView
-                        android:id="@+id/tvNoDirectors"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/no_director_data"
-                        android:textSize="14sp"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        android:gravity="center"
-                        android:padding="@dimen/spacing_16"
-                        android:visibility="gone" />
+                        <!-- Empty state (shared component; text-only variant) -->
+                        <include
+                            android:id="@+id/tvNoDirectors"
+                            layout="@layout/view_empty_state"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:visibility="gone" />
 
                 </LinearLayout>
 
@@ -639,17 +631,13 @@
                         android:clipToPadding="false"
                         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                         tools:listitem="@layout/item_cast" />
-
-                    <TextView
-                        android:id="@+id/tvNoActors"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/no_actor_data"
-                        android:textSize="14sp"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        android:gravity="center"
-                        android:padding="@dimen/spacing_16"
-                        android:visibility="gone" />
+                        <!-- Empty state (shared component; text-only variant) -->
+                        <include
+                            android:id="@+id/tvNoActors"
+                            layout="@layout/view_empty_state"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:visibility="gone" />
 
                 </LinearLayout>
 

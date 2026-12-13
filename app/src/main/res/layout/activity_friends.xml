@@ -42,69 +42,14 @@
             app:titleTextColor="?attr/colorOnSurface"
             app:titleCentered="false" />
 
-        <!-- Not logged in state -->
-        <LinearLayout
+        <!-- Not logged in state (shared component; configured in FriendsActivity) -->
+        <include
             android:id="@+id/layoutNotLoggedIn"
+            layout="@layout/view_empty_state"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:padding="@dimen/spacing_32"
             android:visibility="gone"
-            tools:visibility="gone">
-
-            <FrameLayout
-                android:layout_width="100dp"
-                android:layout_height="100dp"
-                android:layout_marginBottom="@dimen/spacing_24">
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@drawable/bg_icon_glow_accent" />
-
-                <ImageView
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_person_24"
-                    app:tint="@android:color/white"
-                    android:contentDescription="@null" />
-            </FrameLayout>
-
-            <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/login_to_use_friends"
-                android:textColor="?attr/colorOnSurface"
-
-                android:textStyle="bold"
-                android:gravity="center"
-                android:layout_marginBottom="@dimen/spacing_8" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/login_friends_description"
-                android:textColor="@color/text_secondary"
-                android:textSize="14sp"
-                android:gravity="center"
-                android:layout_marginBottom="@dimen/spacing_32"
-                android:paddingHorizontal="@dimen/spacing_24" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnLogin"
-                android:layout_width="200dp"
-                android:layout_height="56dp"
-                android:text="@string/sign_in"
-                android:textColor="@android:color/white"
-                android:textAllCaps="false"
-                app:backgroundTint="#FAFAFA"
-                app:cornerRadius="@dimen/radius_16"
-                app:icon="@drawable/ic_login_24"
-                app:iconGravity="textStart"
-                app:iconTint="@android:color/white" />
-        </LinearLayout>
+            tools:visibility="gone" />
 
         <!-- Main content when logged in -->
         <LinearLayout
@@ -168,7 +113,7 @@
 
     <!-- FAB for search/add friend -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fabSearch"
+        android:id="@+id/fabSearch" style="@style/Widget.MovieTime.FAB"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"

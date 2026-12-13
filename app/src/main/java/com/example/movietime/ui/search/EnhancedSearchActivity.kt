@@ -60,6 +60,7 @@ class EnhancedSearchActivity : BaseActivity() {
         setContentView(binding.root)
 
         setupToolbar()
+        setupEmptyState()
         setupRecyclerViews()
         setupSearchInput()
         // Shared text from other apps arrives as a ready-made query.
@@ -81,6 +82,26 @@ class EnhancedSearchActivity : BaseActivity() {
     override fun finish() {
         super.finish()
         overridePendingTransition(R.anim.smooth_fade_in, R.anim.activity_close_exit)
+    }
+
+    private fun setupEmptyState() {
+        binding.layoutNoResults.apply {
+            layoutEmptyIcon.background = androidx.core.content.ContextCompat.getDrawable(
+                this@EnhancedSearchActivity, R.drawable.bg_icon_glow_primary
+            )
+            ivEmptyIcon.setImageResource(R.drawable.ic_search_24)
+            androidx.core.widget.ImageViewCompat.setImageTintList(
+                ivEmptyIcon,
+                android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE)
+            )
+            tvEmptyTitle.text = getString(R.string.no_results)
+            tvEmptyMessage.apply {
+                text = getString(R.string.try_different_query)
+                setTextColor(androidx.core.content.ContextCompat.getColor(this@EnhancedSearchActivity, R.color.text_hint))
+                isVisible = true
+            }
+            btnEmptyAction.isVisible = false
+        }
     }
 
     private fun setupToolbar() {
@@ -178,7 +199,7 @@ class EnhancedSearchActivity : BaseActivity() {
         binding.btnClearSearch.setOnClickListener {
             binding.etSearch.text?.clear()
             binding.etSearch.requestFocus()
-            binding.layoutNoResults.isVisible = false
+            binding.layoutNoResults.root.isVisible = false
         }
     }
 
@@ -286,7 +307,7 @@ class EnhancedSearchActivity : BaseActivity() {
         binding.cardResults.isVisible = false
         binding.cardPopular.isVisible = true
         binding.layoutLoading.isVisible = false
-        binding.layoutNoResults.isVisible = false
+        binding.layoutNoResults.root.isVisible = false
         // Show recent searches if there is history
         val history = viewModel.searchHistory.value
         binding.layoutRecentSearches.isVisible = !history.isNullOrEmpty()
@@ -349,20 +370,20 @@ class EnhancedSearchActivity : BaseActivity() {
                 allSearchResults = groupedItems
                 binding.cardResults.isVisible = true
                 binding.cardPopular.isVisible = false
-                binding.layoutNoResults.isVisible = false
+                binding.layoutNoResults.root.isVisible = false
                 binding.layoutRecentSearches.isVisible = false
                 applyLibraryAndSortFilter()
             } else if (query.isEmpty() && !viewModel.isShowingDiscoverResults) {
                 allSearchResults = emptyList()
                 binding.cardResults.isVisible = false
-                binding.layoutNoResults.isVisible = false
+                binding.layoutNoResults.root.isVisible = false
                 showPopularContent()
             } else {
                 // Has query but no results
                 allSearchResults = emptyList()
                 binding.cardResults.isVisible = false
                 binding.cardPopular.isVisible = false
-                binding.layoutNoResults.isVisible = true
+                binding.layoutNoResults.root.isVisible = true
                 binding.layoutRecentSearches.isVisible = false
             }
         }
@@ -384,7 +405,7 @@ class EnhancedSearchActivity : BaseActivity() {
         viewModel.isLoading.observe(this) { isLoading ->
             binding.layoutLoading.isVisible = isLoading
             if (isLoading) {
-                binding.layoutNoResults.isVisible = false
+                binding.layoutNoResults.root.isVisible = false
             }
         }
     }

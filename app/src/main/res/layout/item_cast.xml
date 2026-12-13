@@ -4,7 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="120dp"
     android:layout_height="wrap_content"
-    android:layout_marginEnd="@dimen/spacing_12">
+    android:layout_marginEnd="@dimen/spacing_12"
+    android:foreground="?attr/selectableItemBackgroundBorderless">
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardPoster"
@@ -22,7 +23,8 @@
             android:layout_height="match_parent"
             android:scaleType="centerCrop"
             android:background="@color/poster_placeholder_dark"
-            tools:src="@tools:sample/avatars" />
+            tools:src="@tools:sample/avatars"
+            android:contentDescription="@null" />
 
     </com.google.android.material.card.MaterialCardView>
 
