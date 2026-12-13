@@ -26,6 +26,27 @@ import javax.inject.Singleton
 import com.example.movietime.util.LanguageManager
 import com.example.movietime.BuildConfig
 
+/** Pure classification of a TMDB ISO air date relative to an explicit "today". */
+object NextEpisodeAir {
+
+    enum class Kind { TODAY, TOMORROW, FUTURE, PAST, INVALID }
+
+    fun parse(airDateIso: String): LocalDate? = try {
+        LocalDate.parse(airDateIso)
+    } catch (e: Exception) {
+        null
+    }
+
+    fun classify(airDateIso: String, today: LocalDate): Kind {
+        val airDate = parse(airDateIso) ?: return Kind.INVALID
+        return when (val days = ChronoUnit.DAYS.between(today, airDate)) {
+            0L -> Kind.TODAY
+            1L -> Kind.TOMORROW
+            else -> if (days > 0) Kind.FUTURE else Kind.PAST
+        }
+    }
+}
+
 /**
  * Repository for the "Today" digest screen.
  * Aggregates data from multiple sources for the daily digest.
@@ -372,21 +393,14 @@ class TodayRepository @Inject constructor(
 
     /** Localized label for a TMDB air date ("2026-12-20"); null = no upcoming episode. */
     private fun nextEpisodeAirLabel(airDateIso: String): String? {
-        return try {
-            val airDate = LocalDate.parse(airDateIso)
-            when (val days = ChronoUnit.DAYS.between(LocalDate.now(), airDate)) {
-                0L -> context.getString(R.string.next_episode_today)
-                1L -> context.getString(R.string.next_episode_tomorrow)
-                else -> if (days > 0) {
-                    SimpleDateFormat("d MMM", Locale.getDefault()).format(
-                        Date.from(airDate.atStartOfDay(ZoneId.systemDefault()).toInstant())
-                    )
-                } else {
-                    null
-                }
-            }
-        } catch (e: Exception) {
-            null
+        val airDate = NextEpisodeAir.parse(airDateIso) ?: return null
+        return when (NextEpisodeAir.classify(airDateIso, LocalDate.now())) {
+            NextEpisodeAir.Kind.TODAY -> context.getString(R.string.next_episode_today)
+            NextEpisodeAir.Kind.TOMORROW -> context.getString(R.string.next_episode_tomorrow)
+            NextEpisodeAir.Kind.FUTURE -> SimpleDateFormat("d MMM", Locale.getDefault()).format(
+                Date.from(airDate.atStartOfDay(ZoneId.systemDefault()).toInstant())
+            )
+            NextEpisodeAir.Kind.PAST, NextEpisodeAir.Kind.INVALID -> null
         }
     }
     

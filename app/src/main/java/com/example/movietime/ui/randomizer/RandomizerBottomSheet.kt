@@ -44,6 +44,44 @@ data class RandomMovieCandidate(
     val genreIds: List<Int> = emptyList()
 )
 
+/** Pure candidate-pool rules for the randomizer (no Android/network deps). */
+object RandomizerLogic {
+
+    fun candidateKey(candidate: RandomMovieCandidate): String =
+        "${candidate.mediaType}:${candidate.id}"
+
+    /** Never suggest titles from future years — nothing to watch yet. */
+    fun filterFutureYears(candidates: List<RandomMovieCandidate>, currentYear: Int): List<RandomMovieCandidate> =
+        candidates.filter { candidate ->
+            val year = candidate.releaseYear?.toIntOrNull()
+            year == null || year <= currentYear
+        }
+
+    /**
+     * Prefer candidates not picked recently ([recentKeys], most recent first).
+     * When the pool is exhausted, older picks are allowed again except the
+     * single most recent one (no immediate repeat).
+     */
+    fun avoidRecentlyPicked(
+        candidates: List<RandomMovieCandidate>,
+        recentKeys: List<String>
+    ): List<RandomMovieCandidate> {
+        val uniqueCandidates = candidates.distinctBy(::candidateKey)
+        if (uniqueCandidates.isEmpty()) return emptyList()
+
+        val unseen = uniqueCandidates.filterNot { candidateKey(it) in recentKeys }
+        if (unseen.isNotEmpty()) return unseen
+
+        val mostRecentKey = recentKeys.firstOrNull() ?: return uniqueCandidates
+        return uniqueCandidates.filterNot { candidateKey(it) == mostRecentKey }
+            .ifEmpty { uniqueCandidates }
+    }
+
+    /** True when fewer than [minUnseen] candidates were not picked recently (pool should be topped up). */
+    fun needsPoolTopUp(candidates: List<RandomMovieCandidate>, recentKeys: Set<String>, minUnseen: Int): Boolean =
+        candidates.distinctBy(::candidateKey).count { candidateKey(it) !in recentKeys } < minUnseen
+}
+
 @AndroidEntryPoint
 class RandomizerBottomSheet : BottomSheetDialogFragment() {
 
@@ -309,20 +347,16 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
 
         // Top up a thin pool with a fresh random discover page so spins do not
         // cycle through the same handful of titles.
-        var pool = filtered.distinctBy(::candidateKey)
+        var pool = filtered.distinctBy(RandomizerLogic::candidateKey)
         val recentKeySet = getRecentPickKeys().toSet()
-        if (pool.count { candidateKey(it) !in recentKeySet } < MIN_POOL_SIZE) {
+        if (RandomizerLogic.needsPoolTopUp(pool, recentKeySet, MIN_POOL_SIZE)) {
             val extraSortBy = if (source == CandidateSource.TOP_RATED) "vote_average.desc" else "popularity.desc"
             val extra = loadFromDiscover(targetMediaType, genreSelection, sortBy = extraSortBy)
-            pool = (pool + extra).distinctBy(::candidateKey)
+            pool = (pool + extra).distinctBy(RandomizerLogic::candidateKey)
         }
 
-        // Never suggest titles from future years — nothing to watch yet.
         val currentYear = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR)
-        pool = pool.filter { candidate ->
-            val year = candidate.releaseYear?.toIntOrNull()
-            year == null || year <= currentYear
-        }
+        pool = RandomizerLogic.filterFutureYears(pool, currentYear)
 
         pool.shuffled()
     } catch (cancelled: CancellationException) {
@@ -546,21 +580,10 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
     }
 
     private fun candidateKey(candidate: RandomMovieCandidate): String =
-        "${candidate.mediaType}:${candidate.id}"
+        RandomizerLogic.candidateKey(candidate)
 
-    private fun avoidRecentlyPicked(candidates: List<RandomMovieCandidate>): List<RandomMovieCandidate> {
-        val uniqueCandidates = candidates.distinctBy(::candidateKey)
-        if (uniqueCandidates.isEmpty()) return emptyList()
-
-        val recentKeys = getRecentPickKeys()
-        val unseen = uniqueCandidates.filterNot { candidateKey(it) in recentKeys }
-        if (unseen.isNotEmpty()) return unseen
-
-        // If the pool is exhausted, allow older picks again while avoiding an immediate repeat.
-        val mostRecentKey = recentKeys.firstOrNull() ?: return uniqueCandidates
-        return uniqueCandidates.filterNot { candidateKey(it) == mostRecentKey }
-            .ifEmpty { uniqueCandidates }
-    }
+    private fun avoidRecentlyPicked(candidates: List<RandomMovieCandidate>): List<RandomMovieCandidate> =
+        RandomizerLogic.avoidRecentlyPicked(candidates, getRecentPickKeys())
 
     private fun getRecentPickKeys(): List<String> = requireContext()
         .getSharedPreferences(PREFS_RANDOMIZER, android.content.Context.MODE_PRIVATE)

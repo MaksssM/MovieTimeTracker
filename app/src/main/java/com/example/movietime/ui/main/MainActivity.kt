@@ -187,28 +187,20 @@ class MainActivity : BaseActivity() {
         if (intent == null) return
         when (intent.action) {
             Intent.ACTION_VIEW -> {
-                val segments = intent.data?.pathSegments.orEmpty()
-                if (segments.size >= 2) {
-                    // TMDB slugs look like "5920-the-mentalist" — id is the numeric prefix.
-                    segments[1].takeWhile { it.isDigit() }.toIntOrNull()
-                        ?.let { openTmdbItem(segments[0], it) }
-                }
+                DeepLinkUtils.parseViewPath(intent.data?.pathSegments.orEmpty())
+                    ?.let { openTmdbItem(it.kind, it.id) }
             }
             Intent.ACTION_SEND -> {
-                val raw = intent.getStringExtra(Intent.EXTRA_TEXT)?.trim().orEmpty()
-                if (raw.isBlank()) return
-                val match = Regex("https?://(?:www\\.)?themoviedb\\.org/(movie|tv|person)/(\\d+)").find(raw)
-                if (match != null) {
-                    match.groupValues[2].toIntOrNull()?.let { openTmdbItem(match.groupValues[1], it) }
-                    return
-                }
-                val query = raw.substringBefore("(").trim()
-                if (query.isNotBlank()) {
-                    startActivity(
+                when (val action = DeepLinkUtils.parseSharedText(
+                    intent.getStringExtra(Intent.EXTRA_TEXT).orEmpty()
+                )) {
+                    is DeepLinkUtils.SharedAction.Open -> openTmdbItem(action.ref.kind, action.ref.id)
+                    is DeepLinkUtils.SharedAction.Search -> startActivity(
                         Intent(this, EnhancedSearchActivity::class.java).apply {
-                            putExtra(EnhancedSearchActivity.EXTRA_QUERY, query)
+                            putExtra(EnhancedSearchActivity.EXTRA_QUERY, action.query)
                         }
                     )
+                    DeepLinkUtils.SharedAction.None -> Unit
                 }
             }
         }

@@ -111,6 +111,25 @@ data class EpisodeProgressData(
     val watchedAt: Long? = null
 )
 
+/** Pure merge filters: backup entries whose identity is not already in the library. */
+object BackupMerge {
+
+    fun newWatched(backup: List<WatchedItemData>, existing: Set<Pair<Int, String>>): List<WatchedItemData> =
+        backup.filter { (it.id to it.mediaType) !in existing }
+
+    fun newPlanned(backup: List<PlannedItemData>, existing: Set<Pair<Int, String>>): List<PlannedItemData> =
+        backup.filter { (it.id to it.mediaType) !in existing }
+
+    fun newWatching(backup: List<WatchingItemData>, existing: Set<Pair<Int, String>>): List<WatchingItemData> =
+        backup.filter { (it.id to it.mediaType) !in existing }
+
+    fun newProgress(
+        backup: List<EpisodeProgressData>,
+        existing: Set<Triple<Int, Int, Int>>
+    ): List<EpisodeProgressData> =
+        backup.filter { Triple(it.tvShowId, it.seasonNumber, it.episodeNumber) !in existing }
+}
+
 class BackupManager(
     private val context: Context,
     private val repository: AppRepository
@@ -203,17 +222,13 @@ class BackupManager(
             val existingPlanned = repository.getPlannedItemIds()
             val existingWatching = repository.getWatchingItemIds()
             val existingProgress = repository.getEpisodeProgressKeys()
-            backup.watched
-                .filter { (it.id to it.mediaType) !in existingWatched }
+            BackupMerge.newWatched(backup.watched, existingWatched)
                 .forEach { repository.addWatchedItem(watchedItemFromData(it), recordActivity = false) }
-            backup.planned
-                .filter { (it.id to it.mediaType) !in existingPlanned }
+            BackupMerge.newPlanned(backup.planned, existingPlanned)
                 .forEach { repository.insertPlannedDirect(plannedItemFromData(it)) }
-            backup.watching
-                .filter { (it.id to it.mediaType) !in existingWatching }
+            BackupMerge.newWatching(backup.watching, existingWatching)
                 .forEach { repository.insertWatchingDirect(watchingItemFromData(it)) }
-            backup.progress
-                .filter { Triple(it.tvShowId, it.seasonNumber, it.episodeNumber) !in existingProgress }
+            BackupMerge.newProgress(backup.progress, existingProgress)
                 .forEach { repository.insertEpisodeProgressDirect(progressFromData(it)) }
         }
     }

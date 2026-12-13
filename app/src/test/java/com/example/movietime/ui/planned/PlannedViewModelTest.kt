@@ -126,6 +126,58 @@ class PlannedViewModelTest {
     }
 
     @Test
+    fun deletePlannedItems_removesEachAndReloads() = runTest {
+        val items = listOf(createWatchedItem(1, "A", "movie"), createWatchedItem(2, "B", "tv"))
+        whenever(repository.getPlannedItemsSync()).thenReturn(emptyList())
+
+        viewModel.deletePlannedItems(items)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        verify(repository).removeFromPlanned(1, "movie")
+        verify(repository).removeFromPlanned(2, "tv")
+        assertEquals(emptyList<WatchedItem>(), viewModel.plannedContent.value)
+    }
+
+    @Test
+    fun restorePlannedItems_readdsEach() = runTest {
+        val items = listOf(createWatchedItem(3, "A", "movie"))
+        whenever(repository.getPlannedItemsSync()).thenReturn(items)
+
+        viewModel.restorePlannedItems(items)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        verify(repository).addToPlanned(items[0])
+    }
+
+    @Test
+    fun movePlannedToWatched_removesFromBothListsAndAddsWatched() = runTest {
+        val items = listOf(createWatchedItem(4, "A", "movie"), createWatchedItem(5, "B", "tv"))
+        whenever(repository.getPlannedItemsSync()).thenReturn(emptyList())
+
+        viewModel.movePlannedToWatched(items)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        verify(repository).removeFromPlanned(4, "movie")
+        verify(repository).removeFromWatching(4, "movie")
+        verify(repository).addWatchedItem(items[0], activityType = "WATCHED")
+        verify(repository).removeFromPlanned(5, "tv")
+        verify(repository).removeFromWatching(5, "tv")
+        verify(repository).addWatchedItem(items[1], activityType = "WATCHED")
+    }
+
+    @Test
+    fun movePlannedToWatching_removesFromPlannedAndAddsWatching() = runTest {
+        val items = listOf(createWatchedItem(6, "A", "tv"))
+        whenever(repository.getPlannedItemsSync()).thenReturn(emptyList())
+
+        viewModel.movePlannedToWatching(items)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        verify(repository).removeFromPlanned(6, "tv")
+        verify(repository).addToWatching(items[0])
+    }
+
+    @Test
     fun moveToWatching_removesFromPlannedAndAddsToWatching() = runTest {
         val item = createWatchedItem(12, "Move to Watching", "tv")
         whenever(repository.getPlannedItemsSync()).thenReturn(emptyList())

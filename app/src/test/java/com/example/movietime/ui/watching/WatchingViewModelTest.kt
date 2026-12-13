@@ -136,4 +136,54 @@ class WatchingViewModelTest {
         verify(repository).removeFromWatching(30, "tv")
         verify(repository).addToPlanned(item)
     }
+
+    @Test
+    fun deleteWatchingItems_removesEachAndReloads() = runTest {
+        val items = listOf(createWatchedItem(1, "A", "tv"), createWatchedItem(2, "B", "movie"))
+        whenever(repository.getWatchingItemsSync()).thenReturn(emptyList())
+
+        viewModel.deleteWatchingItems(items)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        verify(repository).removeFromWatching(1, "tv")
+        verify(repository).removeFromWatching(2, "movie")
+        assertEquals(emptyList<WatchedItem>(), viewModel.watchingContent.value)
+    }
+
+    @Test
+    fun restoreWatchingItems_readdsEach() = runTest {
+        val items = listOf(createWatchedItem(3, "A", "tv"))
+        whenever(repository.getWatchingItemsSync()).thenReturn(items)
+
+        viewModel.restoreWatchingItems(items)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        verify(repository).addToWatching(items[0])
+    }
+
+    @Test
+    fun moveWatchingToWatched_removesAndAddsWatchedForEach() = runTest {
+        val items = listOf(createWatchedItem(4, "A", "tv"), createWatchedItem(5, "B", "movie"))
+        whenever(repository.getWatchingItemsSync()).thenReturn(emptyList())
+
+        viewModel.moveWatchingToWatched(items)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        verify(repository).removeFromWatching(4, "tv")
+        verify(repository).addWatchedItem(items[0], activityType = "WATCHED")
+        verify(repository).removeFromWatching(5, "movie")
+        verify(repository).addWatchedItem(items[1], activityType = "WATCHED")
+    }
+
+    @Test
+    fun moveWatchingToPlanned_removesAndAddsPlannedForEach() = runTest {
+        val items = listOf(createWatchedItem(6, "A", "tv"))
+        whenever(repository.getWatchingItemsSync()).thenReturn(emptyList())
+
+        viewModel.moveWatchingToPlanned(items)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        verify(repository).removeFromWatching(6, "tv")
+        verify(repository).addToPlanned(items[0])
+    }
 }
