@@ -1,6 +1,7 @@
 package com.example.movietime.ui.collections
 
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.retryWhen
 
 import androidx.lifecycle.*
 import com.example.movietime.data.db.UserCollection
@@ -17,6 +18,10 @@ class CollectionsViewModel @Inject constructor(
     private val appRepository: AppRepository
 ) : ViewModel() {
 
+    private companion object {
+        const val TAG = "CollectionsViewModel"
+    }
+
     private val _collections = MutableLiveData<List<CollectionWithCount>>()
     val collections: LiveData<List<CollectionWithCount>> = _collections
 
@@ -27,7 +32,36 @@ class CollectionsViewModel @Inject constructor(
     val smart: LiveData<List<SmartCollection>> = _smart
 
     init {
-        loadCollections()
+        // Reactive source: Room re-emits on any collections/items change, so the
+        // list stays in sync (create/rename/delete/add/remove item) without manual
+        // reloads or onResume refreshes.
+        viewModelScope.launch {
+            _isLoading.value = true
+            try {
+                repository.observeCollectionsWithCounts()
+                    .retryWhen { cause, attempt ->
+                        // Bounded backoff restart instead of dying silently on the
+                        // first Room/IO failure (which would freeze the list forever).
+                        android.util.Log.w(TAG, "Collections stream failed (attempt $attempt), retrying", cause)
+                        _isLoading.value = true
+                        if (attempt >= 5) {
+                            false
+                        } else {
+                            kotlinx.coroutines.delay(500L * (attempt + 1))
+                            true
+                        }
+                    }
+                    .collect { result ->
+                        _collections.value = result
+                        _isLoading.value = false
+                    }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                android.util.Log.e(TAG, "Collections stream terminated", e)
+                _isLoading.value = false
+            }
+        }
         loadSmartCollections()
     }
 
@@ -48,20 +82,10 @@ class CollectionsViewModel @Inject constructor(
     }
 
     fun loadCollections() {
-        viewModelScope.launch {
-            _isLoading.value = true
-            try {
-                // We use getCollectionsWithCounts directly to get items count and preview posters
-                val result = repository.getCollectionsWithCounts()
-                _collections.value = result
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                // Handle error
-            } finally {
-                _isLoading.value = false
-            }
-        }
+        // Back-compat no-op: the reactive stream in init already keeps the list
+        // in sync (create/rename/delete/add/remove item). Kept so existing call
+        // sites compile; a one-shot write here could race the stream and leave
+        // a stale snapshot on screen.
     }
 
     fun createCollection(name: String, description: String?) {

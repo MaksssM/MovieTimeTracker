@@ -121,6 +121,11 @@ class CollectionDetailFragment : Fragment() {
     private fun updateHeader(collection: UserCollection) {
         with(binding) {
             tvCollectionName.text = collection.name
+            // Collapsed-title: CollapsingToolbarLayout only shows this when the
+            // header is fully collapsed (expanded appearance is transparent),
+            // so the two names never appear together. LiveData keeps it in sync
+            // after renames.
+            collapsingToolbar.title = collection.name
             tvCollectionDescription.text = collection.description
             tvCollectionDescription.isVisible = !collection.description.isNullOrEmpty()
             tvCollectionEmoji.text = collection.emoji ?: "📂"

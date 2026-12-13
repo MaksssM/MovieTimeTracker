@@ -15,11 +15,20 @@
         app:elevation="0dp">
 
         <com.google.android.material.appbar.CollapsingToolbarLayout
+            android:id="@+id/collapsingToolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_scrollFlags="scroll|exitUntilCollapsed"
             app:contentScrim="?attr/colorSurface"
             app:statusBarScrim="?attr/colorSurface"
+            app:expandedTitleTextAppearance="@style/TransparentText"
+            app:expandedTitleTextColor="@android:color/transparent"
+            app:collapsedTitleTextAppearance="@style/TextAppearance.App.CollapsingToolbar.Collapsed"
+            app:collapsedTitleTextColor="?attr/colorOnSurface"
+            app:expandedTitleGravity="start|bottom"
+            app:collapsedTitleGravity="start|center_vertical"
+            app:maxLines="1"
+            app:titleTextEllipsize="end"
             app:toolbarId="@+id/toolbar">
 
             <LinearLayout

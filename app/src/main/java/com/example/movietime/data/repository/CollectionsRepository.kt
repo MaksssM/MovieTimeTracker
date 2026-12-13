@@ -4,6 +4,8 @@ import android.util.Log
 import androidx.lifecycle.LiveData
 import com.example.movietime.data.db.*
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -122,6 +124,26 @@ class CollectionsRepository @Inject constructor(
     }
 
     // ========== Collection with item count ==========
+
+    /**
+     * Reactive stream of collections with their item counts and preview posters.
+     * Combines both tables' flows, so ANY write to user_collections or
+     * collection_items (repository or direct DAO) re-emits — no manual reload
+     * and no reliance on the updatedAt touch side effect. Counts/previews are
+     * derived from the items snapshot (already ordered by addedAt DESC).
+     */
+    fun observeCollectionsWithCounts() = collectionDao.observeAllCollections()
+        .combine(collectionItemDao.observeAllItems()) { collections, items ->
+            collections.map { collection ->
+                val ownItems = items.filter { it.collectionId == collection.id }
+                CollectionWithCount(
+                    collection = collection,
+                    itemCount = ownItems.size,
+                    previewPosters = ownItems.mapNotNull { it.posterPath }.take(4)
+                )
+            }
+        }
+        .flowOn(Dispatchers.IO)
 
     suspend fun getCollectionsWithCounts(): List<CollectionWithCount> = withContext(Dispatchers.IO) {
         val collections = collectionDao.getAllCollectionsSync()
