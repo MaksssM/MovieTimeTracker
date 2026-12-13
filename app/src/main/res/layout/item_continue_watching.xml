@@ -5,10 +5,10 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="168dp"
     android:layout_height="248dp"
-    android:layout_marginHorizontal="4dp"
+    android:layout_marginHorizontal="@dimen/spacing_4"
     android:clickable="true"
     android:focusable="true"
-    app:cardCornerRadius="16dp"
+    app:cardCornerRadius="@dimen/radius_16"
     app:cardElevation="0dp"
     app:strokeWidth="0dp"
     app:cardBackgroundColor="#000000">
@@ -59,7 +59,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
             android:orientation="vertical"
-            android:padding="12dp">
+            android:padding="@dimen/spacing_12">
 
             <TextView
                 android:id="@+id/tvTitle"
@@ -72,7 +72,7 @@
                 android:textStyle="bold"
                 tools:text="Breaking Bad" />
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.Caption"
                 android:id="@+id/tvEpisode"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -80,10 +80,10 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:textColor="#CBD5E1"
-                android:textSize="11sp"
+
                 tools:text="S3 E5 • Mas" />
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.Caption"
                 android:id="@+id/tvNextAir"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -91,19 +91,19 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:textColor="#FBBF24"
-                android:textSize="11sp"
+
                 android:textStyle="bold"
                 android:visibility="gone"
                 tools:text="Новая серия сегодня"
                 tools:visibility="visible" />
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.Caption"
                 android:id="@+id/tvProgress"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:textColor="@color/white"
-                android:textSize="11sp"
+
                 android:textStyle="bold"
                 tools:text="65% переглянуто" />
 
@@ -128,17 +128,17 @@
             android:background="@drawable/bg_card_top_strip_watched"
             android:alpha="0.9" />
 
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.Caption"
             android:id="@+id/tvRatingBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="top|end"
-            android:layout_margin="8dp"
+            android:layout_margin="@dimen/spacing_8"
             android:background="@drawable/bg_glass_chip"
             android:paddingHorizontal="6dp"
             android:paddingVertical="2dp"
             android:textColor="@android:color/white"
-            android:textSize="11sp"
+
             android:textStyle="bold"
             android:visibility="gone"
             tools:text="★ 8.4"

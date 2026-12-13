@@ -29,7 +29,7 @@
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:gravity="bottom"
-        android:paddingHorizontal="24dp"
+        android:paddingHorizontal="@dimen/spacing_24"
         android:paddingBottom="22dp"
         android:paddingTop="36dp">
 
@@ -37,7 +37,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="56dp"
             android:layout_height="56dp"
-            app:cardCornerRadius="16dp"
+            app:cardCornerRadius="@dimen/radius_16"
             app:cardElevation="0dp"
             app:strokeWidth="1dp"
             app:strokeColor="@color/outline_variant"
@@ -77,27 +77,27 @@
                 android:tag="font_heading"
                 android:letterSpacing="-0.01" />
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.Caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/tracker_badge"
-                android:textSize="11sp"
+
                 android:textStyle="bold"
                 android:textColor="#E4E4E7"
                 android:background="@drawable/bg_quick_action_glass"
                 android:paddingHorizontal="6dp"
                 android:paddingVertical="2dp"
-                android:layout_marginStart="8dp"
+                android:layout_marginStart="@dimen/spacing_8"
                 android:letterSpacing="0.08" />
 
         </LinearLayout>
 
         <!-- Tagline -->
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/app_description_short"
-            android:textSize="12sp"
+
             android:textColor="@color/text_secondary"
             android:layout_marginTop="3dp"
             android:maxLines="1"

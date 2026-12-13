@@ -141,6 +141,25 @@
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
 
+    <!-- Stage 1 type scale (complements Display 26 / SectionTitle 20 above).
+         Body/meta text uses Medium; SemiBold is reserved for headings/accents
+         (existing Display/SectionTitle styles) so hierarchy stays readable. -->
+    <style name="TextAppearance.MovieTime.Caption" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="android:textSize">11sp</item>
+        <item name="android:fontFamily">@font/montserrat_medium</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+    <style name="TextAppearance.MovieTime.Label" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">@font/montserrat_medium</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="TextAppearance.MovieTime.Body" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/montserrat_medium</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
     <!-- Smaller tab labels so RU words like "ФИЛЬМЫ" fit a quarter-width tab
          on one line instead of wrapping mid-word. -->
     <style name="TextAppearance.MovieTime.Tab" parent="TextAppearance.MaterialComponents.Subtitle2">

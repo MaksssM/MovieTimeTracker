@@ -6,16 +6,16 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:background="@drawable/bg_dialog_rounded"
-    android:padding="20dp">
+    android:padding="@dimen/spacing_20">
 
-    <TextView
+    <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/recommend_movie"
         android:textColor="@color/text_primary"
-        android:textSize="20sp"
+
         android:textStyle="bold"
-        android:layout_marginBottom="16dp" />
+        android:layout_marginBottom="@dimen/spacing_16" />
 
     <!-- Movie being recommended -->
     <com.google.android.material.card.MaterialCardView
@@ -29,7 +29,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:padding="12dp">
+            android:padding="@dimen/spacing_12">
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="50dp"
@@ -51,7 +51,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical"
-                android:layout_marginStart="12dp">
+                android:layout_marginStart="@dimen/spacing_12">
 
                 <TextView
                     android:id="@+id/txtMovieTitle"
@@ -64,12 +64,12 @@
                     android:ellipsize="end"
                     tools:text="Опенгеймер" />
 
-                <TextView
+                <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                     android:id="@+id/txtMovieYear"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp"
+
                     android:layout_marginTop="2dp"
                     tools:text="2023 • Фільм" />
             </LinearLayout>
@@ -83,8 +83,8 @@
         android:text="@string/select_friend"
         android:textColor="@color/text_secondary"
         android:textSize="14sp"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="8dp" />
+        android:layout_marginTop="@dimen/spacing_16"
+        android:layout_marginBottom="@dimen/spacing_8" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerFriends"
@@ -101,15 +101,15 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:gravity="center"
-        android:padding="20dp"
+        android:padding="@dimen/spacing_20"
         android:visibility="gone">
 
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.Label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/no_friends_to_recommend"
             android:textColor="@color/text_secondary"
-            android:textSize="13sp"
+
             android:gravity="center" />
     </LinearLayout>
 
@@ -117,7 +117,7 @@
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="@dimen/spacing_16"
         android:hint="@string/add_message_optional"
         app:boxBackgroundMode="outline"
         app:boxBackgroundColor="@color/surface_variant"
@@ -144,7 +144,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="@dimen/spacing_20"
         android:gravity="end">
 
         <com.google.android.material.button.MaterialButton
@@ -154,19 +154,19 @@
             android:text="@string/cancel"
             android:textAllCaps="false"
             style="@style/Widget.Material3.Button.TextButton"
-            app:cornerRadius="12dp" />
+            app:cornerRadius="@dimen/radius_12" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSend"
             android:layout_width="wrap_content"
             android:layout_height="44dp"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="@dimen/spacing_8"
             android:text="@string/send_recommendation"
             android:textAllCaps="false"
             app:icon="@drawable/ic_share_24"
             app:iconGravity="textStart"
             app:backgroundTint="#E4E4E7"
-            app:cornerRadius="12dp" />
+            app:cornerRadius="@dimen/radius_12" />
     </LinearLayout>
 
 </LinearLayout>

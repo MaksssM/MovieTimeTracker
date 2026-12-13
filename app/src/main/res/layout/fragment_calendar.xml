@@ -41,16 +41,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="16dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="4dp">
+            android:paddingHorizontal="@dimen/spacing_16"
+            android:paddingTop="@dimen/spacing_8"
+            android:paddingBottom="@dimen/spacing_4">
 
             <!-- Month/Year Navigation -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                app:cardCornerRadius="20dp"
+                android:layout_marginBottom="@dimen/spacing_8"
+                app:cardCornerRadius="@dimen/radius_20"
                 app:cardElevation="0dp"
                 app:strokeWidth="1dp"
                 app:strokeColor="@color/outline_variant"
@@ -84,7 +84,7 @@
                             android:layout_weight="1"
                             android:orientation="vertical"
                             android:gravity="center"
-                            android:layout_marginHorizontal="12dp">
+                            android:layout_marginHorizontal="@dimen/spacing_12">
 
                             <TextView
                                 android:id="@+id/tvMonthYear"
@@ -113,7 +113,7 @@
                                 app:rippleColor="#30FAFAFA"
                                 android:insetTop="0dp"
                                 android:insetBottom="0dp"
-                                android:paddingHorizontal="8dp"
+                                android:paddingHorizontal="@dimen/spacing_8"
                                 android:paddingVertical="2dp" />
 
                         </LinearLayout>
@@ -137,8 +137,8 @@
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center"
-                        android:paddingHorizontal="12dp"
-                        android:paddingBottom="12dp"
+                        android:paddingHorizontal="@dimen/spacing_12"
+                        android:paddingBottom="@dimen/spacing_12"
                         android:visibility="gone"
                         tools:visibility="visible">
 
@@ -150,8 +150,8 @@
                             android:orientation="horizontal"
                             android:gravity="center"
                             android:background="@drawable/bg_calendar_release_movie"
-                            android:paddingVertical="8dp"
-                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="@dimen/spacing_8"
+                            android:paddingHorizontal="@dimen/spacing_12"
                             android:layout_marginEnd="6dp">
 
                             <View
@@ -159,14 +159,12 @@
                                 android:layout_height="8dp"
                                 android:background="@drawable/dot_movie_blue" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                                 android:id="@+id/tvMonthMovieCount"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
+                                android:layout_marginStart="@dimen/spacing_8"
                                 android:textColor="@color/text_primary"
-                                android:textSize="12sp"
-                                android:fontFamily="@font/montserrat_semibold"
                                
                                 tools:text="5 фильмов" />
 
@@ -180,8 +178,8 @@
                             android:orientation="horizontal"
                             android:gravity="center"
                             android:background="@drawable/bg_calendar_release_tv"
-                            android:paddingVertical="8dp"
-                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="@dimen/spacing_8"
+                            android:paddingHorizontal="@dimen/spacing_12"
                             android:layout_marginStart="6dp">
 
                             <View
@@ -189,14 +187,12 @@
                                 android:layout_height="8dp"
                                 android:background="@drawable/dot_tv_green" />
 
-                            <TextView
+                            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                                 android:id="@+id/tvMonthTvCount"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
+                                android:layout_marginStart="@dimen/spacing_8"
                                 android:textColor="@color/success_text"
-                                android:textSize="12sp"
-                                android:fontFamily="@font/montserrat_semibold"
                                
                                 tools:text="3 сериала" />
 
@@ -213,78 +209,71 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginBottom="4dp"
+                android:layout_marginBottom="@dimen/spacing_4"
                 android:gravity="center_horizontal">
 
-                <TextView
+                <TextView style="@style/TextAppearance.MovieTime.Caption"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/day_mon"
                     android:gravity="center"
-                    android:textSize="11sp"
-                    android:textColor="@color/text_hint"
-                    android:fontFamily="@font/montserrat_semibold" />
 
-                <TextView
+                    android:textColor="@color/text_hint" />
+
+                <TextView style="@style/TextAppearance.MovieTime.Caption"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/day_tue"
                     android:gravity="center"
-                    android:textSize="11sp"
-                    android:textColor="@color/text_hint"
-                    android:fontFamily="@font/montserrat_semibold" />
 
-                <TextView
+                    android:textColor="@color/text_hint" />
+
+                <TextView style="@style/TextAppearance.MovieTime.Caption"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/day_wed"
                     android:gravity="center"
-                    android:textSize="11sp"
-                    android:textColor="@color/text_hint"
-                    android:fontFamily="@font/montserrat_semibold" />
 
-                <TextView
+                    android:textColor="@color/text_hint" />
+
+                <TextView style="@style/TextAppearance.MovieTime.Caption"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/day_thu"
                     android:gravity="center"
-                    android:textSize="11sp"
-                    android:textColor="@color/text_hint"
-                    android:fontFamily="@font/montserrat_semibold" />
 
-                <TextView
+                    android:textColor="@color/text_hint" />
+
+                <TextView style="@style/TextAppearance.MovieTime.Caption"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/day_fri"
                     android:gravity="center"
-                    android:textSize="11sp"
-                    android:textColor="@color/text_hint"
-                    android:fontFamily="@font/montserrat_semibold" />
 
-                <TextView
+                    android:textColor="@color/text_hint" />
+
+                <TextView style="@style/TextAppearance.MovieTime.Caption"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/day_sat"
                     android:gravity="center"
-                    android:textSize="11sp"
-                    android:textColor="@color/text_primary"
-                    android:fontFamily="@font/montserrat_semibold" />
 
-                <TextView
+                    android:textColor="@color/text_primary" />
+
+                <TextView style="@style/TextAppearance.MovieTime.Caption"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/day_sun"
                     android:gravity="center"
-                    android:textSize="11sp"
-                    android:textColor="@color/danger_text"
-                    android:fontFamily="@font/montserrat_semibold" />
+
+                    android:textColor="@color/danger_text" />
 
             </LinearLayout>
 
@@ -313,8 +302,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="16dp"
-            android:paddingBottom="24dp">
+            android:paddingHorizontal="@dimen/spacing_16"
+            android:paddingBottom="@dimen/spacing_24">
 
             <!-- Section Header -->
             <LinearLayout
@@ -322,8 +311,8 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="12dp">
+                android:layout_marginTop="@dimen/spacing_16"
+                android:layout_marginBottom="@dimen/spacing_12">
 
                 <View
                     android:layout_width="4dp"
@@ -349,9 +338,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:nestedScrollingEnabled="false"
-                android:paddingHorizontal="8dp"
+                android:paddingHorizontal="@dimen/spacing_8"
                 android:clipToPadding="false"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/spacing_8"
                 tools:listitem="@layout/item_calendar_event" />
 
             <!-- Empty State -->
@@ -380,13 +369,13 @@
 
                 </FrameLayout>
 
-                <TextView
+                <TextView style="@style/TextAppearance.MovieTime.Body"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/no_releases"
-                    android:textSize="16sp"
+
                     android:textColor="@color/text_primary"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="@dimen/spacing_20"
                     android:textStyle="bold" />
 
                 <TextView
@@ -395,7 +384,7 @@
                     android:text="@string/check_back_later"
                     android:textSize="14sp"
                     android:textColor="@color/text_hint"
-                    android:layout_marginTop="8dp" />
+                    android:layout_marginTop="@dimen/spacing_8" />
 
             </LinearLayout>
 

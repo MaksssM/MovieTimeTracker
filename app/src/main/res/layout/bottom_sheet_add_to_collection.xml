@@ -4,16 +4,16 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingBottom="16dp">
+    android:paddingBottom="@dimen/spacing_16">
 
-    <TextView
+    <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/add_to_collection"
-        android:textSize="20sp"
+
         android:textStyle="bold"
         android:textColor="?attr/colorOnSurface"
-        android:padding="16dp"
+        android:padding="@dimen/spacing_16"
         android:gravity="center" />
 
     <LinearLayout
@@ -21,7 +21,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="16dp"
+        android:padding="@dimen/spacing_16"
         android:background="?attr/selectableItemBackground"
         android:gravity="center_vertical">
 
@@ -37,13 +37,13 @@
                 app:tint="?attr/colorPrimary" />
         </LinearLayout>
 
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.Body"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/create_new_collection"
-            android:textSize="16sp"
+
             android:textColor="?attr/colorPrimary"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="@dimen/spacing_16"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -51,7 +51,7 @@
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:background="?attr/dividerHorizontal"
-        android:layout_marginHorizontal="16dp" />
+        android:layout_marginHorizontal="@dimen/spacing_16" />
 
     <ListView
         android:id="@+id/lvCollections"

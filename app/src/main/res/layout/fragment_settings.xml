@@ -13,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp"
+        android:padding="@dimen/spacing_20"
         android:paddingBottom="100dp">
 
         <TextView
@@ -25,7 +25,7 @@
             android:textStyle="bold"
             android:fontFamily="@font/montserrat_semibold"
             android:tag="font_heading"
-            android:layout_marginBottom="24dp" />
+            android:layout_marginBottom="@dimen/spacing_24" />
 
         <!-- ═══════════════════════════════════════════════════════════════ -->
         <!-- GENERAL SECTION -->
@@ -39,19 +39,19 @@
             android:textStyle="bold"
             android:textAllCaps="true"
             android:letterSpacing="0.1"
-            android:layout_marginBottom="12dp"
-            android:layout_marginStart="4dp" />
+            android:layout_marginBottom="@dimen/spacing_12"
+            android:layout_marginStart="@dimen/spacing_4" />
 
         <com.google.android.material.card.MaterialCardView
             style="@style/Widget.App.CardView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:cardBackgroundColor="@android:color/transparent" android:background="@drawable/bg_glass"
-            app:cardCornerRadius="24dp"
+            app:cardCornerRadius="@dimen/radius_24"
             app:cardElevation="0dp"
             app:strokeWidth="1dp"
             app:strokeColor="@color/glass_stroke"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="@dimen/spacing_24">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -64,7 +64,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="@dimen/spacing_16"
                     android:gravity="center_vertical"
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
@@ -75,7 +75,7 @@
                         android:layout_height="24dp"
                         android:src="@drawable/ic_language"
                         app:tint="@color/text_primary"
-                        android:layout_marginEnd="16dp" />
+                        android:layout_marginEnd="@dimen/spacing_16" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -111,7 +111,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:background="@color/divider"
-                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginHorizontal="@dimen/spacing_16"
                     android:visibility="gone" />
 
                 <!-- Content Region (TMDB Language) - HIDDEN: language auto-follows app language -->
@@ -120,7 +120,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="@dimen/spacing_16"
                     android:gravity="center_vertical"
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
@@ -132,7 +132,7 @@
                         android:layout_height="24dp"
                         android:src="@drawable/ic_language"
                         app:tint="@color/text_primary"
-                        android:layout_marginEnd="16dp" />
+                        android:layout_marginEnd="@dimen/spacing_16" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -168,7 +168,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:background="@color/divider"
-                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginHorizontal="@dimen/spacing_16"
                     android:visibility="gone" />
 
             </LinearLayout>
@@ -186,19 +186,19 @@
             android:textStyle="bold"
             android:textAllCaps="true"
             android:letterSpacing="0.1"
-            android:layout_marginBottom="12dp"
-            android:layout_marginStart="4dp" />
+            android:layout_marginBottom="@dimen/spacing_12"
+            android:layout_marginStart="@dimen/spacing_4" />
 
         <com.google.android.material.card.MaterialCardView
             style="@style/Widget.App.CardView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:cardBackgroundColor="@android:color/transparent" android:background="@drawable/bg_glass"
-            app:cardCornerRadius="24dp"
+            app:cardCornerRadius="@dimen/radius_24"
             app:cardElevation="0dp"
             app:strokeWidth="1dp"
             app:strokeColor="@color/glass_stroke"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="@dimen/spacing_24">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -211,7 +211,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="@dimen/spacing_16"
                     android:gravity="center_vertical"
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
@@ -222,7 +222,7 @@
                         android:layout_height="24dp"
                         android:src="@drawable/ic_theme"
                         app:tint="@color/text_primary"
-                        android:layout_marginEnd="16dp" />
+                        android:layout_marginEnd="@dimen/spacing_16" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -258,7 +258,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:background="@color/divider"
-                    android:layout_marginHorizontal="16dp" />
+                    android:layout_marginHorizontal="@dimen/spacing_16" />
 
                 <!-- Heading Font Selection -->
                 <LinearLayout
@@ -266,7 +266,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="@dimen/spacing_16"
                     android:gravity="center_vertical"
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
@@ -277,7 +277,7 @@
                         android:layout_height="24dp"
                         android:src="@drawable/ic_font"
                         app:tint="@color/text_primary"
-                        android:layout_marginEnd="16dp" />
+                        android:layout_marginEnd="@dimen/spacing_16" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -312,14 +312,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:background="@color/divider"
-                    android:layout_marginHorizontal="16dp" />
+                    android:layout_marginHorizontal="@dimen/spacing_16" />
 
                 <!-- Show Ratings Toggle -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="@dimen/spacing_16"
                     android:gravity="center_vertical">
 
                     <ImageView
@@ -327,7 +327,7 @@
                         android:layout_height="24dp"
                         android:src="@drawable/ic_star_24"
                         app:tint="@color/text_primary"
-                        android:layout_marginEnd="16dp" />
+                        android:layout_marginEnd="@dimen/spacing_16" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -366,19 +366,19 @@
             android:textStyle="bold"
             android:textAllCaps="true"
             android:letterSpacing="0.1"
-            android:layout_marginBottom="12dp"
-            android:layout_marginStart="4dp" />
+            android:layout_marginBottom="@dimen/spacing_12"
+            android:layout_marginStart="@dimen/spacing_4" />
 
         <com.google.android.material.card.MaterialCardView
             style="@style/Widget.App.CardView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:cardBackgroundColor="@android:color/transparent" android:background="@drawable/bg_glass"
-            app:cardCornerRadius="24dp"
+            app:cardCornerRadius="@dimen/radius_24"
             app:cardElevation="0dp"
             app:strokeWidth="1dp"
             app:strokeColor="@color/glass_stroke"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="@dimen/spacing_24">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -390,7 +390,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="@dimen/spacing_16"
                     android:gravity="center_vertical">
 
                     <ImageView
@@ -398,7 +398,7 @@
                         android:layout_height="24dp"
                         android:src="@drawable/ic_notifications_24"
                         app:tint="@color/text_primary"
-                        android:layout_marginEnd="16dp" />
+                        android:layout_marginEnd="@dimen/spacing_16" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -427,14 +427,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:background="@color/divider"
-                    android:layout_marginHorizontal="16dp" />
+                    android:layout_marginHorizontal="@dimen/spacing_16" />
 
                 <!-- Weekly Digest -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="@dimen/spacing_16"
                     android:gravity="center_vertical">
 
                     <ImageView
@@ -442,7 +442,7 @@
                         android:layout_height="24dp"
                         android:src="@drawable/ic_email_24"
                         app:tint="@color/text_primary"
-                        android:layout_marginEnd="16dp" />
+                        android:layout_marginEnd="@dimen/spacing_16" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -482,19 +482,19 @@
             android:textStyle="bold"
             android:textAllCaps="true"
             android:letterSpacing="0.1"
-            android:layout_marginBottom="12dp"
-            android:layout_marginStart="4dp" />
+            android:layout_marginBottom="@dimen/spacing_12"
+            android:layout_marginStart="@dimen/spacing_4" />
 
         <com.google.android.material.card.MaterialCardView
             style="@style/Widget.App.CardView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:cardBackgroundColor="@android:color/transparent" android:background="@drawable/bg_glass"
-            app:cardCornerRadius="24dp"
+            app:cardCornerRadius="@dimen/radius_24"
             app:cardElevation="0dp"
             app:strokeWidth="1dp"
             app:strokeColor="@color/glass_stroke"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="@dimen/spacing_24">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -507,7 +507,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="@dimen/spacing_16"
                     android:gravity="center_vertical"
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
@@ -518,7 +518,7 @@
                         android:layout_height="24dp"
                         android:src="@drawable/ic_delete"
                         app:tint="@color/error"
-                        android:layout_marginEnd="16dp" />
+                        android:layout_marginEnd="@dimen/spacing_16" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -534,13 +534,13 @@
                             android:textSize="16sp"
                             android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                             android:id="@+id/tvCacheSize"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="24 MB"
                             android:textColor="@color/text_secondary"
-                            android:textSize="12sp" />
+                             />
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
@@ -558,20 +558,20 @@
             android:textStyle="bold"
             android:textAllCaps="true"
             android:letterSpacing="0.1"
-            android:layout_marginBottom="12dp"
-            android:layout_marginStart="4dp"
-            android:layout_marginTop="24dp" />
+            android:layout_marginBottom="@dimen/spacing_12"
+            android:layout_marginStart="@dimen/spacing_4"
+            android:layout_marginTop="@dimen/spacing_24" />
 
         <com.google.android.material.card.MaterialCardView
             style="@style/Widget.App.CardView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:cardBackgroundColor="@android:color/transparent" android:background="@drawable/bg_glass"
-            app:cardCornerRadius="24dp"
+            app:cardCornerRadius="@dimen/radius_24"
             app:cardElevation="0dp"
             app:strokeWidth="1dp"
             app:strokeColor="@color/glass_stroke"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="@dimen/spacing_24">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -584,7 +584,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="@dimen/spacing_16"
                     android:gravity="center_vertical"
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
@@ -595,7 +595,7 @@
                         android:layout_height="24dp"
                         android:src="@drawable/ic_saving"
                         app:tint="@color/text_primary"
-                        android:layout_marginEnd="16dp" />
+                        android:layout_marginEnd="@dimen/spacing_16" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -611,12 +611,12 @@
                             android:textSize="16sp"
                             android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/backup_description"
                             android:textColor="@color/text_secondary"
-                            android:textSize="12sp" />
+                             />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -632,7 +632,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="@dimen/spacing_16"
                     android:gravity="center_vertical"
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
@@ -643,7 +643,7 @@
                         android:layout_height="24dp"
                         android:src="@drawable/ic_folder"
                         app:tint="@color/text_primary"
-                        android:layout_marginEnd="16dp" />
+                        android:layout_marginEnd="@dimen/spacing_16" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -659,12 +659,12 @@
                             android:textSize="16sp"
                             android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/view_restore_backups"
                             android:textColor="@color/text_secondary"
-                            android:textSize="12sp" />
+                             />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -680,7 +680,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="@dimen/spacing_16"
                     android:gravity="center_vertical"
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
@@ -691,7 +691,7 @@
                         android:layout_height="24dp"
                         android:src="@drawable/ic_download"
                         app:tint="@color/text_primary"
-                        android:layout_marginEnd="16dp" />
+                        android:layout_marginEnd="@dimen/spacing_16" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -707,12 +707,12 @@
                             android:textSize="16sp"
                             android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/import_backup_desc"
                             android:textColor="@color/text_secondary"
-                            android:textSize="12sp" />
+                             />
                     </LinearLayout>
                     
                      <ImageView
@@ -734,7 +734,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="@dimen/spacing_16"
                     android:gravity="center_vertical">
 
                     <ImageView
@@ -742,7 +742,7 @@
                         android:layout_height="24dp"
                         android:src="@drawable/ic_refresh_24"
                         app:tint="@color/text_primary"
-                        android:layout_marginEnd="16dp" />
+                        android:layout_marginEnd="@dimen/spacing_16" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -758,12 +758,12 @@
                             android:textSize="16sp"
                             android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/settings_auto_backup_desc"
                             android:textColor="@color/text_secondary"
-                            android:textSize="12sp" />
+                             />
                     </LinearLayout>
 
                     <com.google.android.material.switchmaterial.SwitchMaterial
@@ -784,13 +784,13 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center"
-            android:paddingTop="16dp">
+            android:paddingTop="@dimen/spacing_16">
 
             <ImageView
                 android:layout_width="64dp"
                 android:layout_height="64dp"
                 android:src="@mipmap/ic_launcher_round"
-                android:layout_marginBottom="16dp" />
+                android:layout_marginBottom="@dimen/spacing_16" />
 
             <TextView
                 android:id="@+id/tvAppVersion"
@@ -800,13 +800,13 @@
                 android:textColor="@color/text_secondary"
                 android:textSize="14sp" />
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="© 2025 MovieTime"
                 android:textColor="@color/text_hint"
-                android:textSize="12sp"
-                android:layout_marginTop="4dp" />
+
+                android:layout_marginTop="@dimen/spacing_4" />
         </LinearLayout>
 
     </LinearLayout>

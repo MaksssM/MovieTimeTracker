@@ -1,6 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Enhanced Margins and Paddings -->
+    <!-- Design tokens (Stage 1): canonical spacing scale. New code/migrations
+         use spacing_*; legacy margin/padding tokens below stay for untouched
+         layouts and are not to be used in new work. -->
+    <dimen name="spacing_4">4dp</dimen>
+    <dimen name="spacing_8">8dp</dimen>
+    <dimen name="spacing_12">12dp</dimen>
+    <dimen name="spacing_16">16dp</dimen>
+    <dimen name="spacing_20">20dp</dimen>
+    <dimen name="spacing_24">24dp</dimen>
+    <dimen name="spacing_32">32dp</dimen>
+
+    <!-- Design tokens (Stage 1): corner-radius scale.
+         12 chips/small elements, 16 buttons/small containers,
+         20 cards/panels, 24 large hero elements. -->
+    <dimen name="radius_12">12dp</dimen>
+    <dimen name="radius_16">16dp</dimen>
+    <dimen name="radius_20">20dp</dimen>
+    <dimen name="radius_24">24dp</dimen>
+
+    <!-- Enhanced Margins and Paddings (legacy names) -->
     <dimen name="default_margin">16dp</dimen>
     <dimen name="small_margin">8dp</dimen>
     <dimen name="medium_margin">12dp</dimen>

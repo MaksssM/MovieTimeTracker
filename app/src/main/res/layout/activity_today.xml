@@ -42,15 +42,15 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingBottom="24dp">
+                android:paddingBottom="@dimen/spacing_24">
 
                 <!-- Header with Back Button and Date -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:paddingHorizontal="20dp"
-                    android:paddingTop="16dp">
+                    android:paddingHorizontal="@dimen/spacing_20"
+                    android:paddingTop="@dimen/spacing_16">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -71,7 +71,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:layout_marginStart="16dp"
+                            android:layout_marginStart="@dimen/spacing_16"
                             android:orientation="vertical">
 
                             <TextView
@@ -111,10 +111,10 @@
                 <HorizontalScrollView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="@dimen/spacing_24"
                     android:scrollbars="none"
                     android:clipToPadding="false"
-                    android:paddingHorizontal="16dp">
+                    android:paddingHorizontal="@dimen/spacing_16">
 
                     <LinearLayout
                         android:layout_width="wrap_content"
@@ -126,8 +126,8 @@
                             android:id="@+id/cardNewEpisodes"
                             android:layout_width="140dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="4dp"
-                            app:cardCornerRadius="20dp"
+                            android:layout_marginHorizontal="@dimen/spacing_4"
+                            app:cardCornerRadius="@dimen/radius_20"
                             app:cardElevation="0dp"
                             app:strokeWidth="0dp"
                             app:cardBackgroundColor="@color/card_background_glass">
@@ -136,7 +136,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:orientation="vertical"
-                                android:padding="16dp"
+                                android:padding="@dimen/spacing_16"
                                 android:gravity="center">
 
                                 <FrameLayout
@@ -157,7 +157,7 @@
                                     android:id="@+id/tvNewEpisodesCount"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginTop="12dp"
+                                    android:layout_marginTop="@dimen/spacing_12"
                                     android:textColor="@color/text_primary"
                                     android:textSize="@dimen/headline_large_text_size"
                                     android:textStyle="bold"
@@ -166,7 +166,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginTop="4dp"
+                                    android:layout_marginTop="@dimen/spacing_4"
                                     android:text="@string/new_episodes"
                                     android:textColor="@color/text_secondary"
                                     android:textSize="@dimen/caption_text_size"
@@ -181,8 +181,8 @@
                             android:id="@+id/cardReleases"
                             android:layout_width="140dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="4dp"
-                            app:cardCornerRadius="20dp"
+                            android:layout_marginHorizontal="@dimen/spacing_4"
+                            app:cardCornerRadius="@dimen/radius_20"
                             app:cardElevation="0dp"
                             app:strokeWidth="0dp"
                             app:cardBackgroundColor="@color/card_background_glass">
@@ -191,7 +191,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:orientation="vertical"
-                                android:padding="16dp"
+                                android:padding="@dimen/spacing_16"
                                 android:gravity="center">
 
                                 <FrameLayout
@@ -212,7 +212,7 @@
                                     android:id="@+id/tvReleasesCount"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginTop="12dp"
+                                    android:layout_marginTop="@dimen/spacing_12"
                                     android:textColor="@color/text_primary"
                                     android:textSize="@dimen/headline_large_text_size"
                                     android:textStyle="bold"
@@ -221,7 +221,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginTop="4dp"
+                                    android:layout_marginTop="@dimen/spacing_4"
                                     android:text="@string/releases_today"
                                     android:textColor="@color/text_secondary"
                                     android:textSize="@dimen/caption_text_size"
@@ -236,8 +236,8 @@
                             android:id="@+id/cardUpcoming"
                             android:layout_width="140dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="4dp"
-                            app:cardCornerRadius="20dp"
+                            android:layout_marginHorizontal="@dimen/spacing_4"
+                            app:cardCornerRadius="@dimen/radius_20"
                             app:cardElevation="0dp"
                             app:strokeWidth="0dp"
                             app:cardBackgroundColor="@color/card_background_glass">
@@ -246,7 +246,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:orientation="vertical"
-                                android:padding="16dp"
+                                android:padding="@dimen/spacing_16"
                                 android:gravity="center">
 
                                 <FrameLayout
@@ -267,7 +267,7 @@
                                     android:id="@+id/tvUpcomingCount"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginTop="12dp"
+                                    android:layout_marginTop="@dimen/spacing_12"
                                     android:textColor="@color/text_primary"
                                     android:textSize="@dimen/headline_large_text_size"
                                     android:textStyle="bold"
@@ -276,7 +276,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginTop="4dp"
+                                    android:layout_marginTop="@dimen/spacing_4"
                                     android:text="@string/upcoming_this_week"
                                     android:textColor="@color/text_secondary"
                                     android:textSize="@dimen/caption_text_size"
@@ -296,14 +296,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="@dimen/spacing_24"
                     android:visibility="gone"
                     tools:visibility="visible">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginHorizontal="@dimen/spacing_20"
                         android:text="@string/continue_watching"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/title_medium_text_size"
@@ -313,9 +313,9 @@
                         android:id="@+id/rvContinueWatching"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="@dimen/spacing_12"
                         android:clipToPadding="false"
-                        android:paddingHorizontal="16dp"
+                        android:paddingHorizontal="@dimen/spacing_16"
                         android:orientation="horizontal"
                         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                         tools:listitem="@layout/item_continue_watching" />
@@ -328,14 +328,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="@dimen/spacing_24"
                     android:visibility="gone"
                     tools:visibility="visible">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginHorizontal="@dimen/spacing_20"
                         android:orientation="horizontal"
                         android:gravity="center_vertical">
 
@@ -354,7 +354,7 @@
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_badge_accent"
                             android:paddingHorizontal="10dp"
-                            android:paddingVertical="4dp"
+                            android:paddingVertical="@dimen/spacing_4"
                             android:textColor="@color/on_primary"
                             android:textSize="@dimen/caption_text_size"
                             android:textStyle="bold"
@@ -366,7 +366,7 @@
                         android:id="@+id/rvNewEpisodes"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="@dimen/spacing_12"
                         android:nestedScrollingEnabled="false"
                         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                         tools:listitem="@layout/item_new_episode" />
@@ -379,14 +379,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="@dimen/spacing_24"
                     android:visibility="gone"
                     tools:visibility="visible">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginHorizontal="@dimen/spacing_20"
                         android:orientation="horizontal"
                         android:gravity="center_vertical">
 
@@ -405,7 +405,7 @@
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_badge_primary"
                             android:paddingHorizontal="10dp"
-                            android:paddingVertical="4dp"
+                            android:paddingVertical="@dimen/spacing_4"
                             android:textColor="@color/on_primary"
                             android:textSize="@dimen/caption_text_size"
                             android:textStyle="bold"
@@ -417,9 +417,9 @@
                         android:id="@+id/rvReleases"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="@dimen/spacing_12"
                         android:clipToPadding="false"
-                        android:paddingHorizontal="16dp"
+                        android:paddingHorizontal="@dimen/spacing_16"
                         android:orientation="horizontal"
                         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                         tools:listitem="@layout/item_today_release" />
@@ -432,14 +432,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="@dimen/spacing_24"
                     android:visibility="gone"
                     tools:visibility="visible">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginHorizontal="@dimen/spacing_20"
                         android:orientation="horizontal"
                         android:gravity="center_vertical">
 
@@ -459,7 +459,7 @@
                             android:text="@string/see_all"
                             android:textColor="@color/primary"
                             android:textSize="@dimen/body_text_size"
-                            android:padding="8dp" />
+                            android:padding="@dimen/spacing_8" />
 
                     </LinearLayout>
 
@@ -467,9 +467,9 @@
                         android:id="@+id/rvUpcoming"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="@dimen/spacing_12"
                         android:clipToPadding="false"
-                        android:paddingHorizontal="16dp"
+                        android:paddingHorizontal="@dimen/spacing_16"
                         android:orientation="horizontal"
                         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                         tools:listitem="@layout/item_today_release" />
@@ -482,14 +482,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="@dimen/spacing_24"
                     android:visibility="gone"
                     tools:visibility="visible">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginHorizontal="@dimen/spacing_20"
                         android:text="@string/personal_tips"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/title_medium_text_size"
@@ -499,9 +499,9 @@
                         android:id="@+id/rvTips"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="@dimen/spacing_12"
                         android:nestedScrollingEnabled="false"
-                        android:paddingHorizontal="16dp"
+                        android:paddingHorizontal="@dimen/spacing_16"
                         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                         tools:listitem="@layout/item_personal_tip" />
 
@@ -528,7 +528,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="24dp"
+                        android:layout_marginTop="@dimen/spacing_24"
                         android:text="@string/today_empty_title"
                         android:textColor="@color/text_primary"
                         android:textSize="18sp"
@@ -538,7 +538,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="@dimen/spacing_8"
                         android:text="@string/today_empty_description"
                         android:textColor="@color/text_secondary"
                         android:textSize="14sp"

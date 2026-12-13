@@ -59,15 +59,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="16dp"
-            android:paddingBottom="24dp">
+            android:paddingHorizontal="@dimen/spacing_16"
+            android:paddingBottom="@dimen/spacing_24">
 
             <!-- Title & Overview -->
             <TextView
                 android:id="@+id/tvCollectionName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/spacing_16"
                 style="@style/TextAppearance.MovieTime.Display"
                 android:tag="font_heading_bold"
                 tools:text="The Avengers Collection" />
@@ -76,7 +76,7 @@
                 android:id="@+id/tvOverview"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/spacing_8"
                 android:textColor="@color/text_secondary"
                 android:textSize="15sp"
                 android:lineSpacingMultiplier="1.2"
@@ -86,9 +86,9 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="@dimen/spacing_24"
                 app:cardBackgroundColor="@android:color/transparent" android:background="@drawable/bg_glass"
-                app:cardCornerRadius="16dp"
+                app:cardCornerRadius="@dimen/radius_16"
                 app:strokeWidth="0dp"
                 app:cardElevation="0dp">
 
@@ -96,21 +96,21 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="@dimen/spacing_16">
 
-                    <TextView
+                    <TextView style="@style/TextAppearance.MovieTime.Body"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/your_progress"
                         android:textColor="@color/text_primary"
                         android:textStyle="bold"
-                        android:textSize="16sp" />
+                         />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="@dimen/spacing_8"
                         android:gravity="center_vertical">
 
                         <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -118,7 +118,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:layout_marginEnd="12dp"
+                            android:layout_marginEnd="@dimen/spacing_12"
                             app:trackCornerRadius="4dp"
                             app:trackThickness="8dp"
                             app:indicatorColor="@color/accent_primary"
@@ -140,9 +140,9 @@
                 android:id="@+id/cardNextUp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/spacing_16"
                 app:cardBackgroundColor="@android:color/transparent" android:background="@drawable/bg_glass"
-                app:cardCornerRadius="16dp"
+                app:cardCornerRadius="@dimen/radius_16"
                 app:strokeWidth="1dp"
                 app:strokeColor="@color/accent_primary_transparent"
                 app:cardElevation="4dp">
@@ -151,7 +151,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="12dp">
+                    android:padding="@dimen/spacing_12">
 
                     <ImageView
                         android:id="@+id/ivNextUpPoster"
@@ -166,37 +166,37 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:layout_marginStart="16dp"
+                        android:layout_marginStart="@dimen/spacing_16"
                         android:layout_gravity="center_vertical">
                         
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.Caption"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/next_up"
                             android:textAllCaps="true"
                             android:textColor="@color/accent_primary"
-                            android:textSize="11sp"
+
                             android:textStyle="bold"
                             android:letterSpacing="0.05" />
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.Body"
                             android:id="@+id/tvNextUpTitle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
+                            android:layout_marginTop="@dimen/spacing_4"
                             android:textColor="@color/text_primary"
                             android:textStyle="bold"
-                            android:textSize="16sp"
+
                             android:maxLines="2"
                             android:ellipsize="end"
                             tools:text="Avengers: Infinity War" />
                         
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                             android:id="@+id/tvNextUpDate"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="@color/text_secondary"
-                            android:textSize="12sp"
+
                             tools:text="2018" />
 
                     </LinearLayout>
@@ -204,14 +204,14 @@
             </com.google.android.material.card.MaterialCardView>
 
             <!-- Timeline List -->
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="32dp"
-                android:layout_marginBottom="16dp"
+                android:layout_marginTop="@dimen/spacing_32"
+                android:layout_marginBottom="@dimen/spacing_16"
                 android:text="@string/collection_order"
                 android:textColor="@color/text_primary"
-                android:textSize="20sp"
+
                 android:textStyle="bold" />
 
             <androidx.recyclerview.widget.RecyclerView

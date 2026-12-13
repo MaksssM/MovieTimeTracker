@@ -13,14 +13,14 @@
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:gravity="center"
-        android:padding="32dp"
+        android:padding="@dimen/spacing_32"
         android:visibility="gone"
         tools:visibility="gone">
 
         <FrameLayout
             android:layout_width="80dp"
             android:layout_height="80dp"
-            android:layout_marginBottom="16dp">
+            android:layout_marginBottom="@dimen/spacing_16">
 
             <View
                 android:layout_width="match_parent"
@@ -37,12 +37,12 @@
                 android:contentDescription="@null" />
         </FrameLayout>
 
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.Body"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/no_requests"
             android:textColor="@color/text_secondary"
-            android:textSize="16sp"
+
             android:gravity="center" />
     </LinearLayout>
 
@@ -61,9 +61,9 @@
             android:textColor="@color/text_primary"
             android:textSize="15sp"
             android:textStyle="bold"
-            android:paddingHorizontal="20dp"
-            android:paddingTop="12dp"
-            android:paddingBottom="8dp"
+            android:paddingHorizontal="@dimen/spacing_20"
+            android:paddingTop="@dimen/spacing_12"
+            android:paddingBottom="@dimen/spacing_8"
             android:visibility="gone" />
 
         <androidx.recyclerview.widget.RecyclerView
@@ -72,7 +72,7 @@
             android:layout_height="wrap_content"
             android:nestedScrollingEnabled="false"
             android:clipToPadding="false"
-            android:paddingHorizontal="16dp"
+            android:paddingHorizontal="@dimen/spacing_16"
             tools:listitem="@layout/item_friend_request" />
 
         <!-- Recommendations section -->
@@ -84,9 +84,9 @@
             android:textColor="@color/text_primary"
             android:textSize="15sp"
             android:textStyle="bold"
-            android:paddingHorizontal="20dp"
-            android:paddingTop="16dp"
-            android:paddingBottom="8dp"
+            android:paddingHorizontal="@dimen/spacing_20"
+            android:paddingTop="@dimen/spacing_16"
+            android:paddingBottom="@dimen/spacing_8"
             android:visibility="gone" />
 
         <androidx.recyclerview.widget.RecyclerView
@@ -96,7 +96,7 @@
             android:layout_weight="1"
             android:nestedScrollingEnabled="true"
             android:clipToPadding="false"
-            android:paddingHorizontal="16dp"
+            android:paddingHorizontal="@dimen/spacing_16"
             android:paddingBottom="80dp"
             tools:listitem="@layout/item_recommendation" />
 

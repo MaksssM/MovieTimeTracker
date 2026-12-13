@@ -43,15 +43,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="@dimen/spacing_20">
 
             <!-- Profile Photo -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="150dp"
                 android:layout_height="200dp"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginBottom="20dp"
-                app:cardCornerRadius="20dp"
+                android:layout_marginBottom="@dimen/spacing_20"
+                app:cardCornerRadius="@dimen/radius_20"
                 app:cardElevation="12dp"
                 app:strokeWidth="0dp">
 
@@ -74,7 +74,7 @@
                 android:gravity="center"
                 style="@style/TextAppearance.MovieTime.Display"
                 android:tag="font_heading_bold"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="@dimen/spacing_8"
                 tools:text="Tom Hanks" />
 
             <!-- Department Badge -->
@@ -84,13 +84,13 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:background="@drawable/bg_rating_badge_premium"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="8dp"
+                android:paddingHorizontal="@dimen/spacing_16"
+                android:paddingVertical="@dimen/spacing_8"
                 android:textSize="14sp"
                 android:textColor="@color/text_primary"
                 android:fontFamily="@font/montserrat_semibold"
                
-                android:layout_marginBottom="20dp"
+                android:layout_marginBottom="@dimen/spacing_20"
                 tools:text="Актор" />
 
             <!-- Biography Section -->
@@ -101,7 +101,7 @@
                 android:textSize="18sp"
                 android:textColor="@color/text_primary"
                 android:textStyle="bold"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="@dimen/spacing_12" />
 
             <TextView
                 android:id="@+id/tvBiography"
@@ -110,15 +110,15 @@
                 android:textSize="14sp"
                 android:textColor="@color/text_secondary"
                 android:lineSpacingMultiplier="1.4"
-                android:layout_marginBottom="24dp"
+                android:layout_marginBottom="@dimen/spacing_24"
                 tools:text="Thomas Jeffrey Hanks is an American actor and filmmaker..." />
 
             <!-- Info Cards -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                app:cardCornerRadius="16dp"
+                android:layout_marginBottom="@dimen/spacing_16"
+                app:cardCornerRadius="@dimen/radius_16"
                 app:cardElevation="0dp"
                 app:cardBackgroundColor="@color/card_background"
                 app:strokeWidth="1dp"
@@ -128,7 +128,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="@dimen/spacing_16">
 
                     <!-- Birthday -->
                     <LinearLayout
@@ -136,7 +136,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
-                        android:layout_marginBottom="12dp"
+                        android:layout_marginBottom="@dimen/spacing_12"
                         android:visibility="gone">
 
                         <TextView
@@ -199,7 +199,7 @@
                 android:textSize="18sp"
                 android:textColor="@color/text_primary"
                 android:textStyle="bold"
-                android:layout_marginBottom="12dp"
+                android:layout_marginBottom="@dimen/spacing_12"
                 android:visibility="gone"
                 tools:visibility="visible" />
 
@@ -208,7 +208,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:clipToPadding="false"
-                android:layout_marginBottom="24dp"
+                android:layout_marginBottom="@dimen/spacing_24"
                 android:visibility="gone"
                 tools:listitem="@layout/item_cast"
                 tools:visibility="visible" />
@@ -222,7 +222,7 @@
                 android:textSize="18sp"
                 android:textColor="@color/text_primary"
                 android:textStyle="bold"
-                android:layout_marginBottom="12dp"
+                android:layout_marginBottom="@dimen/spacing_12"
                 android:visibility="gone"
                 tools:visibility="visible" />
 
@@ -231,7 +231,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:clipToPadding="false"
-                android:layout_marginBottom="24dp"
+                android:layout_marginBottom="@dimen/spacing_24"
                 android:visibility="gone"
                 tools:listitem="@layout/item_cast"
                 tools:visibility="visible" />
@@ -245,7 +245,7 @@
                 android:textSize="18sp"
                 android:textColor="@color/text_primary"
                 android:textStyle="bold"
-                android:layout_marginBottom="12dp"
+                android:layout_marginBottom="@dimen/spacing_12"
                 android:visibility="gone"
                 tools:visibility="visible" />
 

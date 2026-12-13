@@ -14,14 +14,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="@dimen/spacing_16">
 
             <!-- Handle bar -->
             <View
                 android:layout_width="40dp"
                 android:layout_height="4dp"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="@dimen/spacing_16"
                 android:background="@drawable/bg_handle_bar" />
 
             <!-- Header -->
@@ -30,80 +30,79 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="@dimen/spacing_16">
 
-                <TextView
+                <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/advanced_filters"
                     android:textColor="@color/primary_text"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+
+                    android:textStyle="bold" android:tag="font_heading" />
 
                 <ImageView
                     android:id="@+id/ivClose"
                     android:layout_width="32dp"
                     android:layout_height="32dp"
                     android:src="@drawable/ic_close"
-                    android:padding="4dp"
+                    android:padding="@dimen/spacing_4"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     app:tint="@color/secondary_text"
                     android:contentDescription="@string/close" />
             </LinearLayout>
 
             <!-- Genres Section -->
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.Body"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/genres"
                 android:textColor="@color/primary_text"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
 
-            <TextView
+                android:textStyle="bold"
+                android:layout_marginBottom="@dimen/spacing_8" />
+
+            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                 android:id="@+id/tvSelectedGenresCount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/genres_not_selected"
                 android:textColor="@color/secondary_text"
-                android:textSize="12sp"
-                android:layout_marginBottom="8dp" />
+
+                android:layout_marginBottom="@dimen/spacing_8" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvGenres"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:nestedScrollingEnabled="false"
-                android:layout_marginBottom="16dp" />
+                android:layout_marginBottom="@dimen/spacing_16" />
 
             <!-- Divider -->
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:background="@color/divider"
-                android:layout_marginVertical="8dp" />
+                android:layout_marginVertical="@dimen/spacing_8" />
 
             <!-- Person Section -->
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.Body"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/actor_or_director"
                 android:textColor="@color/primary_text"
-                android:textSize="16sp"
+
                 android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
+                android:layout_marginBottom="@dimen/spacing_8" />
 
             <!-- Selected Person -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/layoutSelectedPerson"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="@dimen/spacing_8"
                 android:visibility="gone"
-                app:cardCornerRadius="12dp"
+                app:cardCornerRadius="@dimen/radius_12"
                 app:cardElevation="2dp"
                 app:strokeWidth="1dp"
                 app:strokeColor="@color/accent"
@@ -114,7 +113,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:gravity="center_vertical"
-                    android:padding="12dp">
+                    android:padding="@dimen/spacing_12">
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -130,12 +129,12 @@
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                             android:id="@+id/tvSelectedPersonRole"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="@color/secondary_text"
-                            android:textSize="12sp" />
+                             />
                     </LinearLayout>
 
                     <ImageButton
@@ -154,7 +153,7 @@
                 android:id="@+id/chipGroupRoles"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="@dimen/spacing_8"
                 android:visibility="gone"
                 app:singleSelection="true"
                 app:chipSpacing="8dp">
@@ -200,7 +199,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="@dimen/spacing_8"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 app:boxCornerRadiusTopStart="12dp"
                 app:boxCornerRadiusTopEnd="12dp"
@@ -223,26 +222,26 @@
                 android:id="@+id/rvPeople"
                 android:layout_width="match_parent"
                 android:layout_height="200dp"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="@dimen/spacing_16"
                 android:visibility="gone" />
 
             <!-- Studio Section -->
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.Body"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/studio_or_company"
                 android:textColor="@color/primary_text"
-                android:textSize="16sp"
+
                 android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
+                android:layout_marginBottom="@dimen/spacing_8" />
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/layoutSelectedCompany"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="@dimen/spacing_8"
                 android:visibility="gone"
-                app:cardCornerRadius="12dp"
+                app:cardCornerRadius="@dimen/radius_12"
                 app:cardElevation="2dp"
                 app:strokeWidth="1dp"
                 app:strokeColor="@color/accent"
@@ -253,7 +252,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:gravity="center_vertical"
-                    android:padding="12dp">
+                    android:padding="@dimen/spacing_12">
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -269,12 +268,12 @@
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                             android:id="@+id/tvSelectedCompanyCountry"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="@color/secondary_text"
-                            android:textSize="12sp" />
+                             />
                     </LinearLayout>
 
                     <ImageButton
@@ -291,7 +290,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="@dimen/spacing_8"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 app:boxCornerRadiusTopStart="12dp"
                 app:boxCornerRadiusTopEnd="12dp"
@@ -313,7 +312,7 @@
                 android:id="@+id/rvCompanies"
                 android:layout_width="match_parent"
                 android:layout_height="160dp"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="@dimen/spacing_16"
                 android:visibility="gone" />
 
             <!-- Divider -->
@@ -321,14 +320,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:background="@color/divider"
-                android:layout_marginVertical="8dp" />
+                android:layout_marginVertical="@dimen/spacing_8" />
 
             <!-- Year and Sort -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="@dimen/spacing_16">
 
                 <!-- Year Dropdown -->
                 <com.google.android.material.textfield.TextInputLayout
@@ -336,7 +335,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginEnd="8dp"
+                    android:layout_marginEnd="@dimen/spacing_8"
                     app:boxCornerRadiusTopStart="12dp"
                     app:boxCornerRadiusTopEnd="12dp"
                     app:boxCornerRadiusBottomStart="12dp"
@@ -359,7 +358,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="@dimen/spacing_8"
                     app:boxCornerRadiusTopStart="12dp"
                     app:boxCornerRadiusTopEnd="12dp"
                     app:boxCornerRadiusBottomStart="12dp"
@@ -382,7 +381,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginTop="8dp">
+                android:layout_marginTop="@dimen/spacing_8">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnResetFilters"
@@ -390,11 +389,11 @@
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_weight="1"
-                    android:layout_marginEnd="8dp"
+                    android:layout_marginEnd="@dimen/spacing_8"
                     android:text="@string/reset"
                     android:textColor="@color/primary_text"
                     app:strokeColor="@color/divider"
-                    app:cornerRadius="12dp" />
+                    app:cornerRadius="@dimen/radius_12" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnApplyFilters"
@@ -402,11 +401,11 @@
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_weight="1"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="@dimen/spacing_8"
                     android:text="@string/apply"
                     android:textColor="@color/on_primary"
                     app:backgroundTint="@color/accent"
-                    app:cornerRadius="12dp" />
+                    app:cornerRadius="@dimen/radius_12" />
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

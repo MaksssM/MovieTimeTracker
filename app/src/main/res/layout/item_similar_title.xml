@@ -8,7 +8,7 @@
     android:layout_marginEnd="10dp"
     android:clickable="true"
     android:focusable="true"
-    app:cardCornerRadius="12dp"
+    app:cardCornerRadius="@dimen/radius_12"
     app:cardElevation="0dp"
     app:strokeWidth="1dp"
     app:strokeColor="@color/outline_variant"
@@ -30,7 +30,7 @@
                 android:scaleType="centerCrop"
                 tools:background="@color/primary" />
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.Caption"
                 android:id="@+id/tvRating"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -40,22 +40,22 @@
                 android:paddingHorizontal="6dp"
                 android:paddingVertical="2dp"
                 android:textColor="@android:color/white"
-                android:textSize="11sp"
+
                 android:textStyle="bold"
                 tools:text="★ 8.4" />
 
         </FrameLayout>
 
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
             android:id="@+id/tvTitle"
             android:layout_width="match_parent"
             android:layout_height="42dp"
             android:ellipsize="end"
             android:gravity="top|start"
             android:maxLines="2"
-            android:padding="8dp"
+            android:padding="@dimen/spacing_8"
             android:textColor="@color/text_primary"
-            android:textSize="12sp"
+
             android:textStyle="bold"
             tools:text="The Mentalist" />
 

@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingVertical="8dp">
+    android:paddingVertical="@dimen/spacing_8">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -30,7 +30,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="@dimen/spacing_8"
             android:textSize="15sp"
             android:textColor="?attr/colorOnSurface"
             android:textStyle="bold"
@@ -65,23 +65,23 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="@dimen/spacing_4"
         android:layout_marginStart="36dp">
 
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
             android:id="@+id/tvWatchTime"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="12sp"
+
             android:textColor="?attr/colorOnSurfaceVariant"
             tools:text="⏱️ 84 ч" />
 
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
             android:id="@+id/tvAvgRating"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:textSize="12sp"
+            android:layout_marginStart="@dimen/spacing_16"
+
             android:textColor="?attr/colorOnSurfaceVariant"
             tools:text="⭐ 7.5" />
 

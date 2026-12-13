@@ -13,14 +13,14 @@
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:gravity="center"
-        android:padding="32dp"
+        android:padding="@dimen/spacing_32"
         android:visibility="gone"
         tools:visibility="gone">
 
         <FrameLayout
             android:layout_width="80dp"
             android:layout_height="80dp"
-            android:layout_marginBottom="16dp">
+            android:layout_marginBottom="@dimen/spacing_16">
 
             <View
                 android:layout_width="match_parent"
@@ -37,23 +37,23 @@
                 android:contentDescription="@null" />
         </FrameLayout>
 
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.Body"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/no_friends_yet"
             android:textColor="@color/text_secondary"
-            android:textSize="16sp"
+
             android:gravity="center" />
 
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.Label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/spacing_8"
             android:text="@string/find_friends_hint"
             android:textColor="@color/text_hint"
-            android:textSize="13sp"
+
             android:gravity="center"
-            android:paddingHorizontal="32dp" />
+            android:paddingHorizontal="@dimen/spacing_32" />
     </LinearLayout>
 
     <!-- Friends list -->
@@ -62,7 +62,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"
-        android:paddingHorizontal="16dp"
+        android:paddingHorizontal="@dimen/spacing_16"
         android:paddingBottom="80dp"
         tools:listitem="@layout/item_friend" />
 

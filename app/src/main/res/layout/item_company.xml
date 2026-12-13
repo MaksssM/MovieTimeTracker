@@ -4,8 +4,8 @@
     android:id="@+id/cardCompany"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    app:cardCornerRadius="12dp"
+    android:layout_marginBottom="@dimen/spacing_8"
+    app:cardCornerRadius="@dimen/radius_12"
     app:cardElevation="2dp"
     app:cardUseCompatPadding="true"
     app:strokeColor="@color/divider"
@@ -15,23 +15,23 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="12dp">
+        android:padding="@dimen/spacing_12">
 
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.Body"
             android:id="@+id/tvCompanyName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/primary_text"
-            android:textSize="16sp"
+
             android:textStyle="bold" />
 
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
             android:id="@+id/tvCompanyCountry"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="@dimen/spacing_4"
             android:textColor="@color/secondary_text"
-            android:textSize="12sp" />
+             />
     </LinearLayout>
 
 </com.google.android.material.card.MaterialCardView>

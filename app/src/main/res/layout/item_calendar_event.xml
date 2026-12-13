@@ -5,8 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:layout_marginTop="16dp"
-    android:layout_marginBottom="8dp">
+    android:layout_marginTop="@dimen/spacing_16"
+    android:layout_marginBottom="@dimen/spacing_8">
 
     <!-- Date Header -->
     <LinearLayout
@@ -14,11 +14,11 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:layout_marginHorizontal="4dp"
+        android:layout_marginHorizontal="@dimen/spacing_4"
         android:layout_marginBottom="10dp"
         android:background="@drawable/bg_calendar_event_header"
-        android:paddingVertical="12dp"
-        android:paddingHorizontal="16dp">
+        android:paddingVertical="@dimen/spacing_12"
+        android:paddingHorizontal="@dimen/spacing_16">
 
         <!-- Date Icon -->
         <FrameLayout
@@ -55,28 +55,27 @@
                 android:textStyle="bold"
                 tools:text="25 декабря 2025" />
 
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
                 android:id="@+id/tvReleasesCount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:textSize="12sp"
+
                 android:textColor="@color/text_hint"
-                android:fontFamily="@font/montserrat_semibold"
                
                 tools:text="3 релиза" />
 
         </LinearLayout>
 
         <!-- Countdown Live Badge -->
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.Caption"
             android:id="@+id/tvCountdownBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_quick_action_glass"
             android:paddingHorizontal="10dp"
-            android:paddingVertical="4dp"
-            android:textSize="11sp"
+            android:paddingVertical="@dimen/spacing_4"
+
             android:textStyle="bold"
             android:textColor="#E4E4E7"
             android:visibility="gone"

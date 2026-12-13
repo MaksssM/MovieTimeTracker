@@ -6,19 +6,19 @@
     android:layout_height="wrap_content"
     android:orientation="horizontal"
     android:paddingVertical="10dp"
-    android:paddingHorizontal="4dp"
+    android:paddingHorizontal="@dimen/spacing_4"
     android:gravity="center_vertical"
     android:foreground="?attr/selectableItemBackground"
     android:clickable="true"
     android:focusable="true">
 
     <!-- Rank Badge -->
-    <TextView
+    <TextView style="@style/TextAppearance.MovieTime.Label"
         android:id="@+id/tvRank"
         android:layout_width="26dp"
         android:layout_height="26dp"
         android:gravity="center"
-        android:textSize="13sp"
+
         android:textStyle="bold"
         android:textColor="@android:color/white"
         android:background="@drawable/bg_quick_action_glass"
@@ -29,7 +29,7 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:layout_marginStart="10dp"
-        app:cardCornerRadius="24dp"
+        app:cardCornerRadius="@dimen/radius_24"
         app:cardElevation="0dp"
         app:strokeWidth="1.5dp"
         app:strokeColor="@color/outline_variant"
@@ -51,7 +51,7 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:orientation="vertical"
-        android:layout_marginStart="12dp">
+        android:layout_marginStart="@dimen/spacing_12">
 
         <TextView
             android:id="@+id/tvActorName"
@@ -66,20 +66,20 @@
             android:ellipsize="end"
             tools:text="Леонардо Ді Капріо" />
 
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
             android:id="@+id/tvMoviesCount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="12sp"
+
             android:textColor="@color/primary"
             android:layout_marginTop="2dp"
             tools:text="6 фільмів • 14 год" />
 
-        <TextView
+        <TextView style="@style/TextAppearance.MovieTime.Caption"
             android:id="@+id/tvMovieTitles"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="11sp"
+
             android:textColor="@color/text_secondary"
             android:maxLines="1"
             android:ellipsize="end"

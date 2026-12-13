@@ -45,16 +45,16 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp"
+                android:padding="@dimen/spacing_16"
                 android:layout_gravity="bottom"
                 android:background="#99000000"
                 app:layout_collapseMode="pin">
 
-                <TextView
+                <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                     android:id="@+id/tvUniverseName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="20sp"
+
                     android:textStyle="bold"
                     android:textColor="@color/text_primary"
                     tools:text="Marvel Cinematic Universe" />
@@ -77,11 +77,11 @@
                         app:trackColor="#55FFFFFF"
                         tools:progress="45" />
 
-                    <TextView
+                    <TextView style="@style/TextAppearance.MovieTime.Label"
                         android:id="@+id/tvProgressDetail"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textSize="13sp"
+
                         android:textColor="@color/text_primary"
                         android:textStyle="bold"
                         android:layout_marginStart="10dp"
@@ -107,7 +107,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"
-        android:padding="12dp"
+        android:padding="@dimen/spacing_12"
         app:layout_behavior="@string/appbar_scrolling_view_behavior"
         tools:listitem="@layout/item_franchise_entry" />
 

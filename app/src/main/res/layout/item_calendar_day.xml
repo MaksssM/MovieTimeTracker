@@ -21,15 +21,14 @@
         tools:visibility="visible" />
 
     <!-- Day Number -->
-    <TextView
+    <TextView style="@style/TextAppearance.MovieTime.Label"
         android:id="@+id/tvDayNumber"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/montserrat_semibold"
        
         android:gravity="center"
         android:textColor="@color/text_primary"
-        android:textSize="13sp"
+
         android:letterSpacing="0.02"
         app:layout_constraintBottom_toTopOf="@+id/indicatorContainer"
         app:layout_constraintEnd_toEndOf="@+id/dayBackground"
@@ -96,7 +95,7 @@
         tools:visibility="gone" />
         
     <!-- Event Count Badge (Small, top right) -->
-    <TextView
+    <TextView style="@style/TextAppearance.MovieTime.Caption"
         android:id="@+id/tvEventCount"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -106,7 +105,7 @@
         android:paddingHorizontal="3dp"
         android:gravity="center"
         android:textColor="@color/text_primary"
-        android:textSize="11sp"
+
         android:textStyle="bold"
         android:visibility="gone"
         app:layout_constraintTop_toTopOf="@+id/dayBackground"
