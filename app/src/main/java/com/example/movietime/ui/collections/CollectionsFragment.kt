@@ -104,10 +104,6 @@ class CollectionsFragment : Fragment() {
     }
 
     private fun setupClickListeners() {
-        binding.toolbar.setNavigationOnClickListener {
-            requireActivity().onBackPressedDispatcher.onBackPressed()
-        }
-        
         binding.fabCreateCollection.setOnClickListener {
             showCreateCollectionDialog()
         }

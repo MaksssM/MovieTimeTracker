@@ -7,7 +7,9 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
 import android.os.Build
+import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import android.view.WindowManager
 import androidx.activity.OnBackPressedCallback
 import com.example.movietime.ui.base.BaseActivity
@@ -86,12 +88,24 @@ class MainActivity : BaseActivity() {
                 R.id.trendingFragment,
                 R.id.settingsFragment,
                 R.id.calendarFragment,
-                R.id.topsFragment
+                R.id.topsFragment,
+                R.id.collectionsFragment
             ), binding.drawerLayout
         )
 
         // Налаштовуємо toolbar з навігацією
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration)
+
+        // CollectionDetail has its own hero CollapsingToolbar with the only back
+        // arrow on that screen — hide the shared toolbar there only (Phase 3.2).
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            binding.toolbar.visibility =
+                if (destination.id == R.id.collectionDetailFragment) View.GONE else View.VISIBLE
+            // The custom item-selected listener below replaces NavigationUI's own,
+            // so keep the drawer's checked item in sync with the destination —
+            // including programmatic navigation (e.g. Home tile -> Collections).
+            syncCheckedDrawerItem(binding.navView.menu, destination.id)
+        }
 
         // Налаштовуємо NavigationView з навігацією
         binding.navView.setupWithNavController(navController)
@@ -235,6 +249,17 @@ class MainActivity : BaseActivity() {
      * Викликається через подвійний довгий клік на тулбар
      */
     /* Function removed */
+
+    private fun syncCheckedDrawerItem(menu: Menu, destinationId: Int) {
+        for (i in 0 until menu.size()) {
+            val item = menu.getItem(i)
+            if (item.hasSubMenu()) {
+                item.subMenu?.let { syncCheckedDrawerItem(it, destinationId) }
+            } else {
+                item.isChecked = item.itemId == destinationId
+            }
+        }
+    }
 
     override fun onSupportNavigateUp(): Boolean {
         val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment

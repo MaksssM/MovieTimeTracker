@@ -6,6 +6,9 @@ import androidx.room.*
 @Dao
 interface CollectionItemDao {
     
+    @Query("SELECT * FROM collection_items ORDER BY addedAt DESC")
+    fun observeAllItems(): kotlinx.coroutines.flow.Flow<List<CollectionItem>>
+
     @Query("SELECT * FROM collection_items WHERE collectionId = :collectionId ORDER BY addedAt DESC")
     fun getItemsForCollection(collectionId: Long): LiveData<List<CollectionItem>>
     

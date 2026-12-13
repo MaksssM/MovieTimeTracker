@@ -8,6 +8,9 @@ interface UserCollectionDao {
     
     @Query("SELECT * FROM user_collections ORDER BY updatedAt DESC")
     fun getAllCollections(): LiveData<List<UserCollection>>
+
+    @Query("SELECT * FROM user_collections ORDER BY updatedAt DESC")
+    fun observeAllCollections(): kotlinx.coroutines.flow.Flow<List<UserCollection>>
     
     @Query("SELECT * FROM user_collections ORDER BY updatedAt DESC")
     suspend fun getAllCollectionsSync(): List<UserCollection>
