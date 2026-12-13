@@ -132,10 +132,11 @@ class PersonDetailsActivity : BaseActivity() {
                                             val dominant = palette?.let { p ->
                                                 com.example.movietime.util.PaletteTint.dominantFromPalette(p)
                                             } ?: return@generate
-                                            val scrim = com.example.movietime.util.PaletteTint.darkened(dominant)
+                                            val scrim = com.example.movietime.util.PaletteTint.saturatedDarkened(dominant, 0.35f)
                                             binding.viewPersonGlow.background =
-                                                com.example.movietime.util.PaletteTint.verticalScrim(scrim, endAlpha = 190)
-                                            window.statusBarColor = scrim
+                                                com.example.movietime.util.PaletteTint.verticalScrim(scrim, endAlpha = 235)
+                                            window.statusBarColor =
+                                                com.example.movietime.util.PaletteTint.darkened(dominant, 0.5f)
                                         }
                                 }
                             }

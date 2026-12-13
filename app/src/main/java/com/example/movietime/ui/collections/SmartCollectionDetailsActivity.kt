@@ -101,11 +101,12 @@ class SmartCollectionDetailsActivity : BaseActivity() {
             val base = androidx.core.content.ContextCompat.getColor(
                 this@SmartCollectionDetailsActivity, com.example.movietime.R.color.background
             )
+            val vivid = com.example.movietime.util.PaletteTint.vivid(dominant)
             binding.rootLayout.background = android.graphics.drawable.GradientDrawable(
                 android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
                 intArrayOf(
-                    com.example.movietime.util.PaletteTint.blendOn(base, dominant, 0.22f),
-                    com.example.movietime.util.PaletteTint.blendOn(base, dominant, 0.07f)
+                    com.example.movietime.util.PaletteTint.blendOn(base, vivid, 0.40f),
+                    com.example.movietime.util.PaletteTint.blendOn(base, vivid, 0.15f)
                 )
             )
         }

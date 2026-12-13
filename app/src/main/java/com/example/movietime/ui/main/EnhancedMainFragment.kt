@@ -697,7 +697,8 @@ class EnhancedMainFragment : Fragment() {
                     scaleY = 1f
                     animate().scaleX(1.08f).scaleY(1.08f).setDuration(9000L).start()
                 }
-                val scrimColor = ColorUtils.blendARGB(dominant, Color.BLACK, 0.62f)
+                val vividDominant = com.example.movietime.util.PaletteTint.vivid(dominant)
+                val scrimColor = ColorUtils.blendARGB(vividDominant, Color.BLACK, 0.45f)
                 _binding?.viewHeroScrim?.background = GradientDrawable(
                     GradientDrawable.Orientation.TOP_BOTTOM,
                     intArrayOf(
@@ -709,8 +710,8 @@ class EnhancedMainFragment : Fragment() {
                 _binding?.heroSpotlightCard?.background = GradientDrawable(
                     GradientDrawable.Orientation.TL_BR,
                     intArrayOf(
-                        ColorUtils.blendARGB(Color.parseColor("#101014"), dominant, 0.30f),
-                        ColorUtils.blendARGB(Color.parseColor("#1E1E2A"), dominant, 0.22f)
+                        ColorUtils.blendARGB(Color.parseColor("#101014"), vividDominant, 0.45f),
+                        ColorUtils.blendARGB(Color.parseColor("#1E1E2A"), vividDominant, 0.35f)
                     )
                 ).apply {
                     cornerRadius = 24f * ctx.resources.displayMetrics.density

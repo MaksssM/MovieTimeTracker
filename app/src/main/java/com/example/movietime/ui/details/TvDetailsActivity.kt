@@ -944,14 +944,32 @@ class TvDetailsActivity : BaseActivity() {
         androidx.palette.graphics.Palette.from(bitmap).maximumColorCount(12).generate { palette ->
             val dominant = palette?.let { com.example.movietime.util.PaletteTint.dominantFromPalette(it) }
                 ?: return@generate
-            // Poster-tinted ambient treatment: darken toward black so white
-            // text stays readable, then tint the poster scrim, the collapsed
-            // toolbar scrims and the status bar with the artwork's own hue.
-            val scrim = com.example.movietime.util.PaletteTint.darkened(dominant)
-            binding.viewPosterTint.background = com.example.movietime.util.PaletteTint.verticalScrim(scrim)
+            // Poster-tinted ambient treatment: vivid hue, only moderately
+            // darkened so the color actually reads, then applied to the poster
+            // scrim, collapsed toolbar scrims, status bar and genre chips.
+            val scrim = com.example.movietime.util.PaletteTint.saturatedDarkened(dominant, 0.38f)
+            binding.viewPosterTint.background =
+                com.example.movietime.util.PaletteTint.verticalScrim(scrim, endAlpha = 245)
             binding.toolbarLayout.setContentScrimColor(scrim)
             binding.toolbarLayout.setStatusBarScrimColor(scrim)
-            window.statusBarColor = scrim
+            window.statusBarColor = com.example.movietime.util.PaletteTint.darkened(dominant, 0.5f)
+            tintGenreChips(dominant)
+        }
+    }
+
+    private fun tintGenreChips(dominant: Int) {
+        val vivid = com.example.movietime.util.PaletteTint.vivid(dominant)
+        val bg = android.content.res.ColorStateList.valueOf(
+            androidx.core.graphics.ColorUtils.setAlphaComponent(vivid, 70)
+        )
+        val stroke = android.content.res.ColorStateList.valueOf(
+            androidx.core.graphics.ColorUtils.setAlphaComponent(vivid, 210)
+        )
+        for (i in 0 until binding.chipGroupGenres.childCount) {
+            (binding.chipGroupGenres.getChildAt(i) as? Chip)?.apply {
+                chipBackgroundColor = bg
+                chipStrokeColor = stroke
+            }
         }
     }
 }

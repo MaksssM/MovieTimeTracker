@@ -663,11 +663,12 @@ class RandomizerBottomSheet : BottomSheetDialogFragment() {
                                 } ?: return@generate
                                 val ctx = requireContext()
                                 val base = androidx.core.content.ContextCompat.getColor(ctx, R.color.card_background)
+                                val vivid = com.example.movietime.util.PaletteTint.vivid(dominant)
                                 safeBinding.cardResult.setCardBackgroundColor(
-                                    com.example.movietime.util.PaletteTint.blendOn(base, dominant, 0.35f)
+                                    com.example.movietime.util.PaletteTint.blendOn(base, vivid, 0.55f)
                                 )
                                 safeBinding.cardResult.strokeColor =
-                                    androidx.core.graphics.ColorUtils.setAlphaComponent(dominant, 170)
+                                    androidx.core.graphics.ColorUtils.setAlphaComponent(vivid, 220)
                             }
                         }
                     }
