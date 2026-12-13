@@ -20,14 +20,8 @@
             android:paddingTop="@dimen/spacing_24"
             android:paddingBottom="100dp">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/spacing_20"
-                android:layout_marginEnd="@dimen/spacing_20"
-                android:text="@string/tops_title"
-                style="@style/TextAppearance.MovieTime.Display" android:tag="font_heading_bold" />
-
+            <!-- Screen title is the pinned MainActivity toolbar (nav label);
+                 this subtitle is the supporting intro line (Phase 3.1). -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
