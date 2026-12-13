@@ -404,7 +404,7 @@
                     android:layout_weight="1"
                     android:layout_marginStart="8dp"
                     android:text="@string/apply"
-                    android:textColor="@color/text_on_dark"
+                    android:textColor="@color/on_primary"
                     app:backgroundTint="@color/accent"
                     app:cornerRadius="12dp" />
             </LinearLayout>

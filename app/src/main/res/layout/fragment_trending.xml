@@ -43,10 +43,10 @@
         android:layout_margin="20dp"
         android:contentDescription="@string/search_content_desc"
         android:text="@string/search"
-        android:textColor="@color/text_primary"
+        android:textColor="#FF18181B"
         app:icon="@drawable/ic_search_premium"
         app:backgroundTint="#FAFAFA"
-        app:iconTint="@android:color/white"
+        app:iconTint="#FF18181B"
         app:elevation="12dp"
         app:borderWidth="0dp" />
 
