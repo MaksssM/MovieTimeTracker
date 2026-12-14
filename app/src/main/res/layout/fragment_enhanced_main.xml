@@ -377,8 +377,8 @@
 
                     <View
                         android:layout_width="4dp"
-                        android:layout_height="24dp"
-                        android:background="@drawable/bg_accent_bar_gradient" />
+                        android:layout_height="20dp"
+                        android:background="@drawable/bg_section_title_underline" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -739,10 +739,11 @@
                     android:gravity="center_vertical"
                     android:layout_marginBottom="14dp">
 
+                    <!-- Phase 3.4: unified grey bar; 44dp height spans the title+subtitle block (documented exception to the 20dp title-only rule) -->
                     <View
                         android:layout_width="4dp"
                         android:layout_height="44dp"
-                        android:background="@drawable/bg_accent_bar_gradient" />
+                        android:background="@drawable/bg_section_title_underline" />
 
                     <LinearLayout
                         android:layout_width="wrap_content"
@@ -1136,10 +1137,11 @@
                 android:visibility="gone"
                 tools:visibility="visible">
 
+                <!-- Phase 3.4: unified grey bar; 44dp height spans the title+subtitle block (documented exception to the 20dp title-only rule) -->
                 <View
                     android:layout_width="4dp"
                     android:layout_height="44dp"
-                    android:background="@drawable/bg_accent_bar_gradient" />
+                    android:background="@drawable/bg_section_title_underline" />
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -1199,11 +1201,12 @@
                     android:gravity="center_vertical"
                     android:layout_marginBottom="14dp">
 
+                    <!-- Phase 3.4: unified grey bar; 44dp height spans the title+subtitle block (documented exception to the 20dp title-only rule) -->
                     <View
                         android:layout_width="4dp"
                         android:layout_height="44dp"
                         android:layout_marginEnd="@dimen/spacing_12"
-                        android:background="@drawable/bg_accent_bar_gradient" />
+                        android:background="@drawable/bg_section_title_underline" />
 
                     <LinearLayout
                         android:layout_width="0dp"

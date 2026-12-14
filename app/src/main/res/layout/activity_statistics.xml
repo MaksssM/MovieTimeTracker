@@ -667,13 +667,10 @@
                             android:text="📊"
                             android:textSize="24sp" />
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/wrapped_monthly_activity"
-                            android:textSize="18sp"
-                            android:textStyle="bold"
-                            android:textColor="?attr/colorOnSurface"
                             android:layout_marginStart="@dimen/spacing_12" />
 
                     </LinearLayout>
@@ -767,13 +764,10 @@
                             android:text="📜"
                             android:textSize="24sp" />
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/most_watched_decades"
-                            android:textSize="18sp"
-                            android:textStyle="bold"
-                            android:textColor="?attr/colorOnSurface"
                             android:layout_marginStart="@dimen/spacing_12" />
 
                     </LinearLayout>
@@ -817,14 +811,11 @@
                             android:text="⏱️"
                             android:textSize="22sp" />
 
-                        <TextView style="@style/TextAppearance.MovieTime.Body"
+                        <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/runtime_records"
-
-                            android:textStyle="bold"
-                            android:textColor="?attr/colorOnSurface"
-                            android:layout_marginStart="@dimen/spacing_8" />
+                            android:layout_marginStart="@dimen/spacing_12" />
 
                     </LinearLayout>
 
@@ -1146,13 +1137,10 @@
                             android:text="📅"
                             android:textSize="24sp" />
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/this_month"
-                            android:textSize="18sp"
-                            android:textStyle="bold"
-                            android:textColor="?attr/colorOnSurface"
                             android:layout_marginStart="@dimen/spacing_12" />
 
                     </LinearLayout>

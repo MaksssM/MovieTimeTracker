@@ -92,13 +92,10 @@
                 tools:text="Актор" />
 
             <!-- Biography Section -->
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/biography"
-                android:textSize="18sp"
-                android:textColor="@color/text_primary"
-                android:textStyle="bold"
                 android:layout_marginBottom="@dimen/spacing_12" />
 
             <TextView
@@ -189,14 +186,11 @@
             </com.google.android.material.card.MaterialCardView>
 
             <!-- Movies & Series Section -->
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                 android:id="@+id/tvActingTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/person_filmography"
-                android:textSize="18sp"
-                android:textColor="@color/text_primary"
-                android:textStyle="bold"
                 android:layout_marginBottom="@dimen/spacing_12"
                 android:visibility="gone"
                 tools:visibility="visible" />
@@ -212,14 +206,11 @@
                 tools:visibility="visible" />
 
             <!-- Talk Shows & Reality Section -->
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                 android:id="@+id/tvTvShowsTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/person_talk_shows"
-                android:textSize="18sp"
-                android:textColor="@color/text_primary"
-                android:textStyle="bold"
                 android:layout_marginBottom="@dimen/spacing_12"
                 android:visibility="gone"
                 tools:visibility="visible" />
@@ -235,14 +226,11 @@
                 tools:visibility="visible" />
 
             <!-- Directing Section -->
-            <TextView
+            <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                 android:id="@+id/tvDirectingTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/department_directing"
-                android:textSize="18sp"
-                android:textColor="@color/text_primary"
-                android:textStyle="bold"
                 android:layout_marginBottom="@dimen/spacing_12"
                 android:visibility="gone"
                 tools:visibility="visible" />

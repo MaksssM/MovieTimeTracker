@@ -101,6 +101,10 @@
         <item name="android:fontFamily">@font/montserrat_semibold</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
+    <!-- Phase 3.4: stat numerals reuse SectionTitle metrics (20sp) without
+         mislabeling them as section headers. Visual identity preserved. -->
+    <style name="TextAppearance.MovieTime.StatNumber" parent="TextAppearance.MovieTime.SectionTitle" />
+
     <style name="TextAppearance.MovieTime.SectionSubtitle" parent="TextAppearance.MaterialComponents.Body2">
         <item name="android:textSize">12sp</item>
         <item name="android:fontFamily">@font/montserrat_medium</item>

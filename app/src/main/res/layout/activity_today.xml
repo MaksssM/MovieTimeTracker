@@ -303,14 +303,11 @@
                     android:visibility="gone"
                     tools:visibility="visible">
 
-                    <TextView
+                    <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginHorizontal="@dimen/spacing_20"
-                        android:text="@string/continue_watching"
-                        android:textColor="@color/text_primary"
-                        android:textSize="@dimen/title_medium_text_size"
-                        android:textStyle="bold" />
+                        android:text="@string/continue_watching" />
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/rvContinueWatching"
@@ -342,14 +339,11 @@
                         android:orientation="horizontal"
                         android:gravity="center_vertical">
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="@string/new_episodes"
-                            android:textColor="@color/text_primary"
-                            android:textSize="@dimen/title_medium_text_size"
-                            android:textStyle="bold" />
+                            android:text="@string/new_episodes" />
 
                         <TextView
                             android:id="@+id/tvNewEpisodesBadge"
@@ -393,14 +387,11 @@
                         android:orientation="horizontal"
                         android:gravity="center_vertical">
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="@string/releases_today"
-                            android:textColor="@color/text_primary"
-                            android:textSize="@dimen/title_medium_text_size"
-                            android:textStyle="bold" />
+                            android:text="@string/releases_today" />
 
                         <TextView
                             android:id="@+id/tvReleasesBadge"
@@ -446,14 +437,11 @@
                         android:orientation="horizontal"
                         android:gravity="center_vertical">
 
-                        <TextView
+                        <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="@string/upcoming_this_week"
-                            android:textColor="@color/text_primary"
-                            android:textSize="@dimen/title_medium_text_size"
-                            android:textStyle="bold" />
+                            android:text="@string/upcoming_this_week" />
 
                         <TextView
                             android:id="@+id/btnSeeAllUpcoming"
@@ -489,14 +477,11 @@
                     android:visibility="gone"
                     tools:visibility="visible">
 
-                    <TextView
+                    <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginHorizontal="@dimen/spacing_20"
-                        android:text="@string/personal_tips"
-                        android:textColor="@color/text_primary"
-                        android:textSize="@dimen/title_medium_text_size"
-                        android:textStyle="bold" />
+                        android:text="@string/personal_tips" />
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/rvTips"
