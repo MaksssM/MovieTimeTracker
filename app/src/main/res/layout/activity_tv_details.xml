@@ -1068,14 +1068,11 @@
                     android:layout_marginEnd="@dimen/spacing_12"
                     android:background="@drawable/bg_section_title_underline" />
 
-                <TextView
+                <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/additional_info"
-                    android:textColor="@color/text_primary"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/montserrat_semibold" android:tag="font_heading" />
+                    android:tag="font_heading" />
             </LinearLayout>
 
             <!-- Info Grid -->

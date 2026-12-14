@@ -13,8 +13,8 @@
     <!-- Accent bar -->
     <View
         android:layout_width="4dp"
-        android:layout_height="24dp"
-        android:background="@drawable/bg_accent_bar_gradient" />
+        android:layout_height="20dp"
+        android:background="@drawable/bg_section_title_underline" />
 
     <TextView
         android:id="@+id/tvHeaderTitle"

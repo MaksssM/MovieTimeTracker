@@ -88,7 +88,7 @@
                     android:orientation="vertical"
                     android:gravity="center">
 
-                    <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
+                    <TextView style="@style/TextAppearance.MovieTime.StatNumber"
                         android:id="@+id/tvPlannedTotalCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -126,7 +126,7 @@
                     android:orientation="vertical"
                     android:gravity="center">
 
-                    <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
+                    <TextView style="@style/TextAppearance.MovieTime.StatNumber"
                         android:id="@+id/tvPlannedMoviesCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -164,7 +164,7 @@
                     android:orientation="vertical"
                     android:gravity="center">
 
-                    <TextView style="@style/TextAppearance.MovieTime.SectionTitle"
+                    <TextView style="@style/TextAppearance.MovieTime.StatNumber"
                         android:id="@+id/tvPlannedTvCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
