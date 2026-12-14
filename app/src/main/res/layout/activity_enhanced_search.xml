@@ -35,13 +35,11 @@
         android:background="@android:color/transparent">
 
         <com.google.android.material.appbar.MaterialToolbar
+            style="@style/Widget.MovieTime.Toolbar"
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@android:color/transparent"
-            app:titleTextColor="?attr/colorOnSurface"
-            app:navigationIcon="@drawable/ic_arrow_back_24"
-            app:navigationIconTint="?attr/colorOnSurface" />
+            app:navigationIcon="@drawable/ic_arrow_back_24" />
 
     </com.google.android.material.appbar.AppBarLayout>
 

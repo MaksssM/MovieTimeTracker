@@ -15,15 +15,12 @@
         app:elevation="0dp">
 
         <com.google.android.material.appbar.MaterialToolbar
+            style="@style/Widget.MovieTime.Toolbar"
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@android:color/transparent"
             app:navigationIcon="@drawable/ic_arrow_back_24"
-            app:navigationIconTint="?attr/colorOnBackground"
-            app:title="@string/statistics"
-            app:titleTextColor="?attr/colorOnBackground"
-            app:titleTextAppearance="@style/TextAppearance.Material3.TitleLarge" />
+            app:title="@string/statistics" />
 
     </com.google.android.material.appbar.AppBarLayout>
 

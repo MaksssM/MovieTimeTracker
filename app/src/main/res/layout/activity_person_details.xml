@@ -23,13 +23,11 @@
         app:elevation="0dp">
 
         <com.google.android.material.appbar.MaterialToolbar
+            style="@style/Widget.MovieTime.Toolbar"
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@android:color/transparent"
-            app:navigationIcon="@drawable/ic_arrow_back_24"
-            app:navigationIconTint="@color/text_primary"
-            app:titleTextColor="@color/text_primary" />
+            app:navigationIcon="@drawable/ic_arrow_back_24" />
 
     </com.google.android.material.appbar.AppBarLayout>
 

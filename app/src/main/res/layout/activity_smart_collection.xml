@@ -9,12 +9,11 @@
     android:background="@drawable/bg_main_premium"
     android:orientation="vertical">
 
-    <androidx.appcompat.widget.Toolbar
+    <com.google.android.material.appbar.MaterialToolbar
+        style="@style/Widget.MovieTime.Toolbar"
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        app:navigationIconTint="?attr/colorOnSurface"
-        app:titleTextColor="?attr/colorOnSurface" />
+        android:layout_height="?attr/actionBarSize" />
 
     <TextView style="@style/TextAppearance.MovieTime.Label"
         android:id="@+id/tvSubtitle"
