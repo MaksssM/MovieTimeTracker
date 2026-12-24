@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phase 3.5: unified list-tab indicator — token-adaptive monochrome solid.
+     Replaces the near-invisible light gradient on list screens (Search keeps
+     bg_tab_indicator_gradient until its own unification). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <size android:height="3dp" />
+    <corners android:radius="2dp" />
+    <solid android:color="@color/text_primary" />
+
+</shape>

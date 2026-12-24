@@ -118,6 +118,44 @@
                     android:layout_height="32dp"
                     android:background="@color/divider" />
 
+                <!-- Movies Stat (Phase 3.5: order unified to Total -> Movies -> TV, matching Planned) -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <TextView style="@style/TextAppearance.MovieTime.StatNumber"
+                        android:id="@+id/tvWatchingMoviesCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+
+                        android:textStyle="bold"
+                        android:textColor="@color/info_text"
+                        android:tag="font_heading"
+                        tools:text="1" />
+
+                    <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/movies"
+
+                        android:textColor="@color/text_secondary"
+                        android:textAllCaps="true"
+                        android:letterSpacing="0.06"
+                        android:layout_marginTop="2dp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <!-- Hairline Divider -->
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="32dp"
+                    android:background="@color/divider" />
+
                 <!-- TV Series Stat -->
                 <LinearLayout
                     android:layout_width="0dp"
@@ -150,44 +188,6 @@
 
                 </LinearLayout>
 
-                <!-- Hairline Divider -->
-                <View
-                    android:layout_width="1dp"
-                    android:layout_height="32dp"
-                    android:background="@color/divider" />
-
-                <!-- Movies Stat -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:gravity="center">
-
-                    <TextView style="@style/TextAppearance.MovieTime.StatNumber"
-                        android:id="@+id/tvWatchingMoviesCount"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="0"
-
-                        android:textStyle="bold"
-                        android:textColor="@color/info_text"
-                        android:tag="font_heading"
-                        tools:text="1" />
-
-                    <TextView style="@style/TextAppearance.MovieTime.SectionSubtitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/movies"
-
-                        android:textColor="@color/text_secondary"
-                        android:textAllCaps="true"
-                        android:letterSpacing="0.06"
-                        android:layout_marginTop="2dp"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
-
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
@@ -205,19 +205,13 @@
             app:cardBackgroundColor="@color/card_background">
 
             <com.google.android.material.tabs.TabLayout
+                style="@style/Widget.MovieTime.TabLayout"
                 android:id="@+id/tabLayout"
                 android:layout_width="match_parent"
-                android:layout_height="42dp"
+                android:layout_height="@dimen/tab_bar_height"
                 android:background="@android:color/transparent"
                 app:tabMode="fixed"
-                app:tabGravity="fill"
-                app:tabIndicator="@drawable/bg_tab_indicator_gradient"
-                app:tabIndicatorHeight="3dp"
-                app:tabIndicatorGravity="bottom"
-                app:tabSelectedTextColor="@color/text_primary"
-                app:tabTextColor="#64748B"
-                app:tabRippleColor="#1510B981"
-                app:tabIndicatorFullWidth="false">
+                app:tabGravity="fill">
 
                 <com.google.android.material.tabs.TabItem
                     android:layout_width="wrap_content"
@@ -227,12 +221,12 @@
                 <com.google.android.material.tabs.TabItem
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/tv_shows" />
+                    android:text="@string/movies" />
 
                 <com.google.android.material.tabs.TabItem
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/movies" />
+                    android:text="@string/tv_shows" />
 
             </com.google.android.material.tabs.TabLayout>
 
