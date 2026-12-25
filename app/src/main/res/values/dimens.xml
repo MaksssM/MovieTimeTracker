@@ -10,6 +10,8 @@
     <dimen name="spacing_20">20dp</dimen>
     <dimen name="spacing_24">24dp</dimen>
     <dimen name="spacing_32">32dp</dimen>
+    <!-- Phase 3.5: unified list-tab height (48dp touch target) -->
+    <dimen name="tab_bar_height">48dp</dimen>
 
     <!-- Design tokens (Stage 1): corner-radius scale.
          12 chips/small elements, 16 buttons/small containers,

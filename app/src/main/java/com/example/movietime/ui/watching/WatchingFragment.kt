@@ -268,10 +268,12 @@ class WatchingFragment : Fragment() {
         binding.tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
                 selectionActionMode?.finish()
+                // Phase 3.5: tab order unified to all/movies/tv (matches XML
+                // TabItems in fragment_watching.xml and Watched/Planned).
                 currentFilter = when (tab?.position) {
                     0 -> "all"
-                    1 -> "tv"
-                    2 -> "movie"
+                    1 -> "movie"
+                    2 -> "tv"
                     else -> "all"
                 }
                 filterContent()

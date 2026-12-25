@@ -172,18 +172,13 @@
                     app:cardBackgroundColor="@color/card_background">
 
                     <com.google.android.material.tabs.TabLayout
+                        style="@style/Widget.MovieTime.TabLayout"
                         android:id="@+id/tabLayout"
                         android:layout_width="match_parent"
-                        android:layout_height="42dp"
+                        android:layout_height="@dimen/tab_bar_height"
                         android:background="@android:color/transparent"
                         app:tabMode="fixed"
-                        app:tabGravity="fill"
-                        app:tabIndicator="@drawable/bg_tab_indicator_gradient"
-                        app:tabIndicatorHeight="3dp"
-                        app:tabIndicatorGravity="bottom"
-                        app:tabSelectedTextColor="@color/text_primary"
-                        app:tabTextColor="#64748B"
-                        app:tabRippleColor="#15A1A1AA" />
+                        app:tabGravity="fill" />
 
                 </com.google.android.material.card.MaterialCardView>
 

@@ -132,6 +132,21 @@
 
     <!-- Smaller tab labels so RU words like "ФИЛЬМЫ" fit a quarter-width tab
          on one line instead of wrapping mid-word. -->
+    <!-- Phase 3.5: unified list-tab style (Watched/Planned/Watching).
+         Applied per-layout via style=; height stays inline @dimen/tab_bar_height
+         (48dp touch target) since layout size cannot be styled. -->
+    <style name="Widget.MovieTime.TabLayout" parent="Widget.MaterialComponents.TabLayout">
+        <item name="tabIndicator">@drawable/bg_tab_indicator_solid</item>
+        <item name="tabIndicatorColor">@android:color/transparent</item>
+        <item name="tabIndicatorHeight">3dp</item>
+        <item name="tabIndicatorGravity">bottom</item>
+        <item name="tabIndicatorFullWidth">false</item>
+        <item name="tabSelectedTextColor">@color/text_primary</item>
+        <item name="tabTextColor">@color/text_secondary</item>
+        <item name="tabRippleColor">@color/ripple_color</item>
+        <item name="tabTextAppearance">@style/TextAppearance.MovieTime.Tab</item>
+    </style>
+
     <style name="TextAppearance.MovieTime.Tab" parent="TextAppearance.MaterialComponents.Subtitle2">
         <item name="android:textSize">11sp</item>
         <item name="android:textAllCaps">true</item>

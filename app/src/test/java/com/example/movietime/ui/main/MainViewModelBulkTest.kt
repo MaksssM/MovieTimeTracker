@@ -2,8 +2,11 @@ package com.example.movietime.ui.main
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import androidx.lifecycle.MutableLiveData
+import com.example.movietime.data.db.TvShowProgress
 import com.example.movietime.data.db.WatchedItem
+import com.example.movietime.data.db.WatchingItem
 import com.example.movietime.data.repository.AppRepository
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -40,6 +43,8 @@ class MainViewModelBulkTest {
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         whenever(repository.getWatchedItems()).thenReturn(MutableLiveData(emptyList()))
+        whenever(repository.getWatchingItems()).thenReturn(MutableLiveData(emptyList()))
+        whenever(repository.getWatchedEpisodeProgress()).thenReturn(flowOf(emptyList()))
         viewModel = MainViewModel(repository)
     }
 
@@ -116,5 +121,29 @@ class MainViewModelBulkTest {
         assertEquals(250, stats.totalMinutes)
         assertEquals(2, stats.movieCount)
         assertEquals(1, stats.tvShowCount)
+    }
+
+    @Test
+    fun statistics_includesInProgressTvProgressMinutes() = runTest {
+        val watched = listOf(WatchedItem(1, "M", null, null, 100, "movie"))
+        val watching = listOf(WatchingItem(2, "S", null, null, 900, "tv"))
+        val progress = listOf(
+            TvShowProgress(2, 1, 1, episodeRuntime = 40, watched = true),
+            TvShowProgress(2, 1, 2, episodeRuntime = 30, watched = true),
+            TvShowProgress(2, 1, 3, episodeRuntime = 50, watched = false)
+        )
+        whenever(repository.getWatchedItems()).thenReturn(MutableLiveData(watched))
+        whenever(repository.getWatchingItems()).thenReturn(MutableLiveData(watching))
+        whenever(repository.getWatchedEpisodeProgress()).thenReturn(flowOf(progress))
+
+        val vm = MainViewModel(repository)
+        vm.loadStatistics()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val stats = vm.getWatchedStatistics().value
+        // 100 min movie + 40 + 30 watched TV minutes; the manual watching runtime (900) is not counted.
+        assertEquals(170, stats.totalMinutes)
+        assertEquals(1, stats.movieCount)
+        assertEquals(0, stats.tvShowCount)
     }
 }

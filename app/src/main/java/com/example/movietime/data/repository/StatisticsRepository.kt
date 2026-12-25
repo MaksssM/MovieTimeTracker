@@ -31,6 +31,7 @@ class StatisticsRepository @Inject constructor(
     private val rewatchDao: RewatchDao,
     private val yearlyStatsDao: YearlyStatsDao,
     private val tvShowProgressDao: TvShowProgressDao,
+    private val watchingDao: WatchingDao,
     private val languageManager: LanguageManager
 ) {
     companion object {
@@ -335,11 +336,18 @@ class StatisticsRepository @Inject constructor(
         val allWatched = watchedItemDao.getAllSync()
         val movies = allWatched.filter { it.mediaType == "movie" }
         val tvShows = allWatched.filter { it.mediaType == "tv" }
+        val allWatching = watchingDao.getAllSync()
+        val watchedProgress = tvShowProgressDao.getAllSync()
 
-        // Total watch time: canonical WatchTimeCalculator over watched items
-        // only, so home strip, Watched header and statistics always agree.
-        // (In-progress episode minutes are intentionally not added here.)
-        val totalWatchTime = WatchTimeCalculator.totalMinutes(allWatched)
+        // Total watch time: canonical WatchTimeCalculator over completed
+        // watched items plus watched episodes of in-progress TV shows, so
+        // home strip, Watched header and statistics always agree.
+        val inProgressTvMinutes = WatchTimeCalculator.inProgressMinutes(
+            allWatched, allWatching, watchedProgress
+        )
+        val totalWatchTime = WatchTimeCalculator.totalMinutes(
+            allWatched, allWatching, watchedProgress
+        )
         
         // Average ratings
         val movieRatings = movies.mapNotNull { it.userRating }
@@ -560,7 +568,8 @@ class StatisticsRepository @Inject constructor(
         
         // Separate watch times (same canonical computation as the total above)
         val totalWatchTimeMovies = movies.sumOf { WatchTimeCalculator.itemMinutes(it) }
-        val totalWatchTimeTvShows = tvShows.sumOf { WatchTimeCalculator.itemMinutes(it) }
+        val totalWatchTimeTvShows =
+            tvShows.sumOf { WatchTimeCalculator.itemMinutes(it) } + inProgressTvMinutes
         
         // Average movies per month
         val avgMoviesPerMonth = if (daysSinceFirst >= 30) {
