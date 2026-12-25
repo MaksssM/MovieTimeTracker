@@ -5,6 +5,7 @@ import kotlinx.coroutines.CancellationException
 import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.asLiveData
 import androidx.lifecycle.map
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.asFlow
@@ -18,6 +19,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 @HiltViewModel
@@ -31,11 +33,29 @@ class MainViewModel @Inject constructor(
 
     val listIsEmpty: LiveData<Boolean> = watchedList.map { it.isEmpty() }
 
-    // Total watch time across all watched items — canonical computation
-    // shared with statistics (see WatchTimeCalculator) so every screen agrees.
-    val totalMinutes: LiveData<Int> = watchedList.map { list ->
-        WatchTimeCalculator.totalMinutes(list).toInt()
+    private data class WatchTimeSummary(
+        val totalMinutes: Int,
+        val movieCount: Int,
+        val tvShowCount: Int
+    )
+
+    // Total watch time: completed watched items + watched episodes of
+    // in-progress TV shows. See WatchTimeCalculator so every screen agrees.
+    private val watchTimeSummary: Flow<WatchTimeSummary> = combine(
+        repository.getWatchedItems().asFlow(),
+        repository.getWatchingItems().asFlow(),
+        repository.getWatchedEpisodeProgress()
+    ) { watchedItems, watchingItems, watchedProgress ->
+        WatchTimeSummary(
+            totalMinutes = WatchTimeCalculator.totalMinutes(
+                watchedItems, watchingItems, watchedProgress
+            ).toInt(),
+            movieCount = watchedItems.count { it.mediaType == "movie" },
+            tvShowCount = watchedItems.count { it.mediaType == "tv" }
+        )
     }
+
+    val totalMinutes: LiveData<Int> = watchTimeSummary.map { it.totalMinutes }.asLiveData()
 
     // Add watched item (used for undo)
     fun addWatchedItem(item: WatchedItem) {
@@ -138,16 +158,12 @@ class MainViewModel @Inject constructor(
     fun loadStatistics() {
         viewModelScope.launch {
             try {
-                // Load data from watched items only
-                repository.getWatchedItems().asFlow().collect { watchedItems ->
-                    val totalMinutes = WatchTimeCalculator.totalMinutes(watchedItems).toInt()
-                    val movieCount = watchedItems.count { it.mediaType == "movie" }
-                    val tvShowCount = watchedItems.count { it.mediaType == "tv" }
-
+                // Completed watched items + in-progress TV episodes
+                watchTimeSummary.collect { summary ->
                     val stats = WatchedStatistics(
-                        totalMinutes = totalMinutes,
-                        movieCount = movieCount,
-                        tvShowCount = tvShowCount,
+                        totalMinutes = summary.totalMinutes,
+                        movieCount = summary.movieCount,
+                        tvShowCount = summary.tvShowCount,
                         plannedMovieCount = 0, // Temporarily set to 0
                         plannedTvShowCount = 0  // Temporarily set to 0
                     )

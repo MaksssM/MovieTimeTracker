@@ -19,19 +19,23 @@ class SimpleEnhancedRepository @Inject constructor(
 ) {
 
     // Real data from database using LiveData flow
-    fun getDetailedStatistics(): Flow<BasicStatistics> =
-        appRepository.getWatchedItems().asFlow()
-            .map { watchedItems ->
+    fun getDetailedStatistics(): Flow<BasicStatistics> = combine(
+        appRepository.getWatchedItems().asFlow(),
+        appRepository.getPlannedItems().asFlow(),
+        appRepository.getWatchingItems().asFlow(),
+        appRepository.getWatchedEpisodeProgress()
+    ) { watchedItems, plannedItems, watchingItems, watchedProgress ->
             android.util.Log.d("SimpleEnhancedRepository", "getDetailedStatistics: got ${watchedItems.size} watched items")
             try {
                 val totalWatchedMovies = watchedItems.count { it.mediaType == "movie" }
                 val totalWatchedTvShows = watchedItems.count { it.mediaType == "tv" }
 
-                // Canonical total watch time (see WatchTimeCalculator): watched
-                // items only, so home strip, Watched header and statistics agree.
-                // In-progress episode minutes are intentionally not added here.
-                val totalWatchTimeMinutes =
-                    WatchTimeCalculator.totalMinutes(watchedItems).toInt()
+                // Canonical total watch time (see WatchTimeCalculator): completed
+                // watched items plus watched episodes of in-progress TV shows,
+                // so home strip, Watched header and statistics agree live.
+                val totalWatchTimeMinutes = WatchTimeCalculator.totalMinutes(
+                    watchedItems, watchingItems, watchedProgress
+                ).toInt()
 
 
                 // Calculate average user rating from items with ratings
@@ -70,10 +74,10 @@ class SimpleEnhancedRepository @Inject constructor(
                 BasicStatistics(
                     totalWatchedMovies = totalWatchedMovies,
                     totalWatchedTvShows = totalWatchedTvShows,
-                    totalPlannedMovies = 0,
-                    totalPlannedTvShows = 0,
-                    totalWatchingMovies = 0,
-                    totalWatchingTvShows = 0,
+                    totalPlannedMovies = plannedItems.count { it.mediaType == "movie" },
+                    totalPlannedTvShows = plannedItems.count { it.mediaType == "tv" },
+                    totalWatchingMovies = watchingItems.count { it.mediaType == "movie" },
+                    totalWatchingTvShows = watchingItems.count { it.mediaType == "tv" },
                     totalWatchTimeMinutes = totalWatchTimeMinutes,
                     averageUserRating = averageUserRating,
                     thisMonthWatched = thisMonthWatched,
@@ -96,33 +100,7 @@ class SimpleEnhancedRepository @Inject constructor(
                     thisYearWatched = 0
                 )
             }
-        }.combine(getPlannedAndWatchingCounts()) { stats, counts ->
-            stats.copy(
-                totalPlannedMovies = counts.plannedMovies,
-                totalPlannedTvShows = counts.plannedTvShows,
-                totalWatchingMovies = counts.watchingMovies,
-                totalWatchingTvShows = counts.watchingTvShows
-            )
         }
-
-    private fun getPlannedAndWatchingCounts(): Flow<ContentCounts> = combine(
-        appRepository.getPlannedItems().asFlow(),
-        appRepository.getWatchingItems().asFlow()
-    ) { plannedItems, watchingItems ->
-        ContentCounts(
-            plannedMovies = plannedItems.count { it.mediaType == "movie" },
-            plannedTvShows = plannedItems.count { it.mediaType == "tv" },
-            watchingMovies = watchingItems.count { it.mediaType == "movie" },
-            watchingTvShows = watchingItems.count { it.mediaType == "tv" }
-        )
-    }
-
-    private data class ContentCounts(
-        val plannedMovies: Int,
-        val plannedTvShows: Int,
-        val watchingMovies: Int,
-        val watchingTvShows: Int
-    )
 
     fun getRecentActivities(): Flow<List<RecentActivityItem>> =
         appRepository.observeRecentActivity(limit = 10)
